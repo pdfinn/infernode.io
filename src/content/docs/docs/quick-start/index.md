@@ -3,9 +3,11 @@ title: Quick start
 description: Seven steps from download to a contained agent doing work. About half an hour.
 ---
 
-Work through the seven steps in order. The first four get you a working system
-and the one idea everything else rests on. The last two are where InferNode
-stops resembling anything else you have run.
+Work through the seven steps in order. Steps 1–4 get you a working system and
+the one idea everything else rests on; if you only have twenty minutes, stop
+there and you will have seen what InferNode is. Steps 5–7 are where InferNode
+stops resembling anything else you have run, and where you find out whether
+you want it.
 
 Everything happens on your own machine. There is no account, no cloud service,
 and nothing to sign up for.
@@ -21,10 +23,6 @@ and nothing to sign up for.
 | 5 | [Give Veltro a task](/docs/quick-start/give-veltro-a-task/) | Your own instruction, carried out |
 | 6 | [Namespaces contain](/docs/quick-start/namespaces-contain/) | An agent failing to escape, and you knowing why |
 | 7 | [Your work survives](/docs/quick-start/your-work-survives/) | Knowing what is durable and how to get yesterday back |
-
-Steps 1–4 are the short path. If you only have twenty minutes, stop after step 4 —
-you will have seen what InferNode is. Steps 5 to 7 are where you find out
-whether you want it.
 
 :::caution[Step 2 is not optional]
 Veltro is an agent, so it needs a language model before it can do anything at
@@ -50,5 +48,5 @@ page marks the terminal path where it differs. Start at
 InferNode is an operating system, not a library. It runs as a normal process on
 your host — a hosted Inferno — with its own filesystem namespace, its own
 process table, and its own shell. Nothing it does inside that namespace touches
-your host unless you granted it a path, and step 5 is where you prove that to
+your host unless you granted it a path, and step 6 is where you prove that to
 yourself.

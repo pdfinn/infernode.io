@@ -7,6 +7,7 @@ import Screenshot from '../Screenshot.astro';
 import DistributedArch from '../DistributedArch.astro';
 import Contributing from '../Contributing.astro';
 import WhyNow from '../WhyNow.astro';
+import Mobile from '../Mobile.astro';
 import Footer from '../Footer.astro';
 import { useTranslations, p, type Lang } from '../../i18n/utils';
 
@@ -31,6 +32,7 @@ const ex = useTranslations(lang).platformExamples;
     <Vision lang={lang} />
     <Pillars lang={lang} />
     <Screenshot lang={lang} />
+    <Mobile lang={lang} />
     <section class="px-6 py-16">
       <a href={p('/examples', lang)} class="group mx-auto flex max-w-3xl flex-col items-start gap-4 rounded-2xl border border-border bg-bg-surface p-8 transition hover:border-accent sm:flex-row sm:items-center">
         <i class="ph ph-video-camera text-4xl text-accent" aria-hidden="true"></i>
