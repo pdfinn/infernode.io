@@ -816,7 +816,7 @@ export const ui = {
 
     deployEyebrow: 'Deployment',
     deployTitle: 'Headless or interactive. Your choice.',
-    deployIntro: "Veltro is the agent. You can watch it in an editor, talk to it on a desktop, or leave it running with no interface at all.",
+    deployIntro: "Veltro is the agent. You can watch it in an IDE, talk to it hands-free, or leave it running with no interface at all.",
     headlessTitle: 'Headless',
     headlessTagline: 'No UI required',
     headlessBody: "Run Veltro as a background service. Hand it tasks through the filesystem and read the results when they’re ready. Suited to automation, pipelines and servers.",
@@ -859,7 +859,7 @@ export const ui = {
     whatTitle: 'Plain text, all the way up',
     what: [
       { icon: 'ph-text-aa', title: 'A text interface', body: 'Descended from Rob Pike&rsquo;s Acme. No menus, no dialogs, no keybindings to memorise. Commands are words in a tag above each window, and you can type new ones anywhere.' },
-      { icon: 'ph-app-window', title: 'Runs on its own', body: 'Xenith ships as its own app for macOS, Linux and Windows, carrying InferNode inside it. No desktop, no login: the window is the editor. It runs inside the Lucia desktop too.' },
+      { icon: 'ph-app-window', title: 'Runs on its own', body: 'Xenith ships as its own app for macOS, Linux and Windows, carrying InferNode inside it. No desktop, no login: the window is the editor. It runs inside Lucia too.' },
       { icon: 'ph-robot', title: 'Built for agents', body: 'Every window is a set of files, so an agent reads and writes Xenith the way it does anything else. No plugin, no SDK.' },
     ],
 
