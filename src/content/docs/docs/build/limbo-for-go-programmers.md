@@ -5,9 +5,9 @@ sidebar:
   order: 3
 ---
 
-Limbo and Go share an ancestor — Rob Pike and Ken Thompson worked on both — so
-if you write Go, the concurrency model will feel like home. What differs is
-mostly modules.
+Limbo and Go share an ancestor (Rob Pike and Ken Thompson worked on both), so
+if you write Go, the concurrency model will feel like home. Most of what differs
+is in the modules.
 
 ## The mapping
 
@@ -48,13 +48,16 @@ init(nil: ref Draw->Context, args: list of string)
 
 `load` returning `nil` is a real and common failure — check it.
 
-That explicitness is not ceremony. Loading a module is a filesystem operation,
-so **module access is a capability like any other file** — which is what lets a
+The explicitness has a purpose. Loading a module is a filesystem operation, so
+**module access is a capability like any other file**, and that is what lets a
 namespace decide which implementation of an interface a process gets. It is the
 same mechanism as everything else in
 [Namespaces](/docs/concepts/namespaces/).
 
 ## Concurrency
+
+A worker sends its result on a channel, and `alt` waits for either the result or
+a timeout:
 
 ```limbo
 worker(results: chan of string)
@@ -79,13 +82,13 @@ init(…)
 
 **`>>` is a logical shift.** In Go you sign-extend with `(x << n) >> n`. In Limbo
 `>>` does not sign-extend, so that idiom silently produces the wrong value.
-Sign-extend explicitly — `if(x > 128) x -= 256;` for a byte. This has caused
+Sign-extend explicitly, for example `if(x > 128) x -= 256;` for a byte. This has caused
 real bugs in this tree.
 
 **No `defer`.** Clean up at exit points, or structure with a single return path.
 `{ … } exception e { … }` exists for the error path.
 
-**`int` is 32 bits.** Use `big` for 64-bit values, and mind the conversions —
+**`int` is 32 bits.** Use `big` for 64-bit values, and mind the conversions:
 they are explicit (`big x`, `int b`).
 
 **`spawn` is cheap, not free.** Dis threads cost more to create than goroutines,
@@ -110,7 +113,7 @@ ignored** — your edits appear to do nothing.
 place; `mk install` in the source directory does the same.
 
 When a `.m` interface changes, every `.dis` built against the old one is stale
-and fails at load time with `link typecheck` errors. Rebuild the dependents —
+and fails at load time with `link typecheck` errors. Rebuild the dependents;
 the post-merge git hook does this after pulls.
 :::
 

@@ -46,12 +46,12 @@ paths exist but are forbidden, because that category does not exist.
 
 No policy was consulted to produce that error. The agent's namespace was built
 with only its granted paths mounted into it, so everything else is *absent*
-rather than forbidden. That process has no name for it, so there is no request
-to deny and no policy decision to get wrong.
+rather than forbidden. The process has no name for anything else, so there is
+no request to deny and no policy decision to get wrong.
 
 The construction is in `nsconstruct->restrictns()`, using `FORKNS` to give the
 agent a private namespace and `NODEVS` to keep it from attaching new devices to
-get around the first part.
+get around that.
 
 :::note[Namespace]
 A **namespace** is a process's private view of the filesystem. It is not a

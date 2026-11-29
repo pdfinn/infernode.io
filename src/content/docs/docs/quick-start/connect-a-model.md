@@ -130,7 +130,7 @@ before launching; the boot profile provisions it into factotum.
 The Settings **LLM Service** panel also offers a **Claude CLI** backend
 (`backend=cli`), which uses your host's existing `claude` login rather than an
 API key. If Settings shows *"API key: not needed (uses host claude login)"*,
-that is what it has picked up. The first-run wizard does not offer this one —
+that is what it has picked up. The first-run wizard does not offer this one, so
 open Settings yourself.
 
 ## Verify

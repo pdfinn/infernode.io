@@ -43,7 +43,7 @@ Tool Proposal** template, before implementation.
 
 **Placement follows authorship.** A tree's mount point is decided by who
 authored its schema, not where the bytes live. `/mnt/<app>` is for trees a local
-program synthesizes — the schema is ours — even when the backing data is remote.
+program synthesizes (the schema is ours), even when the backing data is remote.
 `/n/<source>` is the import yard: foreign trees mounted intact, named for their
 source. A few older trees predate the convention; don't copy them.
 
@@ -52,8 +52,8 @@ source. A few older trees predate the convention; don't copy them.
 startup. Where a write changes a value that can also be read, the write format
 matches the read format.
 
-**Writes are RPCs — on both sides.** The server rejects a bad request with an
-error reply, so failures land at the writer. The caller's dual matters just as
+**Writes are RPCs, on both sides.** The server rejects a bad request with an
+error reply, so failures land at the writer. The caller's side matters just as
 much: a 9P write can fail, and its error is the server talking to you. A caller
 that logs the error and continues has not handled it. Hardening ships as new
 error replies, so validation you passed last month may reject you today.
@@ -71,18 +71,18 @@ hierarchy rather than encoded into a file.
 Prefer namespace, mount, process-group, file-permission and protocol-shape
 solutions over bolted-on policy code. Three real decisions from the codebase:
 
-**Restricting paths.** The wrong version is a check inside the tool —
+**Restricting paths.** The wrong version is a check inside the tool:
 `if(!pathwithin(args, granted)) return "ERROR: path not granted"`. The right
-version binds a shadow directory so ungranted paths do not exist. Why: the check
-ran in one place, but paths are reachable from many — the `exec` tool bypassed
-it entirely, because shell arguments cannot be reliably parsed. The bind covers
+version binds a shadow directory so ungranted paths do not exist. The check ran
+in one place, but paths are reachable from many; the `exec` tool bypassed it
+entirely, because shell arguments cannot be reliably parsed. The bind covers
 every avenue at once, because every avenue goes through name resolution.
 **Policy code guards a door; the namespace removes the room.**
 
 **Protecting the audit trail.** The wrong version is an ACL system for log
 access. The right version serves `log` write-only and `chain` read-only, and
-binds only `log` into the agent's namespace. Access control by placement, not by
-an ACL that has to be correct in every configuration.
+binds only `log` into the agent's namespace. Access control comes from
+placement, not from an ACL that has to be correct in every configuration.
 
 **Effects an agent proposes.** The wrong version gates an effectful file behind
 an approval flag. The right version is the proposal/commit split, covered in
@@ -90,14 +90,15 @@ an approval flag. The right version is the proposal/commit split, covered in
 
 ## Compose, don't invent
 
-**New guarantees come from composing services.** The tamper-evident audit log is
-not a logging subsystem — it is a `keyring` hash chain plus a factotum-signed
-checkpoint, exposed as one small file server you could delete. Its off-host
+**New guarantees come from composing services.** The tamper-evident audit log,
+for example, is a `keyring` hash chain plus a factotum-signed checkpoint,
+exposed as one small file server you could delete. There is no logging
+subsystem behind it. Its off-host
 anchoring "machinery" is `cp /mnt/audit/head <elsewhere>`.
 
-When you need a new guarantee, reach for what exists — factotum for signing,
-secstore for secrets at rest, venti for write-once content, the namespace for
-confinement — before writing anything resembling a framework.
+When you need a new guarantee, reach for what exists before writing anything
+resembling a framework: factotum for signing, secstore for secrets at rest,
+venti for write-once content, the namespace for confinement.
 
 **Ship mechanism; leave policy to the namespace.** The audit server appends and
 seals. *Where* the log persists, for how long, and whether it ships off-host are
@@ -109,8 +110,8 @@ registry, no service bus. Small pieces, composed by mounting.
 
 ## Smells to catch in review
 
-None of these is an absolute prohibition — JSON is right at external boundaries,
-a flat config is right for a host-side build. The smell is finding one *inside*
+None of these is an absolute prohibition: JSON is right at external boundaries,
+and a flat config is right for a host-side build. The smell is finding one *inside*
 the namespace, doing a job the namespace does better.
 
 | Smell | The InferNode question |
@@ -132,19 +133,19 @@ the namespace, doing a job the namespace does better.
 Check this before building infrastructure. All of it is wired into boot, and new
 features are expected to compose with it.
 
-- **Audit** (`/mnt/audit`, `auditfs(4)`) — one write to emit a record. Absence
+- **Audit** (`/mnt/audit`, `auditfs(4)`): one write to emit a record. Absence
   of the mount is a silent no-op, never a dependency.
-- **Agent provenance** (`auditprov(2)`) — trajectories sealed into the chain,
+- **Agent provenance** (`auditprov(2)`): trajectories sealed into the chain,
   bulky payloads write-once in venti.
-- **Durability** (`snapd(8)`) — state a user would be upset to lose goes under
+- **Durability** (`snapd(8)`): state a user would be upset to lose goes under
   `/usr`, where durability is free. There is no persistence API to call; it is
   a `bind`.
-- **Secrets and signing** — keys live in factotum and secstore; ML-DSA
+- **Secrets and signing**: keys live in factotum and secstore; ML-DSA
   signatures are made *by* factotum, so services never hold private keys.
-- **Payments** (`wallet9p`) — budgets, approval queues and EIP-712 validation
+- **Payments** (`wallet9p`): budgets, approval queues and EIP-712 validation
   are the wallet's job. A feature that spends writes a proposal; it never
   handles key material.
-- **Capability lint** (`nsaudit(1)`) — run it when you change what an agent can
+- **Capability lint** (`nsaudit(1)`): run it when you change what an agent can
   be granted. Advisory; the namespace still enforces.
 
 ---

@@ -5,6 +5,9 @@ sidebar:
   order: 2
 ---
 
+This page builds `countfs` in seven steps. The finished service is
+`appl/cmd/countfs.b`, so you can keep it open alongside each step.
+
 ## Step 1 — Design the file interface first
 
 Before any code, write the namespace sketch: the tree, each file's read and
@@ -73,8 +76,8 @@ descriptor 0, which is what the `mount {countfs}` idiom expects:
 (tc, srv) = Styxserver.new(sys->fildes(0), Navigator.new(treeop), big Qdir);
 ```
 
-The serve loop handles only what this service cares about — reads of its two
-data files, writes to `ctl` — and hands everything else to the library.
+The serve loop handles only what this service cares about (reads of its two
+data files, writes to `ctl`) and hands everything else to the library.
 
 ## Step 3 — Build it
 
@@ -87,9 +90,9 @@ tools/compile-limbo.sh appl/cmd/countfs.b
 
 :::danger[Never run `limbo -o` by hand]
 `compile-limbo.sh` reads the module's `PATH` constant (`/dis/countfs.dis`) and
-emits to exactly that location. Compiling to the wrong target while emu loads
-the old bytecode is this repository's most notorious time sink — the symptom is
-edits that appear to do nothing.
+emits to exactly that location. Compiling to the wrong target, so that emu keeps
+loading the old bytecode, is this repository's most notorious time sink. The
+symptom is edits that appear to do nothing.
 :::
 
 Alternatively `cd appl/cmd; mk install` after adding `countfs.dis` to the
@@ -118,13 +121,13 @@ echo: write error: unknown control request
 On a booted system with `mntgen` serving `/mnt`, you would mount at `/mnt/count`
 directly.
 
-Note the last line. The bad verb failed **at the writer**, carrying the server's
-error text — which is the whole point of writes being RPCs.
+Note the last line: the bad verb failed **at the writer**, carrying the server's
+error text. That is what it means for writes to be RPCs.
 
 :::caution[The caller's half of that contract]
 When you are the *caller* of a 9P interface, a write is an RPC and its error
 reply is the server talking to you. A caller that logs the error and carries on
-has not handled it — and if it already consumed the data it meant to write, it
+has not handled it, and if it already consumed the data it meant to write, it
 has silently lost it. Servers get hardened over time, so a write that passed
 last month may be rejected today. Check the reply, surface the failure, and
 never discard the payload on error.
@@ -133,12 +136,12 @@ never discard the payload on error.
 ## Step 5 — The contract test
 
 The namespace sketch is a contract, and contracts get tests. The right tier for
-"service X serves files Y with behaviour Z" is an Inferno-side shell test — the
+"service X serves files Y with behaviour Z" is an Inferno-side shell test, the
 cheapest harness that can observe it.
 
 `tests/inferno/countfs.sh` asserts everything step 1 promised: the tree's
 contents, initial state, each verb's arithmetic, the log's line count and field
-layout, rejection of unknown verbs, and — importantly — that the *modes* hold.
+layout, rejection of unknown verbs, and, importantly, that the *modes* hold.
 Reading `ctl` fails; writing `value` fails. The security model is in the
 interface, so the test verifies it from the outside.
 
@@ -148,8 +151,8 @@ Two Inferno-`sh` rules the test demonstrates, both learned the hard way:
   the path, and a 644 script fails as *file does not exist*. CI enforces this.
 - **A failed `sh` redirection raises, even inside `if {...}`.** To assert
   "writing this file fails", make the *command* attempt the open
-  (`cp /dev/null $f`), not a redirection (`echo x > $f`) — the latter aborts the
-  whole script instead of failing the condition.
+  (`cp /dev/null $f`), not a redirection (`echo x > $f`). A redirection aborts
+  the whole script instead of failing the condition.
 
 ```sh
 ./emu/MacOSX/o.emu -r. /dis/sh.dis /tests/inferno/countfs.sh
@@ -167,8 +170,8 @@ entry to `man/4/INDEX`.
 
 ## Step 7 — What a real service adds
 
-`countfs` stops where the tutorial stops. Growing it into production is more of
-the same conventions, not different ones.
+`countfs` stops where the tutorial does. Growing it into a production service
+uses more of the same conventions rather than new ones.
 
 **Per-session state** → the `clone` pattern: reading `clone` allocates a session
 directory. `appl/cmd/gpusrv.b` has the best header comment in the tree on this;
@@ -179,7 +182,7 @@ arrives; cancel on `Flush`. `appl/cmd/chatsrv.b` shows the pending-request idiom
 in about thirty lines.
 
 :::note[The fid is the session]
-The moment you hold per-client state — a parked read, a busy flag, a helper fd —
+The moment you hold per-client state (a parked read, a busy flag, a helper fd),
 key it to the fid and tear it down in `Clunk`, which 9P guarantees you receive
 even when the client dies. A global "busy" flag any client can wedge is the
 anti-pattern; exclusivity is `DMEXCL`.

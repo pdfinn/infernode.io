@@ -69,7 +69,7 @@ before.
 the hash of its contents, so identical data can only ever be stored once and
 stored data cannot be silently altered. **vac** packs a directory tree into it
 and hands you a single score standing for the whole tree. Both come from Plan 9,
-and both are documented in the manual — `venti(2)`, `ventisrv(8)`, `vacget(1)`,
+and both are documented in the manual: `venti(2)`, `ventisrv(8)`, `vacget(1)`,
 `vacfs(4)`.
 :::
 
