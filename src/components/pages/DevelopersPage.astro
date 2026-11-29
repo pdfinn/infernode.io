@@ -1,0 +1,172 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../Nav.astro';
+import Footer from '../Footer.astro';
+import { useTranslations, p, type Lang } from '../../i18n/utils';
+
+interface Props { lang?: Lang; }
+const { lang = 'en' } = Astro.props;
+const meta = useTranslations(lang).meta.developers;
+const t = useTranslations(lang).developersPage;
+
+// The guide is English-only; Starlight serves the same page under /zh/docs/,
+// which the sitemap leaves out, so both languages link to the English one.
+const guide = '/docs/build/tools/';
+const skills = 'https://github.com/infernode-os/infernode/tree/master/.claude/skills';
+
+const eyebrow = 'mb-4 text-sm font-medium tracking-widest uppercase text-accent';
+const h2 = 'text-3xl font-bold tracking-tight sm:text-4xl';
+const code = '[&_code]:rounded [&_code]:bg-bg [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.85em] [&_code]:text-text';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Limbo Language (Inferno) for VS Code',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'macOS, Linux, Windows',
+    url: 'https://marketplace.visualstudio.com/items?itemName=InferNode.limbo',
+    license: 'https://opensource.org/licenses/MIT',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+];
+---
+
+<Base title={meta.title} description={meta.description} lang={lang} keywords={t.keywords} jsonLd={jsonLd}>
+  <Nav lang={lang} />
+  <main class="overflow-x-clip px-6 pt-32 pb-24">
+    <!-- Hero -->
+    <section class="relative mx-auto max-w-4xl text-center">
+      <div class="absolute inset-0 -top-24 mx-auto h-96 w-96 rounded-full bg-accent/10 blur-3xl"></div>
+      <div class="relative">
+        <i class="ph ph-code mb-6 block text-6xl text-accent" aria-hidden="true" />
+        <p class={eyebrow}>{t.eyebrow}</p>
+        <h1 class="mb-6 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">{t.title}</h1>
+        <p class="mx-auto mb-10 max-w-2xl text-lg text-text-muted" set:html={t.intro} />
+        <div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a href="#editors" class="rounded-lg bg-accent px-8 py-3 font-medium text-white transition hover:bg-accent-glow">{t.ctaPrimary}</a>
+          <a href={guide} class="rounded-lg border border-border px-8 py-3 font-medium text-text-muted transition hover:border-accent hover:text-text">{t.ctaSecondary}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo -->
+    <figure class="mx-auto mt-20 max-w-4xl">
+      <div class="overflow-hidden rounded-xl border border-border bg-black">
+        <img src="/developers/vscode-demo.gif" alt={t.demoAlt} loading="lazy" class="block h-auto w-full" />
+      </div>
+      <figcaption class="mt-3 text-center text-sm text-text-muted">{t.demoCaption}</figcaption>
+    </figure>
+
+    <!-- Editors -->
+    <section id="editors" class="mx-auto mt-32 max-w-5xl scroll-mt-24">
+      <div class="mb-12 text-center">
+        <p class={eyebrow}>{t.editorsEyebrow}</p>
+        <h2 class={`mb-4 ${h2}`}>{t.editorsTitle}</h2>
+        <p class={`mx-auto max-w-2xl text-lg text-text-muted ${code}`} set:html={t.editorsIntro} />
+      </div>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {t.editors.map((e) => (
+          <div class={`flex min-w-0 flex-col rounded-xl border bg-bg-surface p-6 ${e.featured ? 'border-accent/60 sm:col-span-2 lg:col-span-1' : 'border-border'}`}>
+            <h3 class="text-lg font-semibold">{e.name}</h3>
+            {e.note && <p class="text-xs text-text-muted">{e.note}</p>}
+            <p class={`mt-3 mb-4 flex-1 text-sm leading-relaxed text-text-muted ${code}`} set:html={e.body} />
+            {e.badge && <p class="mb-3 text-xs text-text-muted"><i class="ph ph-hourglass-medium mr-1" aria-hidden="true" />{e.badge}</p>}
+            <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
+              {e.links.map((l) => (
+                <a href={l.href} class="text-accent hover:underline" target="_blank" rel="noopener">{l.label} &rarr;</a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Live system -->
+    <section class="mx-auto mt-32 max-w-5xl">
+      <div class="mb-12 text-center">
+        <p class={eyebrow}>{t.liveEyebrow}</p>
+        <h2 class={`mb-4 ${h2}`}>{t.liveTitle}</h2>
+        <p class="mx-auto max-w-2xl text-lg text-text-muted" set:html={t.liveIntro} />
+      </div>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {t.live.map((c) => (
+          <div class="min-w-0 rounded-xl border border-border bg-bg-surface p-6">
+            <i class={`ph ${c.icon} mb-4 block text-2xl text-accent`} aria-hidden="true" />
+            <h3 class="mb-2 text-lg font-semibold">{c.title}</h3>
+            <p class={`text-sm leading-relaxed text-text-muted ${code}`} set:html={c.body} />
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Board -->
+    <section id="board" class="mx-auto mt-32 max-w-5xl scroll-mt-24">
+      <div class="grid items-center gap-10 lg:grid-cols-2">
+        <div class="min-w-0">
+          <p class={eyebrow}>
+            {t.boardEyebrow}
+            <span class="ml-2 rounded-full border border-accent/50 px-2 py-0.5 align-middle text-[0.7rem] tracking-normal normal-case">{t.boardBadge}</span>
+          </p>
+          <h2 class={`mb-6 ${h2}`}>{t.boardTitle}</h2>
+          <p class="mb-4 leading-relaxed text-text-muted" set:html={t.boardBody} />
+          <p class={`leading-relaxed text-text-muted ${code}`} set:html={t.boardHow} />
+        </div>
+        <div class="min-w-0">
+          <div class="overflow-hidden rounded-xl border border-border bg-bg-surface">
+            <div class="border-b border-border px-4 py-2 text-xs text-text-muted">{t.codeLabel}</div>
+            <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-text"><code>{`{
+  "type": "limbo",
+  "request": "launch",
+  "name": "Debug on the Jetson",
+  "program": "\${file}",
+  "board": "tcp!jetson!17020"
+}`}</code></pre>
+          </div>
+          <p class={`mt-3 text-sm text-text-muted ${code}`} set:html={t.boardNote} />
+        </div>
+      </div>
+    </section>
+
+    <!-- Xenith -->
+    <section class="mx-auto mt-32 max-w-5xl">
+      <div class="grid items-center gap-10 md:grid-cols-2">
+        <a href={p('/xenith', lang)} class="block min-w-0 overflow-hidden rounded-xl border border-border transition hover:border-accent">
+          <img src="/xenith/agent-glenda.webp" alt="" width="1600" height="1000" loading="lazy" class="block h-auto w-full" />
+        </a>
+        <div class="min-w-0">
+          <p class={eyebrow}>{t.xenithEyebrow}</p>
+          <h2 class={`mb-6 ${h2}`}>{t.xenithTitle}</h2>
+          <p class="mb-4 leading-relaxed text-text-muted" set:html={t.xenithBody} />
+          <ul class={`mb-6 space-y-2 text-sm leading-relaxed text-text-muted ${code}`}>
+            {t.xenithPoints.map((pt) => (
+              <li class="flex gap-2"><i class="ph ph-arrow-right mt-1 shrink-0 text-accent" aria-hidden="true" /><span set:html={pt} /></li>
+            ))}
+          </ul>
+          <a href={p('/xenith', lang)} class="text-sm font-medium text-accent hover:underline" set:html={t.xenithLink} />
+        </div>
+      </div>
+    </section>
+
+    <!-- Agents -->
+    <section class="mx-auto mt-32 max-w-3xl rounded-xl border border-border bg-bg-surface p-8 text-center">
+      <i class="ph ph-robot mb-4 block text-3xl text-accent" aria-hidden="true" />
+      <p class={eyebrow}>{t.agentsEyebrow}</p>
+      <h2 class="mb-4 text-2xl font-bold tracking-tight">{t.agentsTitle}</h2>
+      <p class={`mb-6 leading-relaxed text-text-muted ${code}`} set:html={t.agentsBody} />
+      <a href={skills} class="text-sm font-medium text-accent hover:underline" target="_blank" rel="noopener" set:html={t.agentsLink} />
+    </section>
+
+    <!-- CTA -->
+    <section class="mx-auto mt-32 max-w-3xl text-center">
+      <h2 class={`mb-4 ${h2}`}>{t.ctaTitle}</h2>
+      <p class="mb-8 text-lg text-text-muted" set:html={t.ctaBody} />
+      <div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <a href={guide} class="rounded-lg bg-accent px-8 py-3 font-medium text-white transition hover:bg-accent-glow">{t.ctaDocs}</a>
+        <a href="/docs/build/" class="rounded-lg border border-border px-6 py-3 font-medium text-text-muted transition hover:border-accent hover:text-text">{t.ctaService}</a>
+        <a href="/docs/build/limbo/" class="rounded-lg border border-border px-6 py-3 font-medium text-text-muted transition hover:border-accent hover:text-text">{t.ctaLimbo}</a>
+      </div>
+    </section>
+  </main>
+  <Footer lang={lang} />
+</Base>

@@ -50,6 +50,11 @@ export const ui: Ui = {
       description:
         'Veltro 是一个驻留在你的命名空间中、而非某个应用程序里的 AI 智能体。由经模型检查的操作系统级命名空间隔离封闭,具备自主能力,并可跨设备组合。',
     },
+    developers: {
+      title: '开发者 — 在 VS Code、Vim 和你自己的编辑器中编写 Limbo | InferNode',
+      description:
+        '在 VS Code、Vim、Sublime Text、Visual Studio、Notepad++ 或 JetBrains IDE 中为 InferNode 编写 Limbo。原生编译器边写边报错,一个可以运行程序的 InferNode,以及在开发板上同样可用的调试器。',
+    },
     xenith: {
       title: 'Xenith — 面向代码、写作与 AI 智能体的开源文本编辑器',
       description:
@@ -69,6 +74,7 @@ export const ui: Ui = {
     useCases: '应用场景',
     quickStart: '快速开始',
     docs: '文档',
+    developers: '开发者',
     platform: '平台',
     examples: '示例',
     iot: '物联网与嵌入式',
@@ -83,6 +89,7 @@ export const ui: Ui = {
     xenith: 'Xenith',
     compare: '对比',
     manifesto: '宣言',
+    developers: '开发者',
     github: 'GitHub',
   },
 
@@ -964,5 +971,80 @@ export const ui: Ui = {
     installCta: '全部下载',
 
     credit: 'Xenith 站在 Rob Pike 的 Acme 之上,也受益于 Caerwyn Jones 的 Acme SAC,它让 Acme 走出 Plan 9,成为一个自成一体的系统。',
+  },
+  devBand: {
+    eyebrow: '面向开发者',
+    title: '用你自己的编辑器。',
+    body: '在 VS Code、Vim、Sublime Text、Visual Studio、Notepad++ 和 JetBrains IDE 中编写 Limbo、Inferno shell 和 <code class="font-mono text-sm text-accent">mk</code>,由 InferNode 自己的编译器检查。在编辑器里把程序放进一个正在运行的 InferNode,并在那里调试。',
+    points: [
+      { icon: 'ph-check-circle', title: '边写边报错', body: '来自原生编译器,与构建结果一致。' },
+      { icon: 'ph-terminal-window', title: '运行中的系统', body: '在编辑器启动并保持运行的 InferNode 中执行。' },
+      { icon: 'ph-bug', title: '真正的调试器', body: '断点、调用栈、变量和线程,全部经由 9P。' },
+    ],
+    cta: '开发者工具 &rarr;',
+  },
+
+  developersPage: {
+    keywords: 'Limbo, Limbo 语言, Inferno, InferNode, VS Code 扩展, Vim, Neovim, Sublime Text, Visual Studio, Notepad++, JetBrains, 调试器, 远程调试, 嵌入式调试, 树莓派, Jetson, 9P, Acme, Xenith, 编程智能体, Claude Code',
+    eyebrow: '开发者',
+    title: '你的编辑器,一个运行中的 InferNode。',
+    intro: '在你已经在用的编辑器里写 Limbo。它用 InferNode 自己的编译器检查代码,在运行中的 InferNode 里执行程序,并在那里或在程序所针对的开发板上调试。',
+    ctaPrimary: '选择编辑器',
+    ctaSecondary: '阅读指南',
+    demoAlt: '在 VS Code 中把一个 Limbo 万花尺程序放进 InferNode 的 emu 运行,然后在绘制中途停在断点上,再一圈一圈地继续。',
+    demoCaption: 'VS Code 在 InferNode 中运行一个万花尺程序,在绘制中途停在断点上,再一圈一圈地继续。',
+
+    editorsEyebrow: '编辑器',
+    editorsTitle: '在你写代码的任何地方写 Limbo',
+    editorsIntro: '每一个都覆盖 InferNode 源码树所用的三种语言:Limbo、Inferno shell 和 <code>mk</code>。语法定义遵循原生编译器的词法分析器,每个包每晚都会针对 InferNode 的主分支测试。',
+    editors: [
+      { name: 'VS Code', note: '也支持 VSCodium、Cursor 等', body: '边写边报错、构建安装、在运行中的 InferNode 里执行、完整的调试器,以及在开发板上调试。', links: [{ label: 'Marketplace', href: 'https://marketplace.visualstudio.com/items?itemName=InferNode.limbo' }, { label: '源码', href: 'https://github.com/infernode-os/vscode-limbo' }], badge: 'Open VSX 上架审核中', featured: true },
+      { name: 'Vim 和 Neovim', note: '', body: '语法高亮和缩进,<code>gf</code> 跟随 <code>include</code>,<code>:make</code> 把编译器的错误放进 quickfix 列表。', links: [{ label: 'vim-limbo', href: 'https://github.com/infernode-os/vim-limbo' }] },
+      { name: 'Sublime Text', note: '', body: '语法高亮、Goto Symbol,以及把编译器错误标在对应行上的构建。', links: [{ label: 'sublime-limbo', href: 'https://github.com/infernode-os/sublime-limbo' }] },
+      { name: 'Visual Studio', note: '2022 和 2026', body: '语法高亮、注释切换、括号匹配和缩进。', links: [{ label: 'visualstudio-limbo', href: 'https://github.com/infernode-os/visualstudio-limbo' }] },
+      { name: 'Notepad++', note: '', body: '语法高亮、代码折叠,并在函数列表中列出每个函数。', links: [{ label: 'notepadpp-limbo', href: 'https://github.com/infernode-os/notepadpp-limbo' }] },
+      { name: 'JetBrains IDE', note: 'IntelliJ、GoLand、CLion 等', body: '通过 TextMate Bundles 使用 VS Code 扩展的语法定义进行高亮。', links: [{ label: '使用方法', href: 'https://github.com/infernode-os/vscode-limbo#in-jetbrains-ides' }] },
+    ],
+
+    liveEyebrow: '不只是语法高亮',
+    liveTitle: '编辑器驱动一个运行中的系统',
+    liveIntro: '编辑器留在宿主机上,程序运行在 InferNode 中。在 VS Code 里,两者连成一体。',
+    live: [
+      { icon: 'ph-check-circle', title: '真正的编译器', body: '源码树自己的 <code>limbo</code> 在你保存之前就检查缓冲区,所以你看到的错误就是构建会给出的错误。被包含文件中的错误也会显示在 <code>include</code> 那一行。' },
+      { icon: 'ph-hammer', title: '按源码树的方式构建', body: '构建安装用原生工具运行 <code>mk install</code>,每个模块都放到运行时加载它的位置,不会落到没人读取的路径上。' },
+      { icon: 'ph-terminal-window', title: '运行中的 InferNode', body: '按下 &#9654;,程序就在编辑器内的 InferNode 终端中运行,出现 <code>;</code> 提示符。系统在多次运行之间保持运行,每次运行都会重新加载你重新构建的模块。' },
+      { icon: 'ph-bug', title: '真正的调试器', body: '断点、单步、调用栈,局部和全局变量像文件夹一样展开。条件断点、命中计数和日志点。无需 <code>launch.json</code>。' },
+      { icon: 'ph-warning-octagon', title: '停在出错的地方', body: '未捕获的异常(空引用、数组越界、<code>raise</code>)会让程序停在出错的那一行,调用栈和变量保持原样。' },
+      { icon: 'ph-tree-structure', title: '每一个线程', body: '程序创建的每个 Prog 都是一个线程,共享同样的断点。一个停下,全部停下,就像 Go 的调试器对待 goroutine 一样。' },
+    ],
+
+    boardEyebrow: '远程调试',
+    boardTitle: '在程序运行的开发板上调试',
+    boardBody: '需要摄像头、GPU 或触摸屏的程序,最好在它运行的地方调试。把启动配置指向一块树莓派或 Jetson,VS Code 会在你的机器上构建程序,放到开发板上,并在那里调试,断点、调用栈和变量都和本地一样。你也可以按名称附加到开发板上已经在运行的服务,分离时让它继续运行。',
+    boardHow: '没有需要加固或打隧道的调试协议。开发板的调试器就是一棵文件树,你的编辑器用你的密钥挂载它,经过认证和加密,和挂载任何其他远程资源一样。在 InferNode 里,跨网络调试只是又一个可以挂载的东西。',
+    boardBadge: '即将推出',
+    boardNote: '编辑器这一端已经在 VS Code 扩展中。开发板那一端 <code>svc/debug</code> 尚未进入 InferNode 正式版本。',
+    codeLabel: 'launch.json',
+
+    xenithEyebrow: '或者在系统内部工作',
+    xenithTitle: 'Xenith,原生环境',
+    xenithBody: 'Xenith 是 InferNode 自己的环境,源自 Plan 9 的 Acme,也是它最接近原生 IDE 的东西。shell、plumber 和每个挂载的服务都在它的窗口里,智能体也在你身边的窗口中工作。它同样能配合你已有的工具:',
+    xenithPoints: [
+      '<code>xen file.b</code> 在 Xenith 中打开宿主机上的文件,<code>xen -w</code> 可以作为你的 <code>EDITOR</code>。',
+      '在任何终端里运行 <code>plumb foo.b:42</code>,就会在你正在运行的 Xenith 中打开该文件并跳到那一行。',
+      '你通过 ssh 登录的另一台机器上的文件,可以从那里 plumb 到你桌面上的 Xenith,保存时写回那台机器。',
+    ],
+    xenithLink: '了解 Xenith &rarr;',
+
+    agentsEyebrow: '与编程智能体一起',
+    agentsTitle: '源码树也为智能体而写',
+    agentsBody: 'InferNode 的源码会告诉编程智能体如何在其中工作。<code>CLAUDE.md</code> 给出构建规则、陷阱和测试,项目技能则是针对具体任务的操作手册:写代码之前先勾画命名空间、编写 9P 服务、无界面测试 GUI。智能体可以用 <code>plumb</code> 在 Xenith 中为你打开文件。',
+    agentsLink: 'GitHub 上的技能 &rarr;',
+
+    ctaTitle: '开始构建',
+    ctaBody: '指南涵盖每个编辑器的配置、调试器、Xenith 和参考文档。指南为英文。',
+    ctaDocs: '编辑器与工具指南',
+    ctaService: '编写 9P 服务',
+    ctaLimbo: '学习 Limbo',
   },
 };
