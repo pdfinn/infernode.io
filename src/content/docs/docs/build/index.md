@@ -38,12 +38,14 @@ the practice; that page is the theory, and the tutorial assumes it.
 
 - **[Writing a 9P service](/docs/build/9p-service/)**: the seven steps, from
   sketch to man page
-- **[Limbo for Go programmers](/docs/build/limbo-for-go-programmers/)**: the
-  mapping, and the four gotchas that actually bite
+- **[Limbo for Go programmers](/docs/build/limbo-for-go-programmers/)**: what
+  Limbo does that Go can't, the mapping, and five differences to watch for
 
 :::tip[If you write Go, you are most of the way there]
 Limbo has `spawn` where Go has `go`, channels with `alt` instead of `select`,
 garbage collection, and type-inferring `:=`. Concurrency will feel like home.
-The load-bearing differences are modules loaded at runtime and a handful of
-sharp edges, both covered on the Limbo page.
+What Go doesn't have is the interesting part: one build that runs on every
+machine, modules loaded at runtime from any path (even another machine's), and
+no collector pauses. The Limbo page covers those, and the few habits from Go to
+leave behind.
 :::

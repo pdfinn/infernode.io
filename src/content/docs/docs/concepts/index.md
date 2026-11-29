@@ -43,8 +43,8 @@ agent, uses it with `open`, `read` and `write`. There are no SDKs, protocol
 buffers or generated clients.
 
 :::note[The comparison worth making]
-This is conceptually what MCP does for AI tools, except the protocol is forty
-years older and simpler, and every tool that already exists speaks it. An agent
+This is conceptually what MCP does for AI tools, except the protocol is decades
+older and simpler, and every tool that already exists speaks it. An agent
 does not need an integration written for each capability; it needs a namespace.
 :::
 

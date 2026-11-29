@@ -35,11 +35,13 @@ The current state of each board is kept in the
 appl/ → dis/            Limbo programs: sh, Tk apps, Lucia, Veltro…     (identical to hosted)
 ───────────────────────────────────────────────────────────────────────
 os/init/                the first Limbo: osinit, USB class drivers
-lib*/                   Dis VM + ARM64 JIT, Tk, draw, crypto, math
+lib*/                   Dis VM + ARM64 and RISC-V JITs, Tk, draw, crypto, math
 os/port  os/ip          the portable kernel and TCP/IP, from upstream Inferno
 os/arm64                boot, traps, SMP, kmain — any AArch64 board
+os/riscv64              the same for any RV64GC board
 os/bcm                  what the Raspberry Pi SoCs share
-os/bcm2837 │ os/bcm2711 │ os/virt
+os/bcm2837 │ os/bcm2711 │ os/bcm2712 │ os/virt          (ARM64)
+os/riscvvirt │ os/mpfs                                  (RISC-V)
                         one board each: addresses, interrupt numbers, RNG, device list
 ```
 

@@ -1,13 +1,52 @@
 ---
 title: Limbo for Go programmers
-description: The mapping, and the four gotchas that actually bite.
+description: What Limbo does that Go can't, how Go maps onto it, and five differences to watch for.
 sidebar:
   order: 3
 ---
 
 Limbo and Go share an ancestor (Rob Pike and Ken Thompson worked on both), so
-if you write Go, the concurrency model will feel like home. Most of what differs
-is in the modules.
+if you write Go, the concurrency model will feel like home. The differences are
+mostly in Limbo's favour, and they are the reason InferNode works the way it
+does.
+
+## What Limbo gives you that Go doesn't
+
+**One build for every machine.** Limbo compiles to Dis, a portable bytecode,
+not to a native binary. The same `.dis` file runs on macOS, Linux, Windows,
+Android and iOS, and on a Raspberry Pi or a RISC-V board with no operating
+system underneath. On bare-metal ARM64 and RISC-V it is compiled just in time. There is
+no cross-compiler and no per-platform build matrix.
+
+**Code loaded at runtime, from anywhere.** A module is loaded by path with
+`load`, when the program asks for it. That path can be on another machine:
+mount a laptop's `/dis` on a Pi, and the Pi runs the laptop's latest build the
+next time the module loads, with nothing copied or reinstalled. Interfaces are
+type-checked at load time, so a mismatched module is refused rather than
+crashing later.
+
+**The namespace chooses the implementation.** Because loading a module is
+opening a file, which implementation a program gets depends on what is bound
+at that path in its namespace. You can swap in a test double, a remote
+service or a restricted version without changing the program. It also means
+module access is a capability, granted or withheld like any other file.
+
+**No collector pauses.** Memory is reference-counted, so most of it is freed
+the moment the last reference goes. A small incremental collector handles
+cycles in bounded steps between time slices. That keeps latency even for
+sensors, audio and control loops.
+
+**Sum types.** A `pick` ADT is a tagged union with a closed set of variants,
+and a `pick` statement takes it apart by variant. Go has no equivalent; the
+nearest is an interface and a type switch, which any type can join.
+
+**Lists and tuples built in.** `list of T` with `hd`, `tl` and `::` covers
+most of what you would reach for a slice-and-append loop to do, and tuples are
+ordinary values: functions return them, and `(n, err) := f()` takes them apart.
+
+**One language, top to bottom.** The shell, the window system and Veltro are
+all written in Limbo, so the code you read to understand the system is the
+same kind of code you write to extend it.
 
 ## The mapping
 
@@ -48,11 +87,9 @@ init(nil: ref Draw->Context, args: list of string)
 
 `load` returning `nil` is a real and common failure — check it.
 
-The explicitness has a purpose. Loading a module is a filesystem operation, so
-**module access is a capability like any other file**, and that is what lets a
-namespace decide which implementation of an interface a process gets. It is the
-same mechanism as everything else in
-[Namespaces](/docs/concepts/namespaces/).
+The explicitness is what makes runtime loading and namespace-chosen
+implementations possible (see above). It is the same mechanism as everything
+else in [Namespaces](/docs/concepts/namespaces/).
 
 ## Concurrency
 
@@ -78,7 +115,7 @@ init(…)
 }
 ```
 
-## The gotchas that actually bite
+## Five differences to watch for
 
 **`>>` is a logical shift.** In Go you sign-extend with `(x << n) >> n`. In Limbo
 `>>` does not sign-extend, so that idiom silently produces the wrong value.
