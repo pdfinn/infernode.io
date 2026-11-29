@@ -16,19 +16,19 @@ InferNode and relaunch it**. If you set up a key and Veltro still does not
 answer, this is almost always why.
 :::
 
-## Windows — already done
+## Windows: already done
 
 `setup-windows.bat` configures a backend as part of extraction. If you ran it
 in step 1, skip ahead to [Run the tour](/docs/quick-start/run-the-tour/).
 
-## macOS and Linux, from a release — the first-run wizard
+## macOS and Linux, from a release: the first-run wizard
 
 InferNode notices that no model is configured and Veltro opens with a greeting
 and a dialogue titled **LLM Setup** in the conversation zone:
 
 > Choose how to connect to an AI model:
 
-Three buttons. Pick what matches what you have.
+It offers three buttons. Pick the one that matches what you have.
 
 ### Remote API
 
@@ -47,8 +47,8 @@ You run Ollama or another OpenAI-compatible server. **Settings** opens on the
 2. Choose the Ollama backend
 3. Set the URL, e.g. `http://localhost:11434/v1`
 
-Ollama must be running *before* you start InferNode — `ollama serve`, or
-`sudo systemctl start ollama`.
+Ollama must be running *before* you start InferNode (`ollama serve`, or
+`sudo systemctl start ollama`).
 
 ### Remote 9P
 
@@ -58,18 +58,18 @@ Settings opens on **LLM Service**:
 1. Switch **Mode** to `Remote (9P)`
 2. Enter that machine's dial address: `tcp!host!port`
 
-The client needs no model, no API key, and no GPU — it mounts someone else's
-model as a directory. This is the arrangement in
+The client needs no model, API key, or GPU of its own: it mounts the other
+machine's model as a directory. This is the arrangement in
 [Headless InferNode: mounting an LLM as a filesystem](https://github.com/infernode-os/infernode/blob/master/docs/HEADLESS-LLM-DAEMON.md).
 
 :::note[Where the key goes]
-Keys are held by **factotum**, InferNode's credential agent, not written into a
-config file. Veltro cannot read them — its `keyring` tool can only *tell you*
-that a credential is needed and open the app. Retrieving key material is outside
-the agent's namespace entirely. Step 6 is about why that distinction matters.
+Keys are held by **factotum**, InferNode's credential agent, rather than written
+into a config file. Veltro cannot read them. Its `keyring` tool can only *tell
+you* that a credential is needed and open the app; retrieving key material is
+outside the agent's namespace. Step 6 explains why that distinction matters.
 :::
 
-## From a clone — the guided script
+## From a clone: the guided script
 
 If you built from source rather than downloading a release, there is a guided
 setup that does the whole thing before you ever launch:
@@ -78,15 +78,15 @@ setup that does the whole thing before you ever launch:
 ./setup-macos.sh      # or ./setup-linux.sh
 ```
 
-It offers the same choice — Anthropic key or local Ollama — then validates the
-key against the API, offers to add it to your shell profile, pulls the Ollama
-model if you picked that route, and writes the config. It also offers to set up
+It offers the same choice, an Anthropic key or local Ollama. For a key, it
+validates it against the API and offers to add it to your shell profile; for
+Ollama, it pulls the model. Then it writes the config. It also offers to set up
 an optional Brave Search key so Veltro can search the web.
 
 These scripts are **not** in the release tarballs; they live in the repository.
 Release users get the wizard above.
 
-## Headless — edit the config
+## Headless: edit the config
 
 There is no wizard without a GUI. The same configuration is a file:
 
@@ -113,12 +113,13 @@ Optional: `auth=keyring` and `keyfile=` for authenticated remote mounts, and
 `temperature=` to override sampling.
 
 :::note[The file is yours, not the project's]
-`lib/ndb/llm` is git-ignored — the tracked file is `lib/ndb/llm.example`, and it
-ships blank on purpose. The boot profile seeds `$HOME/.infernode/lib/ndb/llm`
-from that template on first run, and Settings writes the seeded copy thereafter.
-A non-empty `url=` is what tells InferNode a model is configured, so a stray
-value in the template would send a fresh install to an endpoint that does not
-exist and skip the wizard that would have fixed it.
+`lib/ndb/llm` is git-ignored. The tracked file is `lib/ndb/llm.example`, and it
+ships blank on purpose: a non-empty `url=` is what tells InferNode a model is
+configured, so a stray value in the template would send a fresh install to an
+endpoint that does not exist, and skip the wizard that would have fixed it.
+
+On first run, the boot profile seeds `$HOME/.infernode/lib/ndb/llm` from that
+template, and from then on Settings writes to the seeded copy.
 :::
 
 For an API key without the GUI, set `ANTHROPIC_API_KEY` in the environment
@@ -135,7 +136,7 @@ open Settings yourself.
 ## Verify
 
 Relaunch InferNode. You have this step when the **LLM Setup** dialogue does
-*not* appear — it only shows when no model is configured, so its absence is the
+*not* appear. It shows only when no model is configured, so its absence is the
 confirmation.
 
 <div class="expected">
@@ -152,16 +153,16 @@ If Veltro answers, you are done.
 
 ## Troubleshooting
 
-**Configured it, still no reply** — you did not relaunch. This catches everybody.
+**Configured it, still no reply**: you did not relaunch. This catches everybody.
 
-**Ollama route, nothing responds** — Ollama is not running. Start it before
+**Ollama route, nothing responds**: Ollama is not running. Start it before
 InferNode, not after.
 
-**"keyring auth requested but keyfile not found"** at boot — the remote 9P route
+**"keyring auth requested but keyfile not found"** at boot: the remote 9P route
 expects a key at `/lib/keyring/serve-llm`. Generate one on the serving machine
 with `./serve-llm.sh --gen-key`.
 
 ---
 
-Next: [Run the tour](/docs/quick-start/run-the-tour/) — now that Veltro can
+Next: [Run the tour](/docs/quick-start/run-the-tour/). Now that Veltro can
 think, let it show you the system.
