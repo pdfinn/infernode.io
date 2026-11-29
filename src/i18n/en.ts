@@ -362,7 +362,7 @@ export const ui = {
     veltroLink: "About Veltro &rarr;",
     luciaName: 'Lucia',
     luciaTagline: "Voice assistant",
-    luciaBody: "A hands-free way to work with Veltro. You talk; Veltro answers and acts. What it produces, and the context it is using, appear beside the conversation.",
+    luciaBody: "A hands-free way to work with Veltro. You talk; Veltro answers and acts, with what it produces and the context it is using beside the conversation. It has a built-in guided tour: say “start the tour”.",
     luciaLink: "Install it &rarr;",
     xenithName: 'Xenith',
     xenithLink: "About Xenith &rarr;",
@@ -825,7 +825,7 @@ export const ui = {
     xenithBody: "An IDE where you and Veltro work in the same windows. Every action the agent takes shows up as it happens, because it works through the same files you do.",
     luciaTitle: 'Lucia',
     luciaTagline: "Hands-free voice assistant",
-    luciaBody: "Talk to Veltro and it answers and acts, with no keyboard needed. Its results appear beside the conversation.",
+    luciaBody: "Talk to Veltro and it answers and acts, with no keyboard needed. Its results appear beside the conversation. To see what it can do, say “start the tour”.",
 
     finalCtaTitle: "Give your agent room to work.",
     finalCtaIntro: 'Veltro is open source, MIT licensed, and runs on any system you control.',

@@ -5,8 +5,9 @@ sidebar:
   order: 3
 ---
 
-Most systems introduce themselves with a screenshot. InferNode introduces itself
-by having the agent drive the machine while you watch.
+Lucia, InferNode's voice assistant, has a built-in guided tour. Most systems
+introduce themselves with a screenshot; InferNode has the agent drive the
+machine while you watch.
 
 The tour is not a recording. Veltro reads a plain-text outline and carries it
 out with the same tools it uses for any other task: it launches applications,
@@ -20,23 +21,23 @@ mounted into its namespace before it started. Step 6 is about that boundary.
 
 ## Start it
 
-**In Lucia**, type this into the conversation zone:
+**In Lucia**, say it or type it into the conversation zone:
 
 ```
-run the tour
+start the tour
 ```
 
 **Headless or in a terminal**, from the Inferno prompt:
 
 ```sh
-; veltro 'run the tour'
+; veltro 'start the tour'
 ```
 
 Or start the REPL first and ask from there:
 
 ```sh
 ; repl
-> run the tour
+> start the tour
 ```
 
 ## What happens
@@ -96,7 +97,7 @@ one and did not relaunch. Go back to
 
 :::tip[Skip ahead freely]
 The tour is long by design, and you do not have to finish it. Say `skip`, or
-just close it and move to step 4. You can always come back with `run the tour`.
+just close it and move to step 4. You can always come back with `start the tour`.
 :::
 
 ---

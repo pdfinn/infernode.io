@@ -67,8 +67,10 @@ and the first thing it does is clear the tag from the bundle. It also configures
 an LLM backend.
 :::
 
-Windows code signing is provided by the [SignPath Foundation](https://signpath.org/),
-a non-profit that signs open-source releases with certificates issued by SSL.com.
+The Windows build is not code-signed yet. Signing through the
+[SignPath Foundation](https://signpath.org/), a non-profit that signs
+open-source releases with certificates issued by SSL.com, is being set up;
+until it is live, `setup-windows.bat` is what gets past SmartScreen.
 
 ## Headless, container, or server
 
@@ -115,11 +117,12 @@ Fourth Edition (20120928)
 That is InferNode reporting its kernel version through a file. Doing everything
 through files is the central idea of the system, and the subject of step 4.
 
-:::note[Lucia]
-The three-zone window is **Lucia**, InferNode's GUI. Each zone is a separate
-surface that programs and agents write to through the filesystem, rather than a
-pane in a terminal emulator. That is how an agent can put a document in front of
-you without using a GUI toolkit.
+:::note[Assistant or Desktop]
+When InferNode starts, the login screen offers two interfaces. **Assistant** is
+Lucia: a three-zone window where you talk to Veltro by voice or keyboard, and
+where agents put documents in front of you by writing files. **Desktop** is the
+traditional Plan 9-style desktop of overlapping windows and a shell. This guide
+uses Assistant; your choice is remembered for next time.
 :::
 
 ## Checking the download (optional)
