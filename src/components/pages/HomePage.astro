@@ -7,7 +7,6 @@ import Security from '../Security.astro';
 import HowItWorks from '../HowItWorks.astro';
 import Alternatives from '../Alternatives.astro';
 import Products from '../Products.astro';
-import Mobile from '../Mobile.astro';
 import QuickStart from '../QuickStart.astro';
 import Footer from '../Footer.astro';
 import { useTranslations, type Lang } from '../../i18n/utils';
@@ -23,10 +22,9 @@ const meta = useTranslations(lang).meta.home;
     <Hero lang={lang} />
     <DemoVideo lang={lang} />
     <Security lang={lang} />
-    <HowItWorks lang={lang} />
     <Alternatives lang={lang} />
+    <HowItWorks lang={lang} />
     <Products lang={lang} />
-    <Mobile lang={lang} />
     <QuickStart lang={lang} />
   </main>
   <Footer lang={lang} />

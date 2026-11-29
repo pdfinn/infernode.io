@@ -21,7 +21,6 @@ const t = useTranslations(lang).security;
           <p set:html={t.p1} />
           <p set:html={t.p2} />
           <p set:html={t.p3} />
-          <p set:html={t.p4} />
           <a
             href={p('/security', lang)}
             class="inline-flex items-center gap-2 text-sm font-medium text-accent transition hover:text-accent/80"
@@ -93,20 +92,5 @@ const t = useTranslations(lang).security;
       </div>
     </div>
 
-    <!-- Post-Quantum Cryptography -->
-    <div class="mt-12 rounded-xl border border-border bg-bg-surface p-8">
-      <div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
-        <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-accent/10">
-          <i class="ph ph-atom text-xl text-accent" />
-        </div>
-        <div>
-          <div class="mb-3 flex flex-wrap items-center gap-3">
-            <h3 class="text-lg font-semibold">{t.pqTitle}</h3>
-          </div>
-          <p class="mb-4 text-sm leading-relaxed text-text-muted" set:html={t.pqP1} />
-          <p class="text-sm leading-relaxed text-text-muted" set:html={t.pqP2} />
-        </div>
-      </div>
-    </div>
   </div>
 </section>

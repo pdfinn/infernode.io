@@ -11,8 +11,8 @@ already exists in the tree so you can read the finished thing alongside each
 step.
 
 The service is `countfs`: a counter with three files and three control verbs.
-Deliberately tiny — small enough to hold in your head, complete enough to
-exercise every convention a real service uses.
+It is deliberately tiny: small enough to hold in your head, but complete enough
+to exercise the conventions every real service starts from.
 
 | Artifact | Path |
 |---|---|
@@ -25,8 +25,8 @@ Everything it produces compiles and passes in CI.
 
 ## Before you start
 
-You need a source checkout rather than a release — you are building bytecode, so
-you need the toolchain. See
+You need a source checkout rather than a release, because building bytecode
+needs the toolchain. See
 [QUICKSTART.md](https://github.com/infernode-os/infernode/blob/master/QUICKSTART.md)
 for the per-platform build.
 
@@ -36,14 +36,15 @@ the practice; that page is the theory, and the tutorial assumes it.
 
 ## The two pages here
 
-- **[Writing a 9P service](/docs/build/9p-service/)** — the seven steps, from
+- **[Writing a 9P service](/docs/build/9p-service/)**: the seven steps, from
   sketch to man page
-- **[Limbo for Go programmers](/docs/build/limbo-for-go-programmers/)** — the
-  mapping, and the four gotchas that actually bite
+- **[Limbo](/docs/build/limbo/)**: the language InferNode is written in, why
+  it exists, and what it is good at
 
-:::tip[If you write Go, you are most of the way there]
-Limbo has `spawn` where Go has `go`, channels with `alt` instead of `select`,
-garbage collection, and type-inferring `:=`. Concurrency will feel like home.
-The load-bearing differences are modules loaded at runtime and a handful of
-sharp edges — both covered on the Limbo page.
+:::tip[New to Limbo? Most people are.]
+InferNode services are written in Limbo, a small language from Bell Labs
+designed for distributed systems on small devices. The
+[Limbo page](/docs/build/limbo/) explains why it exists and what it is good
+at, and ends with a section for Go programmers, who will find much of it
+familiar.
 :::

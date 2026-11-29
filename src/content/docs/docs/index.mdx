@@ -5,13 +5,13 @@ description: Install InferNode, run the tour, and give a contained agent its fir
 
 import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-InferNode is a 64-bit Inferno® distribution: a complete operating system in
-15–30 MB of RAM, where every resource is a file, every process has its own
-private view of the filesystem, and AI agents are contained by that view rather
+InferNode is a 64-bit Inferno® distribution: a complete operating system that
+runs in 15–30 MB of RAM. Every resource is a file, and every process has its
+own private view of the filesystem. AI agents are contained by that view rather
 than by a policy engine.
 
 If you have never run it, start with the quick start. It takes about half an
-hour and ends with an agent doing work it cannot escape from.
+hour and ends with an agent working inside a boundary you set.
 
 <LinkCard
   title="Quick start"
@@ -27,7 +27,7 @@ hour and ends with an agent doing work it cannot escape from.
 
 <LinkCard
   title="Build a 9P service"
-  description="Write a real service end to end — design, code, test, man page — using one that ships in the tree."
+  description="Write a real service end to end (design, code, test, man page), using one that ships in the tree."
   href="/docs/build/"
 />
 
@@ -54,7 +54,7 @@ hour and ends with an agent doing work it cannot escape from.
 </CardGrid>
 
 :::note[Not everything is here yet]
-The reference material — man pages, the user manual, the compliance set — still
+The reference material (man pages, the user manual, the compliance set) still
 lives in the [source repository](https://github.com/infernode-os/infernode/tree/master/docs)
 while it is brought across. The quick start is complete.
 :::

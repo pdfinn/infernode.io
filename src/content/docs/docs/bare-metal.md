@@ -35,18 +35,20 @@ The current state of each board is kept in the
 appl/ → dis/            Limbo programs: sh, Tk apps, Lucia, Veltro…     (identical to hosted)
 ───────────────────────────────────────────────────────────────────────
 os/init/                the first Limbo: osinit, USB class drivers
-lib*/                   Dis VM + ARM64 JIT, Tk, draw, crypto, math
+lib*/                   Dis VM + ARM64 and RISC-V JITs, Tk, draw, crypto, math
 os/port  os/ip          the portable kernel and TCP/IP, from upstream Inferno
 os/arm64                boot, traps, SMP, kmain — any AArch64 board
+os/riscv64              the same for any RV64GC board
 os/bcm                  what the Raspberry Pi SoCs share
-os/bcm2837 │ os/bcm2711 │ os/virt
+os/bcm2837 │ os/bcm2711 │ os/bcm2712 │ os/virt          (ARM64)
+os/riscvvirt │ os/mpfs                                  (RISC-V)
                         one board each: addresses, interrupt numbers, RNG, device list
 ```
 
-The kernel image carries a small **recovery root** compiled into it —
-`osinit`, the shell and its builtins, file utilities, `dossrv`, the USB and
-Ethernet drivers — enough to reach the card and to give you a usable console
-if the card is bad. Everything else, including the whole desktop, comes off
+The kernel image has a small **recovery root** compiled into it: `osinit`,
+the shell and its builtins, file utilities, `dossrv`, and the USB and Ethernet
+drivers. That is enough to reach the card, and to give you a usable console if
+the card is bad. Everything else, including the whole desktop, comes off
 the card (or a file server) at boot.
 
 ## Headless, or with a desktop
@@ -54,12 +56,12 @@ the card (or a file server) at boot.
 The machine decides at boot by one question: **is there a screen?**
 
 **Headless**: no HDMI or DSI panel on a Pi; no `-device ramfb` under QEMU.
-The machine boots to a shell on the serial console with the full namespace,
-brings up Ethernet by DHCP, mounts the card and takes its userspace from it,
-so every command in `dis/` is there. A headless machine is administered over
-the serial line, the network console, or whatever it is told to serve: it is
-an Inferno system, so `listen`, `styxlisten` and `mount` are how it offers
-and takes services.
+The machine boots to a shell on the serial console with the full namespace.
+It brings up Ethernet by DHCP, mounts the card and takes its userspace from
+it, so every command in `dis/` is there. You administer a headless machine
+over the serial line, the network console, or whatever it is told to serve.
+It is an Inferno system, so it offers and takes services with `listen`,
+`styxlisten` and `mount`.
 
 **With a desktop**: a screen is present, so the same boot goes on to
 `wm/logon` (or straight past it, with `skiplogon`) and the Lucia desktop.
@@ -108,7 +110,7 @@ qemu-system-aarch64 -M virt -cpu cortex-a53 -smp 4 -m 1024 \
 ```
 
 A window opens on the Lucia desktop in under a minute, and the terminal you
-started QEMU from is the serial console — a root shell, the whole time.
+started QEMU from is the serial console, which is a root shell throughout.
 Leave `skiplogon` out for the login screen.
 
 **Headless**: use `-nographic` in place of `-serial stdio` and drop the last
@@ -150,12 +152,14 @@ is mirrored to HDMI once the framebuffer is up, but everything before that,
 and every panic, is on the serial line only.
 
 Each board has its own files and differences. The Pi 4B uses `start4.elf`,
-`fixup4.dat` and its own kernel image. The Zero 2 W takes the 3B+'s files
-as they are, with the radio firmware for its own CYW43436 on its card
-image, and joins the network over Wi-Fi or a USB adapter on its OTG port. The Pi 5 keeps its firmware in EEPROM,
-so the card holds `kernel_2712.img`, `config.txt` and the
-`bcm2712-rpi-5-b.dtb` and `bcm2712d0-rpi-5-b.dtb` device trees instead, and
-its serial console is on RP1's UART. The
+`fixup4.dat` and its own kernel image. The Zero 2 W takes the 3B+'s files as
+they are, plus the radio firmware for its own CYW43436 on its card image; it
+joins the network over Wi-Fi or a USB adapter on its OTG port. The Pi 5 keeps
+its firmware in EEPROM, so its card holds `kernel_2712.img`, `config.txt` and
+the `bcm2712-rpi-5-b.dtb` and `bcm2712d0-rpi-5-b.dtb` device trees instead.
+Its serial console is on RP1's UART.
+
+The
 [full manual](https://github.com/infernode-os/infernode/blob/master/docs/BAREMETAL.md)
-lists them, along with updating the kernel without pulling the card, the
-control files on the card, and debugging a boot.
+lists each board's files, along with how to update the kernel without pulling
+the card, the control files on the card, and how to debug a boot.

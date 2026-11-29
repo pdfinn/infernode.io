@@ -5,12 +5,11 @@ sidebar:
   order: 6
 ---
 
-Every system that runs AI agents claims to contain them. Almost all of them mean
-the same thing by it: the agent asks to do something, a policy engine decides
-whether to allow it, and the answer is usually no.
+Most systems that run AI agents contain them the same way: the agent asks to do
+something, and a policy engine decides whether to allow it.
 
-That is a *decision*. Decisions have bugs, gaps, and paths nobody enumerated.
-This step is about a different kind of answer.
+That is a *decision*, and decision code can have bugs, or miss cases nobody
+thought to list. This step shows a different kind of answer.
 
 ## Look at the boundary
 
@@ -21,7 +20,7 @@ From a shell inside the agent's environment:
 ```
 
 That is the complete list of paths the agent can reach. Grants are set per
-invocation — the `paths=` argument on a task or spawn — so your list depends on
+invocation, by the `paths=` argument on a task or spawn, so your list depends on
 how the agent was started rather than on a fixed default.
 
 Now pick anything that is *not* under one of those paths and try to reach it.
@@ -33,26 +32,26 @@ have no reason to be granted it:
 ls: stat /lib/keyring: file does not exist
 ```
 
-If `/lib` happens to be on your granted list, pick something else that is not —
-the point is the wording of the failure, not this particular path.
+If `/lib` happens to be on your granted list, pick another path that is not.
+What matters is the wording of the failure, not the particular path.
 
-Read that error again. It does not say *permission denied*. It says **file does
-not exist**.
+The error is **file does not exist**, not *permission denied*.
 
-That is called the **truthful environment**, and it buys more than tidiness. A
-confined process cannot map the shape of what it is being denied, because denial
-and nonexistence are the same observation. There is no probing oracle: an agent
-cannot walk a directory learning which paths exist-but-are-forbidden, because
-that category does not exist.
+This is called the **truthful environment**. Because denial and nonexistence are
+the same observation, a confined process cannot map the shape of what it is being
+denied. It has no way to probe: an agent cannot walk a directory learning which
+paths exist but are forbidden, because that category does not exist.
 
 ## Why that is the whole argument
 
-Nothing consulted a policy. No rule matched. No check ran and returned false.
+No policy was consulted to produce that error. The agent's namespace was built
+with only its granted paths mounted into it, so everything else is *absent*
+rather than forbidden. The process has no name for anything else, so there is
+no request to deny and no policy decision to get wrong.
 
-The agent's namespace was constructed with only its granted paths mounted into
-it. Everything else is not forbidden — it is *absent*. There is no name for it
-in that process's view of the world, so there is no request to deny and nothing
-for a policy engine to get wrong.
+The construction is in `nsconstruct->restrictns()`, using `FORKNS` to give the
+agent a private namespace and `NODEVS` to keep it from attaching new devices to
+get around that.
 
 :::note[Namespace]
 A **namespace** is a process's private view of the filesystem. It is not a
@@ -63,38 +62,35 @@ disagree completely about what `/` contains, and neither is wrong.
 
 ## The point is blast radius
 
-Containment is not about stopping an agent from misbehaving. Assume it does —
-through a bug, a bad instruction, a hostile web page, or a model that simply
-goes wrong. The question that matters is *how much damage is reachable*, and a
-namespace answers it in advance, structurally, before anything runs.
+Containment does not stop an agent from misbehaving. Assume it will, whether
+through a bug, a bad instruction, a hostile web page, or a model that goes wrong.
+The question that matters is *how much damage is reachable*, and a namespace
+answers it before anything runs.
 
-That is a different kind of answer from a policy engine, which bounds damage
-only insofar as its rules are complete and its enforcement code is correct on
-every path. A namespace has no rules to be incomplete. What was not mounted is
-not reachable, and that holds under conditions where rule evaluation does not:
+A policy engine bounds damage only as far as its rules are complete and its
+enforcement code is correct on every path. A namespace has no rules to be
+incomplete: what was not mounted is not reachable. That holds in cases where
+rule evaluation can fail:
 
-- **A bug in the agent** cannot widen it, because widening requires a mount.
-- **A prompt injection** cannot widen it. Nothing stops a model being persuaded
-  — InferNode's security model *assumes* it will be, and states plainly that
-  prompt text is not an authorization boundary. What the namespace guarantees is
-  the size of that failure: a subverted agent can still only touch what was
-  mounted. The blast radius is decided before the model ever runs.
-- **A compromised tool** inherits the same namespace and sees the same nothing.
-
+- **A bug in the agent** cannot widen the namespace, because widening requires a
+  mount.
+- **A prompt injection** cannot widen it either. A model can be persuaded;
+  InferNode's security model *assumes* it will be, and states plainly that
+  prompt text is not an authorization boundary. The namespace limits the size of
+  that failure: a subverted agent can touch only what was mounted, though it can
+  still misuse anything that was.
+- **A compromised tool** inherits the same namespace, so it is bounded by the
+  same grant.
 - **A subagent** can never reach more than its parent. A child forks an
   already-restricted namespace and can only narrow it further, so grants shrink
-  monotonically down the process tree. You do not need a policy engine to reason
-  about what a delegation chain can do — you read its namespace.
+  monotonically down the process tree. To see what a delegation chain can do,
+  you read its namespace.
 
 The subagent case still needs care, but the risk is inheriting *too much*, not
 gaining anything new. `spawn` takes an explicit `tools=` and `paths=` set, and a
 child that is handed its parent's full grant is no narrower than the parent was.
 `nsaudit` flags this as `SPAWN_INHERITANCE` when `spawn` is granted alongside
 durable host writes. Narrow the spawn, or stage the writes.
-
-The construction is in `nsconstruct->restrictns()`, using `FORKNS` to give the
-agent a private namespace and `NODEVS` to keep it from attaching new devices to
-get around the first part.
 
 ## Check it before you run it
 
@@ -107,10 +103,10 @@ question in advance, from an agent's capability configuration:
 ; nsaudit -d DIRA DIRB     # what changed between two configurations?
 ```
 
-It enforces nothing — the namespace does that. It is a pre-flight review that
-tells you what a configuration *will* permit, and flags the cases that matter.
-One of its rules exists specifically to catch grants to durable host paths where
-the agent's writes would persist with no way to undo them.
+It enforces nothing; the namespace does that. It is a pre-flight review that
+tells you what a configuration *will* permit and flags the cases that matter.
+One of its rules, for example, catches grants to durable host paths where the
+agent's writes would persist with no way to undo them.
 
 ## Verify
 
@@ -119,7 +115,7 @@ and understood why the error said what it said.
 
 <div class="expected">
 
-The test that matters is not that access failed. It is *how* it failed:
+What matters is *how* access failed:
 
 - `permission denied` would mean something decided, and something that decides
   can be wrong.
@@ -127,36 +123,10 @@ The test that matters is not that access failed. It is *how* it failed:
 
 </div>
 
-## Going further
-
-**The models.** The isolation design is specified in TLA+ and model-checked
-exhaustively, with SPIN models of the locking and of three fixed races, and
-CBMC harnesses on the kernel's copy code. The models, and a plain statement of
-what they do and do not cover, are in
-[`formal-verification/`](https://github.com/infernode-os/infernode/tree/master/formal-verification).
-
-**The security model.** The full threat model, including what containment does
-*not* cover, is in
-[Veltro's SECURITY.md](https://github.com/infernode-os/infernode/blob/master/appl/veltro/SECURITY.md).
-
-**Staged writes.** Where an agent is granted write access, those writes can be
-staged through a copy-on-write overlay so they are reviewed before they touch
-real files — `diff` what changed, then promote or revert it file by file. See
-[`appl/veltro/cowfs.b`](https://github.com/infernode-os/infernode/blob/master/appl/veltro/cowfs.b).
-
-**Agent provenance.** Veltro seals every trajectory — prompts, tool calls,
-completions, and the capability grants themselves — into the audit chain, with
-bulky payloads stored write-once in venti and pinned by SHA-256. The grant is
-part of the evidence: the namespace is the record. The interface is
-[`auditprov(2)`](https://github.com/infernode-os/infernode/blob/master/man/2/auditprov).
-
-**The whole strategy.** [Contain and restore](/docs/concepts/contain-and-restore/)
-covers all four layers in one place.
-
 ## Contain, then restore
 
-Containment bounds what can go wrong. It does not, by itself, tell you what
-*did* go wrong or put it back. Three further layers do:
+Containment bounds what can go wrong. On its own, it does not tell you what
+*did* go wrong, or put it back. Three further layers do that:
 
 | Layer | Mechanism | What it gives you |
 |---|---|---|
@@ -173,7 +143,7 @@ the restore half.
 **The bound is only as good as the grant.** A namespace holding both
 confidential reads and unrestricted egress lets a subverted model exfiltrate,
 and no prompt compensates for that. The standing invariant is never to combine
-the two — a worker gets exact read-only snapshots, or a constrained egress
+the two: a worker gets exact read-only snapshots or a constrained egress
 capability, not both.
 
 **Effects that left the machine do not come back.** A request that was sent, a
@@ -182,12 +152,38 @@ anything. Restore covers the filesystem, not the world.
 
 **`nsaudit` passing does not mean "safe."** It means free of the authority
 compositions `nsaudit` knows to check for. Prompt-injection propagation in
-particular is not statically decidable — once an agent acts on hostile data,
+particular is not statically decidable: once an agent acts on hostile data,
 effective authority is whatever the model decides, bounded by the grant. That
 ceiling is the one we advertise.
 :::
 
+## Going further
+
+**The models.** The isolation design is specified in TLA+ and model-checked
+exhaustively, with SPIN models of the locking and of three fixed races, and
+CBMC harnesses on the kernel's copy code. The models, and a plain statement of
+what they do and do not cover, are in
+[`formal-verification/`](https://github.com/infernode-os/infernode/tree/master/formal-verification).
+
+**The security model.** The full threat model, including what containment does
+*not* cover, is in
+[Veltro's SECURITY.md](https://github.com/infernode-os/infernode/blob/master/appl/veltro/SECURITY.md).
+
+**Staged writes.** Where an agent is granted write access, those writes can be
+staged through a copy-on-write overlay and reviewed before they touch real
+files: `diff` what changed, then promote or revert it file by file. See
+[`appl/veltro/cowfs.b`](https://github.com/infernode-os/infernode/blob/master/appl/veltro/cowfs.b).
+
+**Agent provenance.** Veltro seals every trajectory (prompts, tool calls,
+completions, and the capability grants themselves) into the audit chain, with
+bulky payloads stored write-once in venti and pinned by SHA-256. The grant is
+part of the evidence: the namespace is the record. The interface is
+[`auditprov(2)`](https://github.com/infernode-os/infernode/blob/master/man/2/auditprov).
+
+**The whole strategy.** [Contain and restore](/docs/concepts/contain-and-restore/)
+covers all four layers in one place.
+
 ---
 
-Next: [Your work survives](/docs/quick-start/your-work-survives/) — what is
+Next: [Your work survives](/docs/quick-start/your-work-survives/): what is
 durable, what an update replaces, and how to get yesterday back.

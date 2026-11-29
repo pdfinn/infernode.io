@@ -12,8 +12,8 @@ touch `/usr`. All of `/usr` is durable.**
 
 ## Why there is nothing to configure
 
-There is no disk image. InferNode's root is an ordinary host directory — an app
-bundle, an install directory, or a source checkout — and it is treated as
+InferNode has no disk image. Its root is an ordinary host directory (an app
+bundle, an install directory, or a source checkout), and it is treated as
 *replaceable system content*: `dis/`, `/lib`, `/module`, the fonts. Two things
 keep everything you care about out of it:
 
@@ -21,27 +21,26 @@ keep everything you care about out of it:
 filesystem and set your Inferno home to your host home directory. Files you
 create are host files, in the usual place.
 
-**`/usr` is bound whole from `~/.infernode/usr`.** Every user home, plus the
-service state that lives under `/usr` — secstore, the audit chain, snapshot
-markers and logs — resolves to the durable side.
+**`/usr` is bound whole from `~/.infernode/usr`.** Every user home resolves to the
+durable side, and so does the service state that lives under `/usr`: secstore,
+the audit chain, snapshot markers and logs. First boot seeds
+`/usr/inferno` from the shipped skeleton once. After that the durable copy is
+authoritative, so changes to a later release's skeleton do not overwrite a home
+you have been using.
 
-The practical consequence is the part worth knowing:
+The practical consequence:
 
 <div class="expected">
 
-Delete the application. Install a newer one. The same `~/.infernode` binds over
-it and nothing is lost.
+Delete the application and install a newer one. The same `~/.infernode` binds
+over it, and nothing is lost.
 
 </div>
 
-First boot seeds `/usr/inferno` from the shipped skeleton once; after that the
-durable copy is authoritative, so a later release's skeleton changes do not
-overwrite a home you have been using.
-
 ## Turning on history
 
-Durability is not the same as history. Durability means today's work is still
-there tomorrow; history means you can get *yesterday's* back. History is opt-in:
+Durability means today's work is still there tomorrow. History means you can
+get *yesterday's* back, and it is opt-in:
 
 **Settings → Snapshots**, or from a shell:
 
@@ -49,10 +48,10 @@ there tomorrow; history means you can get *yesterday's* back. History is opt-in:
 ; touch /usr/inferno/snapshots/on
 ```
 
-With that marker present, `snapd(8)` archives the whole of `/usr` — plus the
-config overlays that live outside it, `/lib/ndb`, the theme, `/lib/veltro` and
-`/lib/keyring` — once a day into a local write-once **venti** store, as a single
-**vac** archive.
+With that marker present, `snapd(8)` archives the whole of `/usr` once a day
+into a local write-once **venti** store, as a single **vac** archive. The archive
+also includes the config overlays that live outside `/usr`: `/lib/ndb`, the
+theme, `/lib/veltro` and `/lib/keyring`.
 
 Each snapshot is one line in `/usr/inferno/snapshots/log`: a date and a 45-byte
 score.
@@ -70,7 +69,7 @@ before.
 the hash of its contents, so identical data can only ever be stored once and
 stored data cannot be silently altered. **vac** packs a directory tree into it
 and hands you a single score standing for the whole tree. Both come from Plan 9,
-and both are documented in the manual — `venti(2)`, `ventisrv(8)`, `vacget(1)`,
+and both are documented in the manual: `venti(2)`, `ventisrv(8)`, `vacget(1)`,
 `vacfs(4)`.
 :::
 
@@ -90,18 +89,17 @@ or pull individual files out of it:
 ```
 
 Because it mounts read-only, recovering one file from three weeks ago does not
-involve restoring anything — you mount the old tree, copy what you want, and
-unmount.
+mean restoring anything: mount the old tree, copy what you want, and unmount.
 
 ## While you are in Settings
 
-Two panels landed alongside snapshots and are worth knowing about:
+Two Settings panels are worth knowing about:
 
-**Settings → Snapshots** — the toggle above, plus the snapshot log.
+**Settings → Snapshots**: the toggle above, plus the snapshot log.
 
-**Settings → Auditing** — turns on the tamper-evident audit log. It is off by
-default because most installs do not need it, but if you care about the
-compliance story, this is the switch. Records are hash-chained and checkpoints
+**Settings → Auditing**: turns on the tamper-evident audit log. It is off by
+default because most installs do not need it; turn it on if you need the audit
+trail for compliance. Records are hash-chained and checkpoints
 are signed by factotum, so the log can be verified offline by someone holding
 only a public key. See [`auditfs(4)`](https://github.com/infernode-os/infernode/blob/master/man/4/auditfs)
 and the [SP 800-92 evidence document](https://github.com/infernode-os/infernode/blob/master/docs/compliance/SP800-92-audit-log.md).
@@ -109,9 +107,9 @@ and the [SP 800-92 evidence document](https://github.com/infernode-os/infernode/
 ## More users
 
 `newuser(8)` creates additional accounts, each with its own home under the
-durable `/usr` and its own namespace. It finishes something upstream documented
-but never implemented — the manual page for it existed inside a roff
-ignore-block for years.
+durable `/usr` and its own namespace. Upstream Inferno documented this command
+but never implemented it: its manual page sat inside a roff ignore-block for
+years.
 
 ## Verify
 
@@ -133,9 +131,10 @@ That is the quick start. You have a running system, a model behind it, an agent
 that works, a containment boundary you tested yourself, and a clear answer about
 what survives.
 
-The full persistence design — why it is shaped this way, and how it maps onto
-what Plan 9 and Inferno originally did — is in
-[PERSISTENCE.md](https://github.com/infernode-os/infernode/blob/master/docs/PERSISTENCE.md).
+The full persistence design is in
+[PERSISTENCE.md](https://github.com/infernode-os/infernode/blob/master/docs/PERSISTENCE.md),
+including why it is shaped this way and how it maps onto what Plan 9 and Inferno
+originally did.
 For everything else: the [man pages](https://github.com/infernode-os/infernode/tree/master/man),
 the [user manual](https://github.com/infernode-os/infernode/blob/master/docs/USER-MANUAL.md),
 or [CONTRIBUTING.md](https://github.com/infernode-os/infernode/blob/master/CONTRIBUTING.md)

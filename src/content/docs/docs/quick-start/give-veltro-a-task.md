@@ -22,12 +22,12 @@ or
 find every file under /appl that mentions cowfs and tell me how they relate
 ```
 
-Veltro will pick tools, run them, and show its working. What it picked is not a
-mystery — it came from `/tool/tools`, which you read in step 4.
+Veltro picks tools, runs them, and shows its working. It picks from the list in
+`/tool/tools`, which you read in step 4.
 
 ## Watch what it actually did
 
-While it works, or after it finishes, look at the trail:
+While it works, or after it finishes, look at the tools it had to choose from:
 
 ```sh
 ; cat /tool/tools
@@ -41,8 +41,8 @@ giving its call signature:
 ; cat /tool/search/schema
 ```
 
-An agent's capability surface is a directory listing. You do not have to trust a
-description of what the agent can do — you can enumerate it.
+An agent's capabilities are a directory listing, so you do not have to trust a
+description of what it can do: you can list them yourself.
 
 :::note[Tools are mounted, not registered]
 `/tool` is served by a program (`tools9p`) that presents each tool as a small
@@ -61,12 +61,12 @@ Look at what the agent has been granted:
 ; cat /tool/paths
 ```
 
-Those are the paths it can reach. Not the paths it is *allowed* to reach — the
-paths that exist for it. Ask it to do something involving a path that is not on
-that list, and watch what comes back.
+Those are the paths it can reach, and for the agent they are the only paths that
+exist. Ask it to do something involving a path that is not on that list, and
+watch what comes back.
 
-That failure is the subject of the next step, and it is worth arriving at it
-having tried this yourself first.
+That failure is the subject of the next step. It is worth seeing it for yourself
+first.
 
 ## Verify
 
@@ -82,18 +82,18 @@ Ask it directly:
 which tools did you just use, and what does each one do?
 ```
 
-Then check its answer against `/tool/tools` and the `doc` files. It should
-match, and you should be able to prove it does.
+Then check its answer against `/tool/tools` and the `doc` files. The two should
+match, and the files let you confirm it.
 
 </div>
 
 :::tip[If the agent stalls]
-Long tasks can exhaust the default memory pools. Relaunch with larger ones —
-`-pheap=1024m -pmain=1024m -pimage=1024m` — which is what the GUI launcher
-already passes.
+Long tasks can exhaust the default memory pools. Relaunch with larger ones,
+`-pheap=1024m -pmain=1024m -pimage=1024m`, which the GUI launcher already
+passes.
 :::
 
 ---
 
-Next: [Namespaces contain](/docs/quick-start/namespaces-contain/) — try to make
+Next: [Namespaces contain](/docs/quick-start/namespaces-contain/). Try to make
 the agent reach something it should not, and find out why it cannot.

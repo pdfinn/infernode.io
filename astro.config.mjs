@@ -101,10 +101,7 @@ export default defineConfig({
           items: [
             { label: 'Build a 9P service', link: '/docs/build/' },
             { label: 'Writing a 9P service', link: '/docs/build/9p-service/' },
-            {
-              label: 'Limbo for Go programmers',
-              link: '/docs/build/limbo-for-go-programmers/',
-            },
+            { label: 'Limbo', link: '/docs/build/limbo/' },
             { label: 'Run on bare metal', link: '/docs/bare-metal/' },
           ],
         },
