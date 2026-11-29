@@ -362,7 +362,7 @@ export const ui = {
     veltroLink: "About Veltro &rarr;",
     luciaName: 'Lucia',
     luciaTagline: "Voice assistant",
-    luciaBody: "A hands-free way to work with Veltro. You talk; Veltro answers and acts. What it produces, and the context it is using, appear beside the conversation.",
+    luciaBody: "A hands-free way to work with Veltro. You talk; Veltro answers and acts, with what it produces and the context it is using beside the conversation. It has a built-in guided tour: say “start the tour”.",
     luciaLink: "Install it &rarr;",
     xenithName: 'Xenith',
     xenithLink: "About Xenith &rarr;",
@@ -816,7 +816,7 @@ export const ui = {
 
     deployEyebrow: 'Deployment',
     deployTitle: 'Headless or interactive. Your choice.',
-    deployIntro: "Veltro is the agent. You can watch it in an editor, talk to it on a desktop, or leave it running with no interface at all.",
+    deployIntro: "Veltro is the agent. You can watch it in an IDE, talk to it hands-free, or leave it running with no interface at all.",
     headlessTitle: 'Headless',
     headlessTagline: 'No UI required',
     headlessBody: "Run Veltro as a background service. Hand it tasks through the filesystem and read the results when they’re ready. Suited to automation, pipelines and servers.",
@@ -825,7 +825,7 @@ export const ui = {
     xenithBody: "An IDE where you and Veltro work in the same windows. Every action the agent takes shows up as it happens, because it works through the same files you do.",
     luciaTitle: 'Lucia',
     luciaTagline: "Hands-free voice assistant",
-    luciaBody: "Talk to Veltro and it answers and acts, with no keyboard needed. Its results appear beside the conversation.",
+    luciaBody: "Talk to Veltro and it answers and acts, with no keyboard needed. Its results appear beside the conversation. To see what it can do, say “start the tour”.",
 
     finalCtaTitle: "Give your agent room to work.",
     finalCtaIntro: 'Veltro is open source, MIT licensed, and runs on any system you control.',
@@ -859,7 +859,7 @@ export const ui = {
     whatTitle: 'Plain text, all the way up',
     what: [
       { icon: 'ph-text-aa', title: 'A text interface', body: 'Descended from Rob Pike&rsquo;s Acme. No menus, no dialogs, no keybindings to memorise. Commands are words in a tag above each window, and you can type new ones anywhere.' },
-      { icon: 'ph-app-window', title: 'Runs on its own', body: 'Xenith ships as its own app for macOS, Linux and Windows, carrying InferNode inside it. No desktop, no login: the window is the editor. It runs inside the Lucia desktop too.' },
+      { icon: 'ph-app-window', title: 'Runs on its own', body: 'Xenith ships as its own app for macOS, Linux and Windows, carrying InferNode inside it. No desktop, no login: the window is the editor. It runs inside Lucia too.' },
       { icon: 'ph-robot', title: 'Built for agents', body: 'Every window is a set of files, so an agent reads and writes Xenith the way it does anything else. No plugin, no SDK.' },
     ],
 

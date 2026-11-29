@@ -258,10 +258,12 @@ Limbo will feel familiar. Here is how the pieces line up:
 
 And five habits from Go that will trip you up:
 
-**`>>` is a logical shift.** In Go you sign-extend with `(x << n) >> n`. In Limbo
-`>>` does not sign-extend, so that idiom silently produces the wrong value.
-Sign-extend explicitly, for example `if(x > 128) x -= 256;` for a byte. This has caused
-real bugs in this tree.
+**There are no unsigned integers except `byte`.** `int` and `big` are signed,
+and `>>` on them always copies the sign bit, so there is no Go-style `uint`
+shift that fills with zeros. Mask after shifting when you want the bits as
+unsigned: `(x >> 24) & 16rFF`. Going the other way, a `byte` is always
+0 to 255, so sign-extend it yourself, converting first because Limbo never
+converts implicitly: `v := int b; if(v >= 128) v -= 256;`.
 
 **No `defer`.** Clean up at exit points, or structure with a single return path.
 `{ … } exception e { … }` exists for the error path.
