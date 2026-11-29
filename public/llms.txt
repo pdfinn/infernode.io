@@ -37,6 +37,6 @@ InferNode is a 64-bit distribution of Inferno OS, built by the Plan 9 team at Be
 ## Optional
 
 - [Build a 9P service](https://infernode.io/docs/build/): Write a real InferNode service end to end — design, code, test, man page.
-- [Limbo for Go programmers](https://infernode.io/docs/build/limbo-for-go-programmers/): The mapping, and the four gotchas that actually bite.
+- [Limbo](https://infernode.io/docs/build/limbo/): The language InferNode is written in: why it exists, what it is good at, and how to start.
 - [Run on bare metal](https://infernode.io/docs/bare-metal/): InferNode as the operating system itself, on ARM64 and RISC-V, or under QEMU.
 - [Manifesto](https://infernode.io/manifesto/): Why safety is what lets agents do more.

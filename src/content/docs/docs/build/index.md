@@ -38,14 +38,13 @@ the practice; that page is the theory, and the tutorial assumes it.
 
 - **[Writing a 9P service](/docs/build/9p-service/)**: the seven steps, from
   sketch to man page
-- **[Limbo for Go programmers](/docs/build/limbo-for-go-programmers/)**: what
-  Limbo does that Go can't, the mapping, and five differences to watch for
+- **[Limbo](/docs/build/limbo/)**: the language InferNode is written in, why
+  it exists, and what it is good at
 
-:::tip[If you write Go, you are most of the way there]
-Limbo has `spawn` where Go has `go`, channels with `alt` instead of `select`,
-garbage collection, and type-inferring `:=`. Concurrency will feel like home.
-What Go doesn't have is the interesting part: one build that runs on every
-machine, modules loaded at runtime from any path (even another machine's), and
-no collector pauses. The Limbo page covers those, and the few habits from Go to
-leave behind.
+:::tip[New to Limbo? Most people are.]
+InferNode services are written in Limbo, a small language from Bell Labs
+designed for distributed systems on small devices. The
+[Limbo page](/docs/build/limbo/) explains why it exists and what it is good
+at, and ends with a section for Go programmers, who will find much of it
+familiar.
 :::
