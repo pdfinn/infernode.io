@@ -91,7 +91,7 @@ misunderstood the system.
 The isolation property is that a mount performed in one process group never
 appears in another's mount table except by its own action. It is stated as a
 TLA+ invariant over a specification of the namespace design, and checked
-exhaustively in every reachable state of that specification, with zero
+exhaustively in every reachable state of that specification, with no
 violations.
 SPIN models cover the kernel's locking and found three real races, since fixed.
 CBMC bounded-model-checks the kernel's copy code, `pgrpcpy()`, at its production

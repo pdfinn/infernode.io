@@ -32,7 +32,7 @@ const timingWhy = [
 // What each board's port has, as tested on the boards.
 const pi3has = ['Ethernet', 'Wi-Fi', 'Bluetooth', 'GPIO', 'Audio jack', '7" touch panel', 'A/B kernel update', 'Boot watchdog'];
 const boards = [
-  { art: 'pi5', color: 'text-accent', name: 'Raspberry Pi 5', tag: 'Newest and fastest', body: 'Quad-core BCM2712 with RP1. Our fastest edge node, with NVMe for local storage and all of the header.', has: ['Gigabit Ethernet', 'Wi-Fi', 'Bluetooth', 'NVMe', 'GPIO, I2C, SPI, PWM', 'Real-time clock', 'Dual HDMI ports', '7" touch panel'], soon: 'Coming soon: audio.' },
+  { art: 'pi5', color: 'text-accent', name: 'Raspberry Pi 5', tag: 'Newest and fastest', body: 'Quad-core BCM2712 with RP1. Our fastest edge node, with NVMe for local storage and the full GPIO header.', has: ['Gigabit Ethernet', 'Wi-Fi', 'Bluetooth', 'NVMe', 'GPIO, I2C, SPI, PWM', 'Real-time clock', 'Dual HDMI ports', '7" touch panel'], soon: 'Coming soon: audio.' },
   { art: 'pi4', color: 'text-node-laptop', name: 'Raspberry Pi 4B', tag: 'Gateways and control panels', body: 'Quad-core BCM2711 with USB, audio and dual displays. A steady node for gateways, kiosks and touch-panel controls.', has: ['Gigabit Ethernet', 'Wi-Fi', 'Bluetooth', 'USB', 'SD card', 'Dual HDMI ports', 'GPIO', 'Audio jack', '7" touch panel', 'A/B kernel update', 'Boot watchdog'] },
   { art: 'pi3', color: 'text-node-jetson', name: 'Raspberry Pi 3B+', tag: 'Sensors in the field', body: 'Quad-core BCM2837 on a small power budget, with Wi-Fi and Bluetooth on board and recoverable field updates built in.', has: pi3has },
   { art: 'zero2w', color: 'text-node-cloud', name: 'Raspberry Pi Zero 2 W', tag: 'Small, cheap, everywhere', body: 'Quad-core RP3A0 on a 65 × 30 mm board, running the same kernel as the 3B+. A camera, radios and the full InferNode namespace in a space the size of a stick of gum.', has: ['Wi-Fi', 'Bluetooth', 'Mini HDMI', 'USB OTG', 'Camera, 30 fps', 'I2C', 'SD card', 'A/B kernel update'] },
@@ -124,7 +124,7 @@ const safety = [
       <div class="flex flex-col items-start gap-6 rounded-xl border border-accent/40 bg-accent/5 p-6 sm:flex-row sm:items-center sm:justify-between">
         <div class="min-w-0">
           <h2 class="mb-2 text-xl font-semibold">Your board isn&rsquo;t listed?</h2>
-          <p class="text-sm leading-relaxed text-text-muted">We bring InferNode up on new hardware. Open an issue with the board, its SoC and what it has to drive &mdash; a robot arm, a sensor rig, a camera, a display &mdash; and we&rsquo;ll tell you how close it is.</p>
+          <p class="text-sm leading-relaxed text-text-muted">We bring InferNode up on new hardware. Open an issue with the board, its SoC and what it has to drive (a robot arm, a sensor rig, a camera, a display), and we&rsquo;ll tell you how close it is.</p>
         </div>
         <a href="https://github.com/infernode-os/infernode/issues/new?title=Hardware%20support%3A%20" target="_blank" rel="noopener" class="shrink-0 rounded-lg bg-accent px-6 py-3 font-medium text-white transition hover:bg-accent-glow">Get in touch</a>
       </div>

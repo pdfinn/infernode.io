@@ -25,7 +25,7 @@ find every file under /appl that mentions cowfs and tell me how they relate
 Veltro picks tools, runs them, and shows its working. It picks from the list in
 `/tool/tools`, which you read in step 4.
 
-## Watch what it actually did
+## See what it could use
 
 While it works, or after it finishes, look at the tools it had to choose from:
 
@@ -71,8 +71,8 @@ first.
 ## Verify
 
 You have this step when you have given the agent an instruction you invented,
-seen it complete, and can name which tools it used by reading the filesystem
-rather than by trusting its summary.
+seen it complete, and can check the tools it says it used against the
+filesystem rather than taking its summary on trust.
 
 <div class="expected">
 
@@ -82,8 +82,8 @@ Ask it directly:
 which tools did you just use, and what does each one do?
 ```
 
-Then check its answer against `/tool/tools` and the `doc` files. The two should
-match, and the files let you confirm it.
+Then check each tool it names: it should be listed in `/tool/tools`, and its
+`doc` file should describe what the agent says it did.
 
 </div>
 

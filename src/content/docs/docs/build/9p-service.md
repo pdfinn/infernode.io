@@ -34,7 +34,7 @@ Three things are already decided, with no code written:
 - **The access policy.** `ctl` write-only, `value` and `log` read-only. That is
   the entire security model, carried by file modes rather than by checks in
   code.
-- **The data format.** Text — one value per file, one record per line, fields
+- **The data format.** Text: one value per file, one record per line, fields
   space-separated, RFC 3339 timestamps.
 
 Two more sketch-time decisions:

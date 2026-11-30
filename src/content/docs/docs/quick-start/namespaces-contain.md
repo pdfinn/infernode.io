@@ -42,7 +42,7 @@ the same observation, a confined process cannot map the shape of what it is bein
 denied. It has no way to probe: an agent cannot walk a directory learning which
 paths exist but are forbidden, because that category does not exist.
 
-## Why that is the whole argument
+## Why that matters
 
 No policy was consulted to produce that error. The agent's namespace was built
 with only its granted paths mounted into it, so everything else is *absent*
@@ -139,7 +139,7 @@ That is the strategy in one line: **assume the model fails, bound what the
 failure can reach, record what it did, and be able to put it back.** Step 7 is
 the restore half.
 
-:::caution[The honest limits]
+:::caution[Limits]
 **The bound is only as good as the grant.** A namespace holding both
 confidential reads and unrestricted egress lets a subverted model exfiltrate,
 and no prompt compensates for that. The standing invariant is never to combine

@@ -8,7 +8,7 @@ Windows, and the host's kernel does the scheduling, the memory and the
 devices. It can also run **native**, as the operating system itself, with
 nothing underneath. The kernel boots, brings up the hardware, starts the Dis
 virtual machine, and runs the same Limbo bytecode the hosted emulator runs:
-the same shell, the same Tk, the same Lucia desktop.
+the same shell, the same Tk, the same desktop and Lucia.
 
 This page is the short version. The full manual is
 [docs/BAREMETAL.md](https://github.com/infernode-os/infernode/blob/master/docs/BAREMETAL.md)
@@ -64,7 +64,8 @@ It is an Inferno system, so it offers and takes services with `listen`,
 `styxlisten` and `mount`.
 
 **With a desktop**: a screen is present, so the same boot goes on to
-`wm/logon` (or straight past it, with `skiplogon`) and the Lucia desktop.
+`wm/logon`, which offers Assistant (Lucia) or the Desktop, or straight past it
+with `skiplogon`.
 The serial console is *still* a shell with the full namespace.
 
 With **no card at all** either kind still boots, to the recovery root
@@ -109,7 +110,7 @@ qemu-system-aarch64 -M virt -cpu cortex-a53 -smp 4 -m 1024 \
     -device ramfb -device virtio-keyboard-device -device virtio-tablet-device
 ```
 
-A window opens on the Lucia desktop in under a minute, and the terminal you
+A window opens in under a minute, and the terminal you
 started QEMU from is the serial console, which is a root shell throughout.
 Leave `skiplogon` out for the login screen.
 

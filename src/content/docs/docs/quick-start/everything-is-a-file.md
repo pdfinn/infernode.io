@@ -1,6 +1,6 @@
 ---
 title: 4. Everything is a file
-description: The single idea InferNode is built on, in six commands.
+description: The single idea InferNode is built on, in a handful of commands.
 sidebar:
   order: 4
 ---
@@ -30,7 +30,8 @@ files.
 
 `/dev/time` is the clock. `/dev/user` is who you are. `/prog` is the process
 table: one directory per running process, each holding files that describe it.
-There is no `getpid()`, no `time()`, no process API; there is a filesystem.
+You don't need a system call to ask the time or to list processes: you read a
+file.
 
 Even the kernel version is a file:
 
@@ -56,8 +57,8 @@ it the way you talk to everything else.
 The protocol underneath is **9P** (called Styx in Inferno), a small file
 protocol with thirteen message types, documented in section 5 of the manual.
 Anything that speaks it can appear in your filesystem: a device, a remote
-machine, a language model, another agent. This is why "everything is a file" is
-a design rather than a slogan.
+machine, a language model, another agent. That is why "everything is a file"
+reaches so far.
 :::
 
 ## See what the agent can see
@@ -83,8 +84,9 @@ change what is mounted.
 
 Three consequences follow from this idea, and they are why InferNode exists:
 
-**Everything is inspectable.** There is no state you cannot `cat`. Debugging an
-agent means reading files, not attaching a debugger to a framework.
+**Everything is inspectable.** Almost all of the system's state can be read with
+`cat`, so debugging an agent means reading files, not attaching a debugger to a
+framework.
 
 **Everything is scriptable.** Shell pipelines work on system internals, model
 output, and agent tools alike, because they are all text in files.

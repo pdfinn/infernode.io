@@ -1,6 +1,6 @@
 ---
 title: 3. Run the tour
-description: Veltro demonstrates InferNode using InferNode's own tools — live, not a video.
+description: Veltro demonstrates InferNode live, using InferNode's own tools.
 sidebar:
   order: 3
 ---

@@ -21,22 +21,22 @@ export const ui: Ui = {
     compare: {
       title: 'InferNode 与 LangChain、CrewAI、AutoGPT、AutoGen 对比 — 9P 与 MCP 智能体框架比较',
       description:
-        '对 InferNode 与 LangChain、CrewAI、AutoGPT、AutoGen、OpenClaw 及云平台的诚实对比。看看 9P 命名空间隔离与 MCP 及基于护栏的安全模型有何区别。',
+        'InferNode 与 LangChain、CrewAI、AutoGPT、AutoGen、OpenClaw 及云平台的对比,以及 9P 命名空间隔离与 MCP、与护栏有何不同。',
     },
     manifesto: {
       title: 'InferNode 宣言 — 安全的智能体才是自由的智能体',
       description:
-        '为什么所有 AI 智能体框架都把安全做错了,以及 InferNode 的命名空间隔离如何让自主智能体既强大又受到结构性封闭。',
+        '为什么由操作系统而不是由护栏来封闭的智能体,才能放心地交给它真正的自主权。',
     },
     security: {
       title: 'InferNode 安全性 — 经模型检查的命名空间隔离',
       description:
-        'InferNode 的智能体隔离内建于操作系统,并以形式化方法检查:设计在 TLA+ 中经模型检查、零违规,内核代码经 SPIN 与 CBMC 检查。一款为信任而生的分布式操作系统。',
+        'InferNode 的智能体隔离内建于操作系统,并以形式化方法检查:设计在 TLA+ 中经模型检查,没有发现违规;内核代码经 SPIN 与 CBMC 检查。模型是公开的,你可以自己运行。',
     },
     examples: {
       title: '示例 — 真实设备上的计算机视觉、机器人、物联网与导航 | InferNode',
       description:
-        '真实设备上的 InferNode,面向物联网、机器人与物理 AI:Raspberry Pi 上的物流园区闸口摄像头,Jetson 上的识别,办公室里的画面;一条船的 AIS 和本地模型以文件呈现;以及它的应用场景。',
+        '真实设备上的 InferNode:Raspberry Pi 上的物流园区闸口摄像头,Jetson 上的识别,办公室里的画面;一条船的 AIS 接收机和本地模型以文件形式提供;以及它在物联网、机器人与物理 AI 中的应用场景。',
     },
     platform: {
       title: 'InferNode 平台 — 一切资源皆文件 | InferNode',
@@ -48,12 +48,12 @@ export const ui: Ui = {
     veltro: {
       title: 'Veltro — 驻留在命名空间中的 AI 智能体 | InferNode',
       description:
-        'Veltro 是一个驻留在你的命名空间中、而非某个应用程序里的 AI 智能体。由经模型检查的操作系统级命名空间隔离封闭,具备自主能力,并可跨设备组合。',
+        'Veltro 是一个驻留在由你掌控的命名空间中、而不是某个应用程序里的 AI 智能体。它由操作系统封闭,隔离设计经过模型检查,并且可以使用你挂载进来的任何设备上的资源。',
     },
     xenith: {
-      title: 'Xenith — 面向代码、写作与 AI 智能体的开源文本编辑器',
+      title: 'Xenith — 面向代码、写作与 AI 智能体的开源 IDE',
       description:
-        'Xenith 是源自 Acme 的开源文本与代码编辑器,内置 AI 编程智能体。面向程序员、作家和哲学研究者。支持 macOS、Linux 和 Windows。',
+        'Xenith 是源自 Acme 的开源 IDE,AI 智能体和你在同样的窗口里工作。面向程序员、作家和研究者,支持 macOS、Linux 和 Windows。',
     },
   },
 
@@ -136,7 +136,7 @@ export const ui: Ui = {
       { name: '模型护栏', boundary: '模型自身的判断', scope: '每一次请求', reach: '宿主进程能接触的一切' },
       { name: '容器', boundary: 'Linux 命名空间与 cgroups', scope: '整个容器', reach: '容器内的一切,包括传入的密钥' },
       { name: 'MicroVM 沙箱', boundary: '硬件虚拟化', scope: '整个虚拟机', reach: '虚拟机内的一切' },
-      { name: 'InferNode', boundary: '每个智能体独立的 OS 命名空间', scope: '每个智能体与子智能体,逐条路径', reach: '只有被授予的资源。其他一切都不存在。' },
+      { name: 'InferNode', boundary: '每个智能体独立的 OS 命名空间', scope: '每个智能体与子智能体,逐条路径', reach: '只有授予它的资源' },
     ],
     stack: '这些层可以叠加。InferNode 可以运行在容器或虚拟机内,你可以保留外层边界,并在其中为每个智能体再加一层。',
     link: '完整对比 &rarr;',
@@ -153,7 +153,7 @@ export const ui: Ui = {
 
   examplesPage: {
     eyebrow: '示例与应用场景',
-    title: '真实的设备,做真实的事。',
+    title: '在真实硬件上运行的示例。',
     intro: '每个示例都是几台机器:每台把自己拥有的东西以文件形式提供出来,再由一台把它们挂载起来。其中没有任何东西是为网络专门编写的。同样的模式也适用于机器人与物理 AI:传感器、摄像头和执行器在小板子上,模型放在算力所在之处。',
     keywords: '物理 AI, 具身智能, 机器人, AI 机器人, 计算机视觉, 机器视觉, 目标检测, 边缘 AI, 物联网, Raspberry Pi, Jetson Orin, NVIDIA Jetson, 分布式 AI, 传感器网络, AIS, 航海导航, 9P, physical AI, robotics',
     tabVision: '计算机视觉',
@@ -188,22 +188,22 @@ export const ui: Ui = {
     secure: {
       title: '安全',
       description:
-        '每个 AI 智能体都运行在自己隔离的命名空间中,只能看到你显式授予的资源。这不是一层策略&mdash;这就是操作系统本身的工作方式,其设计经形式化方法模型检查。',
+        '每个 AI 智能体都运行在自己的命名空间中,只能看到你授予它的资源。这道边界由操作系统强制执行,其设计经过模型检查。',
     },
     sovereign: {
       title: '自主可控',
       description:
-        '由你决定数据存放在哪里、计算运行在何处。云端、边缘、本地,或三者并用。没有任何厂商替你做这个决定。',
+        '由你决定数据存放在哪里、计算运行在何处:云端、边缘、你自己的机器,或三者并用。',
     },
     composable: {
       title: '可组合',
       description:
-        '每一种资源&mdash;GPU、LLM、数据库、传感器&mdash;都以文件的形式呈现。一条命令就能把任意东西接到任意地方,跨越任何设备。',
+        '每一种资源,无论是 GPU、模型、数据库还是传感器,都以文件的形式呈现。挂载一次,任何设备上的任何程序都能用上它。',
     },
     open: {
       title: '开放',
       description:
-        'MIT 许可。阅读源码、修改、部署、出售,均无限制。没有贡献者协议,没有许可证反水,没有任何附加条件。',
+        'MIT 许可。你可以阅读源码、修改、部署或出售。没有贡献者许可协议,所以没有人能突然改掉你所依赖的许可证。',
     },
   },
 
@@ -226,7 +226,7 @@ export const ui: Ui = {
   whyNow: {
     eyebrow: '为什么是现在',
     title: '它为什么现在就重要:三个理由。',
-    intro: '三项变化,正让安全、本地、分布式的 AI 成为人们今天就需要的东西。',
+    intro: '过去几年里,有三件事发生了变化。',
     t1Title: '信任需要证据,而不是承诺。',
     t1Body: '随着智能体越来越自主,&ldquo;我们测试过了&rdquo;已经不够。你授予的每一项能力,都可能被提示注入或混淆代理滥用。受监管行业开始要求形式化方法。InferNode 的隔离设计经 TLA+、SPIN 与 CBMC 模型检查,模型是公开的,你可以自己运行。',
     t2Title: '智能体需要一个安全的运行时。',
@@ -239,10 +239,10 @@ export const ui: Ui = {
 
   networkDiagram: {
     eyebrow: '物联网与导航',
-    title: '你的设备。一个命名空间。无需云端。',
+    title: '你的设备在同一个命名空间里,无需云端。',
     intro: '一条船,三台计算机。Raspberry Pi 连着 AIS 接收机,Jetson 有 GPU,笔记本有屏幕。每台设备把自己拥有的东西以文件形式提供出来;笔记本挂载它们,它的航行地图和它的智能体用起来就像用自己的一样。',
     figLabel: '一台连着 AIS 接收机的 Raspberry Pi 和一台 Jetson,各自连到一台笔记本;笔记本显示附近船只的航行地图和 Veltro 对话;上方是可选的云端连接。',
-    caption: '皆为对等节点,没有中心。由你决定连接什么。',
+    caption: '每台机器都是对等节点,由你决定连接什么。',
     screenAsk1: '一海里内',
     screenAsk2: '有船靠近吗?',
     screenReply1: '在船首方向 0.6 海里,',
@@ -306,8 +306,8 @@ export const ui: Ui = {
 
   distributedArch: {
     eyebrow: '分布式是与生俱来的',
-    title: '代码可移动。应用可延伸。无需重启。',
-    intro: '在 InferNode 中,软件不是被"安装"&mdash;而是被挂载。一个程序可以从一台机器加载,在另一台上运行,再画在第三台的屏幕上。这些不是抽象概念,而是操作系统本身的工作方式。',
+    title: '程序从一台机器加载,在另一台上运行。',
+    intro: '在 InferNode 中,软件是挂载的,而不是安装的。一个程序可以从一台机器加载,在第二台上运行,再把窗口画在第三台上,用到的只是操作系统普通的文件操作。',
     hotloadTitle: '写一次,InferNode 能运行的地方都能运行,甚至可以通过网络热加载。',
     hotloadFigLabel: '一台 MacBook 在 Xenith 中编辑 hello.b,把构建出的 hello.dis 发给裸机运行的 Raspberry Pi 5、一台 Windows 台式机、一台运行 Linux 的 Jetson 和一部 Android 或 iOS 手机。四台设备运行同一个构建,各自报出自己的名字。',
     hotloadLaptop: 'MacBook',
@@ -326,9 +326,9 @@ export const ui: Ui = {
     hotloadTermNote1: '# 加载时通过 9P 从 Mac 读取;不复制任何东西。',
     hotloadTermNote2: '# 在 Mac 上重新构建:每台机器下次加载时就运行新版本。',
     hotloadDevsLabel: '开发者视角',
-    hotloadDevsBody: 'Java 曾许诺"一次编写,到处运行"。Dis 做到了,因为 InferNode 走到哪里,就带着同一个虚拟机和同一个命名空间:无操作系统的裸板、Windows、Linux、macOS、Android 或 iOS,ARM 或 x86。无需交叉编译,无需按平台构建,无需重建镜像。机器上甚至不必存有这个程序:从你的机器绑定过来,启动时就通过 9P 加载。',
+    hotloadDevsBody: 'Java 曾许诺"一次编写,到处运行"。Dis 兑现了这个承诺,因为 InferNode 走到哪里,就带着同一个虚拟机和同一个命名空间:无操作系统的裸板、Windows、Linux、macOS、Android 或 iOS,ARM 或 x86。无需交叉编译,无需按平台构建,无需重建镜像。机器上甚至不必存有这个程序:从你的机器绑定过来,启动时就通过 9P 加载。',
     hotloadPracticeLabel: '实际场景',
-    hotloadPracticeBody: '在你喜欢的任何机器上,把工具、智能体或服务写一次。工作台上的板子、桌上的 PC、机架里的 GPU 服务器、口袋里的手机都运行这同一个构建;改动之后,每台机器下次加载时就用上新版本。无需重刷,也无需重新安装。',
+    hotloadPracticeBody: '在你喜欢的任何机器上,把工具、智能体或服务写一次。工作台上的板子、桌上的 PC、机架里的 GPU 服务器和口袋里的手机都运行这同一个构建。改动它,每台机器下次加载时就会用上改动。无需重刷,也无需重新安装。',
     remoteTitle: '在那边运行,在这边查看。',
     remoteFigLabel: '一台没有屏幕的 Jetson 放在架子上;它的桌面出现在笔记本的一个窗口里。绘图从 Jetson 传到笔记本,鼠标和键盘从笔记本传回去。',
     remoteNoScreen: '在机柜里,没有屏幕',
@@ -336,7 +336,7 @@ export const ui: Ui = {
     remoteTermNote1: '# 你屏幕上的一个窗口现在就是 Jetson 的桌面。',
     remoteTermNote2: '# 程序在 Jetson 上运行;它们用的屏幕、鼠标和键盘是你的。',
     remoteDevsLabel: '开发者视角',
-    remoteDevsBody: '程序通过写 <code class="font-mono text-xs">/dev/draw</code> 来绘图,读 <code class="font-mono text-xs">/dev/pointer</code> 和 <code class="font-mono text-xs">/dev/keyboard</code> 来获取输入。<code class="font-mono text-xs">cpu</code> 在另一台机器上运行它,并把你的这些设备放进它的命名空间。这就是远程桌面的全部:没有专门的协议,走经过认证和加密的连接,监听在你打开之前一直是关闭的。<a href="https://github.com/infernode-os/infernode/blob/master/docs/REMOTE-DESKTOP.md" class="text-accent hover:underline">使用指南</a>。',
+    remoteDevsBody: '程序通过写 <code class="font-mono text-xs">/dev/draw</code> 来绘图,读 <code class="font-mono text-xs">/dev/pointer</code> 和 <code class="font-mono text-xs">/dev/keyboard</code> 来获取输入。<code class="font-mono text-xs">cpu</code> 在另一台机器上运行它,并把你的屏幕、鼠标和键盘放进它的命名空间。远程桌面需要的就只有这些:没有专门的协议,连接经过认证和加密,监听在你打开之前一直是关闭的。<a href="https://github.com/infernode-os/infernode/blob/master/docs/REMOTE-DESKTOP.md" class="text-accent hover:underline">使用指南</a>。',
     remotePracticeLabel: '实际场景',
     remotePracticeBody: '机柜里的 Jetson 有 GPU,但没有屏幕。在你的笔记本上打开它的桌面,就像坐在它面前一样使用。任何有屏幕的 InferNode 都可以当查看端,一台无屏幕的 Pi 也可以当节点。',
   },
@@ -352,13 +352,13 @@ export const ui: Ui = {
     pyLabel: '9P 服务器 — 在主机上运行',
     pyComment1: '# 把传感器数据流暴露为文件',
     pyComment2: '# mount tcp!pi!564 /n/sensors',
-    pyComment3: '# 任何语言。零 InferNode SDK。',
+    pyComment3: '# 任何语言;无需 InferNode SDK。',
     rcLabel: 'InferNode 内部',
     rcComment1: '# 挂载外部服务',
-    rcComment2: '# 直接使用 — 它们就是文件',
+    rcComment2: '# 像普通文件一样使用它们',
     point1Title: '一种协议,任意语言。',
     point1Body: '在 InferNode 内部,你通过 <code class="text-accent font-mono text-xs">open()</code>、<code class="text-accent font-mono text-xs">read()</code> 和 <code class="text-accent font-mono text-xs">write()</code> 与模型、传感器和智能体打交道。从外部看,任何能讲 <a href="https://9p.io/sys/man/5/INDEX.html" class="text-accent hover:text-accent-glow transition" target="_blank" rel="noopener">9P</a>(一个小巧、开放的协议)的语言,都能直接连接并使用同样的资源。你需要的只是这个协议和你已经会用的语言,不需要任何厂商 SDK。',
-    point2Title: '写一个服务,它就是原生的。',
+    point2Title: '你写的服务会成为系统的一部分。',
     point2Body: '用任意语言写一个服务,通过 9P 提供出来。挂载到命名空间之后,它看起来和内置资源一模一样,其他智能体、工具和人都能马上使用它。',
     cta: '在 GitHub 上浏览源码 &rarr;',
   },
@@ -393,7 +393,7 @@ export const ui: Ui = {
     alt: 'iPhone 上的 InferNode：Veltro 询问如何连接 LLM，下方是 InferNode 自带的屏幕键盘',
     caption: 'iOS 上的 Veltro，配 InferNode 自带键盘。',
     fsTitle: '手机就是一个目录。',
-    fsBody: '通话、短信、信号和通讯录都位于 <code class="font-mono text-xs text-accent">/phone</code> 下。读文件即监听，写文件即执行。任何能打开文件的程序都能使用手机&mdash;&mdash;脚本、智能体，或通过 9P 连接的另一台机器。',
+    fsBody: '通话、短信、信号和通讯录都位于 <code class="font-mono text-xs text-accent">/phone</code> 下。读文件即监听，写文件即执行。任何能打开文件的程序都能使用手机：脚本、智能体，或通过 9P 连接的另一台机器。',
     codeLabel: 'inferno shell',
     c1: '# 信号强度，0 到 100',
     c2: '# 发送短信',
@@ -409,7 +409,7 @@ export const ui: Ui = {
   veltroFeatures: {
     eyebrow: 'Veltro',
     title: '为自主工作而生。',
-    intro: '一个驻留在命名空间中的 AI 智能体,而不是某个应用里的功能。每一项能力都是文件,每一道边界都是结构性的。',
+    intro: '一个驻留在命名空间中、而不是某个应用里的 AI 智能体。它的每一项能力都以文件形式提供,每一道边界都由操作系统划定。',
     f1Title: '命名空间隔离',
     f1Body: '每个 Veltro 实例只能看到你挂载到其命名空间中的资源。它不继承任何凭据,也没有环境权限。边界由操作系统划定,而不是靠一条要求智能体遵守的策略。',
     f2Title: '子智能体',
@@ -422,31 +422,31 @@ export const ui: Ui = {
 
   useCases: {
     eyebrow: '应用场景',
-    title: '为那些不能寄望于<br />护栏能扛住的人而生。',
+    title: '为那些不能指望<br />护栏一定守得住的人。',
     u1Persona: '智能体开发者',
-    u1Headline: '不必再担心智能体能访问什么。',
-    u1Body: '在你自己的操作系统上运行的智能体,能接触到你能接触的一切。InferNode 给每个智能体一个命名空间,里面只有你授予的工具和数据。提示注入可以滥用这些东西,却碰不到它们之外的任何东西,因为那些东西不在智能体的命名空间里。',
-    u1Tags: ['命名空间隔离', '基于能力的安全', '抗提示注入'],
+    u1Headline: '清楚知道你的智能体能接触到什么。',
+    u1Body: '在你自己的操作系统上运行的智能体,能接触到你能接触的一切。InferNode 给每个智能体一个命名空间,里面只有你授予的工具和数据。提示注入可以滥用这些东西,但智能体的命名空间里没有别的东西可供它触及。',
+    u1Tags: ['命名空间隔离', '基于能力的安全', '遏制提示注入'],
     u2Persona: '工业与关键基础设施',
     u2Headline: '形式化方法,而不只是测试。',
-    u2Body: '工厂车间、电网、水务系统&mdash;在这些环境里,失控的 AI 智能体不是麻烦,而是安全事故。InferNode 的隔离设计经模型检查,模型是公开的。给审计人员展示规约与检查,而不是承诺。',
-    u2Tags: ['形式化方法', 'OT 就绪', '安全关键', '符合 IEC 62443'],
+    u2Body: '在工厂车间、电网或水务系统里,失控的智能体就是安全事故。InferNode 的隔离设计经过模型检查,模型也是公开的,所以你可以给审计人员看规约和检查结果,而不是一句承诺。',
+    u2Tags: ['形式化方法', '运营技术', '安全关键'],
     u3Persona: '金融、法律与医疗',
     u3Headline: '使用 AI,而不必把数据送到别处。',
-    u3Body: '交易策略、客户档案、患者数据、法律证据&mdash;敏感程度无法接受放在别人的云上。InferNode 跑在你自己的硬件上,搭配本地 LLM。经模型检查的隔离意味着你可以向监管者和审计师展示封闭如何实现,而不只是承诺。',
-    u3Tags: ['本地 LLM', '形式化方法', 'SOX / PCI-DSS / HIPAA', '可气隙部署'],
+    u3Body: '交易策略、客户档案、患者数据和法律取证材料都太敏感,不能送到别人的云上。InferNode 在你自己的硬件上搭配本地模型运行;由于它的隔离经过模型检查,你可以向监管机构和审计人员展示封闭是如何实现的。',
+    u3Tags: ['本地 LLM', '形式化方法', '自有硬件', '可气隙部署'],
     u4Persona: '边缘与嵌入式',
-    u4Headline: '15 MB,一块 35 美元的板子,真正的 AI。',
-    u4Body: '在 Raspberry Pi 上跑 Kubernetes 是个糟糕的笑话。InferNode 在 15 MB 内存里运行,2 秒冷启动。在 Jetson、Raspberry Pi 或任何 ARM64/AMD64 设备上部署 AI 智能体&mdash;每个都在自己的隔离命名空间中。配合 JIT 编译,速度也很快。',
-    u4Tags: ['15 MB 内存', '2 秒启动', 'ARM64 原生', 'JIT 编译器'],
+    u4Headline: '15 MB 内存,一块 35 美元的板子。',
+    u4Body: 'InferNode 运行时约占 15 MB 内存,2 秒即可启动,所以智能体可以跑在 Raspberry Pi、Jetson 或任何 ARM64、x86-64、RISC-V 板子上,每个都在自己的命名空间中。程序在加载时被编译为本机代码。',
+    u4Tags: ['15 MB 内存', '2 秒启动', 'ARM64、x86-64、RISC-V', 'JIT 编译器'],
     u5Persona: '关键任务运营',
     u5Headline: '在云不可用的地方继续工作。',
-    u5Body: '断网环境、艰苦条件、对抗性网络&mdash;在这些场景里,云 API 是负担而非便利。InferNode 完全运行在本地硬件上,设备之间以对等方式组成 mesh,即使上行链路中断仍然能继续工作。每个智能体始终被封闭其中。',
-    u5Tags: ['气隙部署', '对等 mesh', '边缘原生', '零云依赖'],
+    u5Body: '在断网或对抗性环境中,云 API 就是一个故障点。InferNode 完全运行在本地硬件上,设备之间以对等方式连接,上行链路中断时依然继续工作,每个智能体也依然处于封闭之中。',
+    u5Tags: ['气隙部署', '对等连接', '边缘计算', '无云依赖'],
     u6Persona: '分布式系统',
     u6Headline: '让你的设备,如同一台机器协同工作。',
-    u6Body: '从隔壁房间挂载一块 GPU,或者从国外挂载一块。InferNode 的 9P 协议让远程资源以本地文件的形式呈现。构建一个共享算力、存储与传感器的设备 mesh&mdash;每个节点都被隔离,整个系统则可组合。',
-    u6Tags: ['9P 协议', '对等连接', '云为可选', '零中间件'],
+    u6Body: '从隔壁房间挂载一块 GPU,或者从另一座城市挂载一块:通过 9P,远程资源以本地文件的形式呈现。设备之间可以共享算力、存储和传感器,彼此隔离,又能一起使用。',
+    u6Tags: ['9P', '对等连接', '云为可选', '无中间件'],
   },
 
   quickStart: {
@@ -457,23 +457,23 @@ export const ui: Ui = {
     title: '运行应用,或从源码构建。',
     intro: '在 macOS 或 Windows 上,下载即可运行。在 Linux 上,可以下载图形界面版或无界面版 tarball,也可以从源码构建。',
     appName: 'InferNode.app',
-    appBody: 'macOS(Apple Silicon 或 Intel)&mdash; 打开 DMG,拖到 Applications,启动。也可以用 Homebrew:',
+    appBody: 'macOS(Apple Silicon 或 Intel):打开 DMG,把 InferNode 拖到 Applications 并启动。也可以用 Homebrew:',
     appButton: '下载 Apple 芯片版',
     appButtonIntel: 'Intel 版 Mac',
     winName: 'InferNode for Windows',
-    winBody: 'Windows(x86_64)&mdash; 解压压缩包,双击 <code>setup-windows.bat</code>(它会清除 Mark-of-the-Web 标记并配置 LLM 后端),然后双击 <code>InferNode.exe</code>。',
+    winBody: 'Windows(x86_64):解压压缩包,双击 <code>setup-windows.bat</code>(它会清除 Mark-of-the-Web 标记并配置 LLM 后端),然后双击 <code>InferNode.exe</code>。',
     winButton: '下载 Windows 版',
     winSigning: '通过 <a href="https://signpath.org/" target="_blank" rel="noopener" class="text-accent hover:text-accent-glow">SignPath Foundation</a> 的代码签名(证书由 SSL.com 颁发)尚未生效。在此之前,未签名的 <code>InferNode.exe</code> 经浏览器下载后会被 SmartScreen 静默拦截,<code>setup-windows.bat</code> 会在首次运行时解除这一拦截。',
-    termLabel: 'Linux &mdash; 下载或从源码构建',
+    termLabel: 'Linux x86_64:下载并运行(自带 SDL3)',
     termDownload: '下载最新 tarball(amd64)',
-    c1: '# 克隆仓库',
+    c1: '# 图形界面版:自包含,无依赖',
     archNote: '# 按 CPU 选择:-amd64-(Intel/AMD)或 -arm64-(Jetson/树莓派)',
     setupDesktop: '# 可选:添加应用菜单/程序坞图标,或将 infernode 加入 $PATH',
-    c2: '# 为你的平台构建',
+    c2: '# 从源码构建(图形界面版)',
     c2note: '  # 或 build-linux-arm64.sh',
-    c3: '# 运行',
+    c3: '# 启动图形界面',
     c4: '# 你已进入 Inferno&reg;',
-    dockerLabel: 'Docker &mdash; 任意平台',
+    dockerLabel: 'Docker:任意平台',
     dockerComment: '# 拉取并运行(amd64 或 arm64,自动检测)',
     dockerCmd: 'docker run -it ghcr.io/infernode-os/infernode:latest',
     badge1: 'Linux',
@@ -490,7 +490,7 @@ export const ui: Ui = {
   screenshot: {
     eyebrow: '实际运行效果',
     title: '你与你的智能体,并肩工作。',
-    body: 'Veltro 运行应用、组合工具、代你行动&mdash;一切都在你控制的命名空间内。它看到的你都看得到,它没有触碰任何你未授予的东西。',
+    body: 'Veltro 运行应用、组合工具、代你行动,全都在你掌控的命名空间之内。它能看到的,你都能看到;它能触及的,只有你授予的东西。',
     cap1: '智能体对话',
     cap2: '应用输出',
     cap3: '命名空间浏览器',
@@ -499,7 +499,7 @@ export const ui: Ui = {
 
   mermaidScreenshot: {
     eyebrow: '展示工具',
-    title: '从对话到创造。',
+    title: '从对话生成图表。',
     body: 'Veltro 可以把一段对话变成流程图、时序图和状态机,并用 Mermaid 实时渲染。',
     cap1: '智能体对话',
     cap2: 'Mermaid 图输出',
@@ -531,13 +531,13 @@ export const ui: Ui = {
     p4a: 'InferNode 派生自 Inferno&reg;,一个出自 Bell Labs 的操作系统,Unix 和 C 也出自那里。当业界其他人都围绕桌面构建时,Inferno&reg; 走了另一条路:一切皆是文件,任何文件都可以跨网络访问。',
     p4b: '这些最初都不是为 AI 智能体设计的。它是为电信网络、工业控制这类分布式系统设计的,在那里,每个组件都应该只看到它需要的东西。结果发现,AI 智能体需要的恰恰是同一件事。',
     p4c: '9P 协议是 Inferno&reg; 的原生协议,它把任何资源都作为文件,通过网络提供出来。远程传感器、模型或工具的挂载方式和本地目录一样,中间没有 REST API、OAuth 握手或中间件。',
-    h5: 'Veltro:无拘束的智能体',
+    h5: 'Veltro:边界之内的自由',
     p5a: 'Veltro 是一个驻留在命名空间里、而不是应用程序里的 AI 智能体。那是你的命名空间,与你的数据、工具和传感器共享。Veltro 不需要平台订阅,无论资源在哪里,在你的设备上、在边缘,还是在你网络的另一端,它都能用上现有的资源。',
     p5b: 'Veltro 能做更多,是因为它被封闭着。它能自主行动,是因为边界属于操作系统,而不属于框架,也不取决于模型的判断。',
     p5c: '当信任从一开始就被设计进去时,与智能体并肩工作就是这个样子。',
     h6: '未来不是应用',
     p6a: '应用的形态并不适合做这件事。一个应用假定单一用户、单一设备和固定的工作流程,而我们正在构建的世界,这些假定一个都不成立。',
-    p6b: '取而代之的,是可组合、可分布、可信赖的能力:无须把关人就能访问的数据,作为对等方而不是插件工作的智能体,以及归你所有、而不是向超大规模云厂商租来的边缘算力。',
+    p6b: '我们需要的,是可组合、可分布、可信赖的能力:无须把关人就能访问的数据,作为对等方而不是插件工作的智能体,以及归你所有、而不是向超大规模云厂商租来的边缘算力。',
     p6c: 'InferNode 构建于 Inferno&reg; 之上,后者自 1996 年起就一直在开发和使用。它是一个能实际工作的系统,而不是研究原型。',
     h7: '宣言',
     decl1: '我们宣告:AI 智能体应当被结构性地封闭,而不是被外挂的护栏勉强约束。',
@@ -553,7 +553,7 @@ export const ui: Ui = {
   comparePage: {
     eyebrow: '对比',
     title: '隔离内建于操作系统的<br />智能体框架。',
-    intro: '其他框架在一个开放的环境上加几道护栏,然后祈祷它们能扛住。InferNode 让未授权访问在结构上不可能发生。事实如下。',
+    intro: '大多数框架在智能体本就能接触一切的环境里加上护栏,然后指望它们守得住。InferNode 不给智能体任何未经授予的东西。下面是具体对比。',
 
     sideBySideEyebrow: '并排对比',
     sideBySideTitle: '框架对比',
@@ -561,13 +561,13 @@ export const ui: Ui = {
 
     diffEyebrow: '关键差异',
     diffWhereTitle: '智能体在哪里运行,决定了它能接触到什么。',
-    diffWhereP1: '大多数智能体框架以库的形式跑在宿主进程里&mdash;你的 Python 脚本、Node.js 服务器、Docker 容器。智能体继承宿主拥有的全部权限:你的凭据、文件系统、网络访问。',
-    diffWhereP2: '云平台通过把智能体搬到别人的电脑上来解决这个问题。隔离是真的,但依赖也是真的。你的数据在他们的网络中传输,跑在他们的硬件上,按他们的条款。',
+    diffWhereP1: '大多数智能体框架以库的形式跑在宿主进程里:你的 Python 脚本、Node.js 服务器、Docker 容器。智能体继承宿主拥有的全部权限,包括你的凭据、你的文件和你的网络访问。',
+    diffWhereP2: '云平台通过把智能体搬到别人的计算机上来解决这个问题。隔离是真的,但依赖也是真的:你的数据要经过他们的网络,跑在他们的硬件上,遵循他们的条款。',
     diffWhereP3: 'InferNode 走第三条路。智能体运行在你掌控的机器上的一个<strong class="text-text">专属操作系统命名空间</strong>中:你的笔记本、一台远程服务器,或同时跨几台机器。隔离由操作系统提供,智能体只能看到你挂载进它命名空间的东西。',
     cardHostTitle: '宿主进程类框架',
-    cardHostBody: '智能体作为库跑在你的进程内。启动快,但继承宿主的全部权限。安全性取决于护栏在对抗性输入下是否扛得住。',
+    cardHostBody: '智能体作为库跑在你的进程里。上手快,但继承了宿主的全部权限,所以安全性取决于护栏在攻击之下能否守住。',
     cardCloudTitle: '云平台',
-    cardCloudBody: '智能体跑在厂商的基础设施上。隔离很强,但你交出了数据自主可控、离线能力与硬件选择。',
+    cardCloudBody: '智能体跑在厂商的基础设施上。隔离很强,但你要放弃对数据的掌控、离线使用能力和硬件选择。',
     cardInferTitle: 'InferNode',
     cardInferBody: '智能体运行在你掌控的机器上的操作系统命名空间中,可以在本地、远程,或跨几台机器。隔离来自操作系统,设计经过模型检查,并且可以离线工作。',
 
@@ -578,29 +578,29 @@ export const ui: Ui = {
     diffSecPull: '把边界建进架构里,它就不必依赖模型。',
 
     diffProtoTitle: '9P vs MCP:为什么协议很重要。',
-    diffProtoP1: '<strong class="text-text">模型上下文协议(MCP)</strong>通过 JSON-RPC 标准化了智能体发现并调用工具的方式。这是一种进步。但每个工具的 schema 都被包含在每次请求的上下文中&mdash;让模型处理的任何内容(包括注入的载荷)都能看到完整的能力面。',
+    diffProtoP1: '<strong class="text-text">模型上下文协议(MCP)</strong>规定了智能体如何通过 JSON-RPC 发现并调用工具,这是一种进步。但每个工具的 schema 都会进入每一次请求,所以全部能力清单都暴露给模型读到的任何内容,包括被注入的指令。',
     diffProtoP2: 'InferNode 使用 <strong class="text-text">9P</strong>,即 Plan 9 的文件协议,在这里工具就是文件。你写入参数、读取结果,智能体的工具列表就是 <code class="font-mono text-xs text-accent">ls /tool</code>。没有 JSON schema、客户端库或序列化层。模型从训练数据中早已了解文件系统,单凭一份目录列表就能弄清怎样使用某个工具。',
     diffProtoP3: '这改变了安全格局。MCP 工具 schema 投毒是一种<strong class="text-text">语义</strong>攻击:模型必须<em>识别</em>出它是恶意的,并<em>选择</em>拒绝。用 9P 时,剩下的主要是<strong class="text-text">语法</strong>问题,比如 shell 引号转义,只要像平常一样仔细编程就能处理。而且由于 9P 资源就是命名空间路径,访问控制用的就是隔离其他一切的那套命名空间限制。没有单独的权限模型,也没有需要管理的 token。',
     diffProtoCite: '本分析的形式化基础:<a href="https://www.researchgate.net/publication/400372860" class="text-accent underline hover:text-text" target="_blank" rel="noopener"><em>Namespace-Bounded Agents</em></a>(Finn, 2025)。',
     cardMcpTitle: 'MCP / JSON-RPC',
-    cardMcpBody: '完整的 JSON schema(每个工具 200&ndash;500 个 token)随每次请求一并发送。所有已注册的工具对模型处理的任何内容都可见。安全性取决于模型能否拒绝恶意指令&mdash;一种行为层面的防御。',
+    cardMcpBody: '完整的 JSON schema(每个工具 200&ndash;500 个 token)随每次请求一并发送,所有已注册的工具对模型处理的任何内容都可见。安全性取决于模型能否拒绝恶意指令,这是一种行为层面的防御。',
     card9pTitle: '9P(InferNode)',
     card9pBody: '没有挂载的工具就不存在。一条写着&ldquo;调用 /shell/exec&rdquo;的提示注入,会在操作系统层面以 ENOENT 失败,不管模型是否照做。论文的基准测试还表明,文件系统语义可以取代 JSON schema:14 个工具只需 248 个 token,而 MCP 需要 1,430 个。InferNode 正是为利用这一点而构建的。',
     cardStat: '0%',
     cardStatLabel: '跨工具攻击成功率',
-    cardStatNote: 'Claude、GPT-5、GPT-4o &mdash; n=372,来自论文的评估',
+    cardStatNote: 'Claude、GPT-5 和 GPT-4o,n=372,来自论文的评估',
 
-    honestEyebrow: '诚实评估',
+    honestEyebrow: '别人更强的地方',
     honestTitle: '其他选择各自擅长什么。',
-    honestIntro: 'InferNode 并非每种用例的正确选择。这些框架与平台都有真正重要的优势。',
+    honestIntro: 'InferNode 并不适合所有场景。这些框架和平台在某些方面做得更好。',
 
     bigEyebrow: '更大的图景',
     bigTitle: '架构为什么重要。',
     bigP1: '功能列表每个季度都在变,集成不断增加,API 不断演进。以后难以改变的是架构:智能体在哪里运行,它们如何被隔离,以及攻击得手时攻击者能得到什么。',
     bigP2: 'InferNode 建立在 Bell Labs 一个已有三十年历史的想法之上:在操作系统层面为每个进程提供命名空间,是隔离分布式、不可信计算的正确方式。这个想法由来已久、久经检验,新的地方在于把它用在 AI 智能体上。',
     bigP3: '研究支持这一点。命名空间封闭式智能体架构在 <strong class="text-text">AgentDojo 基准</strong>(4 个领域中的 629 次注入攻击)和一个在三个模型上运行的 31 次攻击语料上进行了评估。其中 75.2% 的攻击需要访问另一个工具,它们在<strong class="text-text">结构上被阻止</strong>,因为那个工具不在智能体的命名空间里。在 Claude、GPT-5 和 GPT-4o 上(n=372),<strong class="text-text">没有一次攻击成功</strong>:模型拒绝时,由模型拦下;模型不拒绝时,由命名空间拦下。InferNode 用 <code class="font-mono text-xs text-accent">restrictdir()</code>、一项 8 步命名空间限制策略,以及限制之后用 <code class="font-mono text-xs text-accent">verifyns()</code> 做的审计,实现了这一架构。',
-    bigP4: '形式化基础:<a href="https://www.researchgate.net/publication/400372860" class="text-accent underline hover:text-text" target="_blank" rel="noopener"><em>Namespace-Bounded Agents: Capability-Based Security for LLM Systems via 9P Filesystem Semantics</em></a>(Finn, 2025)。形式化方法:隔离设计在 TLA+ 中经模型检查、零违规,内核代码经 SPIN 与 CBMC 检查;模型以及它们覆盖什么、不覆盖什么的直白说明,都在 <code class="font-mono text-xs text-accent">formal-verification/</code> 中。',
-    bigP5: '如果你今天需要最大规模的集成生态,用 LangChain。如果你需要企业合规清单上的勾选项,用云平台。如果你需要构建<strong class="text-text">结构性封闭、自主可控、天生分布式</strong>的智能体系统&mdash;InferNode 就是那个根基。',
+    bigP4: '形式化基础:<a href="https://www.researchgate.net/publication/400372860" class="text-accent underline hover:text-text" target="_blank" rel="noopener"><em>Namespace-Bounded Agents: Capability-Based Security for LLM Systems via 9P Filesystem Semantics</em></a>(Finn, 2025)。形式化方法:隔离设计在 TLA+ 中经模型检查,没有发现违规,内核代码经 SPIN 与 CBMC 检查;模型以及它们覆盖什么、不覆盖什么的直白说明,都在 <code class="font-mono text-xs text-accent">formal-verification/</code> 中。',
+    bigP5: '如果你今天需要最大规模的集成生态,用 LangChain。如果你需要企业合规认证和支持合同,用云平台。如果你需要的智能体<strong class="text-text">由操作系统封闭、运行在你掌控的硬件上、能跨多台机器工作</strong>,就在 InferNode 上构建。',
 
     ctaTitle: '亲眼看看其中的差别。',
     ctaIntro: 'InferNode 是开源的,采用 MIT 许可,可以运行在任何你掌控的系统上。',
@@ -621,13 +621,13 @@ export const ui: Ui = {
     rows: {
       infernode: {
         where: '专属操作系统命名空间(本地、远程或分布式)',
-        security: '命名空间隔离(结构性)',
+        security: '操作系统中的命名空间隔离',
         verification: 'TLA+(设计)、SPIN 与 CBMC(内核代码)',
-        hardware: '裸机、托管 VM、Linux、macOS、Windows',
+        hardware: '裸机(ARM64、RISC-V),或托管运行于 Linux、macOS、Windows、Android 和 iOS',
         protocol: '9P(Plan 9)',
         license: 'MIT',
-        offline: '是(Ollama 通过 9P,一等公民)',
-        distributed: '原生 — 网络即计算机',
+        offline: '是(通过 9P 使用 Ollama 等本地模型)',
+        distributed: '内建:远程资源以文件形式挂载',
       },
       langchain: {
         where: '宿主进程(Python/JS)',
@@ -693,24 +693,24 @@ export const ui: Ui = {
 
     strengths: {
       langchain: {
-        strength: '庞大的生态系统',
+        strength: '最大的生态系统',
         description: '智能体领域最大规模的集成、文档加载器与链模板集合。如果你需要连接某个特定的 SaaS 工具,LangChain 很可能已经有现成的连接器。',
       },
       crewai: {
         strength: '多智能体编排',
-        description: '基于角色的优雅智能体设计,任务委派清晰。非常适合建模那些智能体各有专长的团队式工作流。',
+        description: '基于角色的智能体设计,任务委派清晰,很适合智能体像团队成员一样各司其职的工作流。',
       },
       autogpt: {
         strength: '自主任务分解',
         description: '率先提出了完全自主智能体的概念&mdash;能够将高层目标拆解为可执行子任务,无需人工指导。',
       },
       autogen: {
-        strength: '代码生成智能体原型化',
-        description: '通过对话循环生成、执行并调试代码的多智能体工作流,搭建速度最快。社区强大、示例丰富,且广泛兼容各种 LLM。',
+        strength: '代码编写智能体的原型开发',
+        description: '能快速搭建通过对话来编写、运行和调试代码的多智能体工作流,社区强大,示例丰富,支持多种模型。',
       },
       openclaw: {
         strength: '可自我扩展的个人智能体',
-        description: 'GitHub 上增长最快的智能体项目(247k+ stars)。智能体可以通过对话编写并修改自己的技能。覆盖通讯平台、智能家居与生产力工具的庞大集成生态。',
+        description: 'GitHub 上星标最多的智能体项目之一。它的智能体可以通过对话编写和修改自己的技能,并能连接各种通讯、智能家居和生产力工具。',
       },
       cloud: {
         strength: '企业集成',
@@ -744,11 +744,11 @@ export const ui: Ui = {
     term6: '  # 这里也不存在。',
 
     proofEyebrow: '检查',
-    proofTitle: '三种工具,零违规。',
+    proofTitle: '三种工具,没有违规。',
     proofIntro: '模型检查会探索规约的每一个状态,而不只是你想到要测试的那些。InferNode 用三种工具检查三样不同的东西:设计、加锁和内核代码。',
     tla: 'TLA+',
     tlaTitle: '抽象规约',
-    tlaBody: 'TLA+ 规约命名空间的设计:进程组、复制、挂载、卸载、chdir。TLC 穷举检查该规约的每一个可达状态。核心不变量:在命名空间复制之后挂载的资源,除非另一个命名空间自己挂载它,否则不会出现在那里。11 条不变量,零违规。',
+    tlaBody: 'TLA+ 规约命名空间的设计:进程组、复制、挂载、卸载和 chdir。TLC 穷举检查该规约的每一个可达状态。核心不变量是:在命名空间复制之后挂载的资源,除非另一个命名空间自己挂载它,否则不会出现在那里。全部 11 条不变量都成立,没有违规。',
     spin: 'SPIN',
     spinTitle: '并发协议',
     spinBody: 'SPIN 对内核在并发访问下的加锁进行建模,覆盖被建模线程的每一种交错。它在命名空间代码中发现了三个真实的释放后使用竞争。三个都已修复。模型表明这些修复关闭了竞争,另有回归测试在运行中的模拟器上验证它们。',
@@ -757,8 +757,8 @@ export const ui: Ui = {
     cbmcBody: 'CBMC 在生产配置下对内核的命名空间复制代码 <code class="font-mono text-xs">pgrpcpy()</code> 做有界模型检查。它确认副本拥有自己的挂载结构,引用计数保持正确,且没有越界或无效指针访问。检查框架本身经过变异测试:注入一个别名缺陷,检查就会失败。在发布的代码上,它什么也没发现。',
 
     pqEyebrow: '密码学',
-    pqTitle: '为后量子时代而设计。',
-    pqInner: '抗量子加密',
+    pqTitle: '后量子密码学。',
+    pqInner: 'ML-KEM 与 ML-DSA',
     pqP1: 'InferNode 包含两项 NIST 后量子标准的实现:<strong class="text-text">ML-KEM</strong> 用于密钥交换,<strong class="text-text">ML-DSA</strong> 用于签名。两者都基于格,设计上能抵御量子计算机的攻击,并原生运行在封闭你智能体的同一套小型操作系统上。',
     pqP2: '密码敏捷性是一项设计目标。算法可以替换,而不必改动构建在其上的东西,因此 InferNode 可以随标准的变化而跟进。',
 
@@ -771,7 +771,7 @@ export const ui: Ui = {
   veltroPage: {
     eyebrow: 'Veltro',
     title: '一个驻留在你<br />命名空间里的智能体。',
-    intro: '不在某个应用程序里。不在别人的云上。Veltro 运行在一个由你掌控的命名空间中&mdash;只能访问你授予的资源,而在那些边界之内享有自主行动的自由。',
+    intro: 'Veltro 运行在由你掌控的命名空间中,而不是在某个应用程序里或别人的云上。它只能访问你授予的资源,而在这道边界之内,它可以自主行动。',
     ctaPrimary: '立即开始',
     ctaSecondary: '阅读宣言',
 
@@ -799,7 +799,7 @@ export const ui: Ui = {
     step3Body: '给 Veltro 一个任务。它会按需读取文件、调用工具、向模型提问、派生子智能体。可以在命令行里运行一次,也可以交互式地与它协作。',
 
     capEyebrow: '能力',
-    capTitle: '为自主工作而生。',
+    capTitle: 'Veltro 能做什么。',
 
     secEyebrow: '安全性',
     secTitle: '由操作系统封闭。<br />由机器检查。',
@@ -826,7 +826,7 @@ export const ui: Ui = {
     prop8: '无需清理',
 
     deployEyebrow: '部署',
-    deployTitle: '无界面或交互式,任你选择。',
+    deployTitle: '无界面或交互式。',
     deployIntro: 'Veltro 就是那个智能体。你可以在 IDE 里看着它工作,免提和它对话,也可以让它在完全没有界面的情况下一直运行。',
     headlessTitle: '无界面',
     headlessTagline: '无需 UI',
@@ -856,8 +856,8 @@ export const ui: Ui = {
       { q: '它是免费的吗?', a: '是的。Xenith 以 MIT 许可证开源。' },
     ],
     eyebrow: 'Xenith',
-    title: '没有菜单，没有杂乱，只有你的作品。',
-    intro: 'Xenith 是 InferNode 的文本环境,源自 Acme。屏幕上的一切都是可以编辑、运行或跳转的文本,你的 AI 智能体也在同样的窗口里工作。',
+    title: '屏幕上除了你的工作，什么都没有。',
+    intro: 'Xenith 是 InferNode 的 IDE,源自 Acme。屏幕上的一切都是可以编辑、运行或跳转的文本,你的 AI 智能体也在同样的窗口里工作。',
     ctaPrimary: '下载 Xenith',
     ctaSecondary: '学习鼠标操作',
 
@@ -887,7 +887,7 @@ export const ui: Ui = {
 
     veltroEyebrow: '智能体',
     veltroTitle: 'Veltro 在你的窗口里工作',
-    veltroIntro: '在任意标签里启动它,比如 <code>Agent -t read,list,xenith</code>,它就只得到这个目录和这些工具,别无其他。它打开自己的窗口并在里面写入。你的窗口,只有文件在它的命名空间里时它才能读,而且永远不能改。',
+    veltroIntro: '在任意标签里启动它,比如 <code>Agent -t read,list,xenith</code>,它就只得到这个目录和这些工具,别无其他。它打开自己的窗口并在里面写入。你的窗口,在其文件位于它的命名空间中时它可以读取,但永远不能修改。',
     veltroAlt: '右栏中的 Veltro 读取了一份笔记,在自己新建的窗口里写下时间线,并把那个窗口的标签变成绿色。',
     veltroCaption: '让它整理一条时间线:Veltro 读了笔记,自己打开 <code>timeline.md</code>,写好内容,把标签变成绿色。这是一次真实运行,用的是本地模型。',
 
