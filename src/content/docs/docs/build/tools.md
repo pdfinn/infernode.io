@@ -211,68 +211,21 @@ covers setup, themes, and remote hosts.
 
 ## Coding with an AI agent
 
-The InferNode tree is written to be worked on by coding agents as well as
-people, and it tells them how. Its
-[AGENTS.md](https://github.com/infernode-os/infernode/blob/master/AGENTS.md) (for any agent) and
-[CLAUDE.md](https://github.com/infernode-os/infernode/blob/master/CLAUDE.md) give the design rules, the build, the traps
-(stale bytecode, compiling to a path nothing loads) and the tests. Claude
-Code reads `CLAUDE.md` and the skills below when you open the tree;
-Codex and other agents read `AGENTS.md`.
+The tree carries guidance and skills that help coding agents understand
+InferNode's conventions and apply them consistently, and explain the
+choices they make. [AGENTS.md](https://github.com/infernode-os/infernode/blob/master/AGENTS.md) and
+[CLAUDE.md](https://github.com/infernode-os/infernode/blob/master/CLAUDE.md) hold the rules; the
+[project skills](https://github.com/infernode-os/infernode/tree/master/.claude/skills)
+are plain-Markdown playbooks for particular jobs:
 
-### Project skills
-
-The skills under
-[`.claude/skills/`](https://github.com/infernode-os/infernode/tree/master/.claude/skills)
-are playbooks for particular jobs. Each is plain Markdown, as useful to a
-person, or to any other agent, as to Claude.
-
-| Skill | Use it |
+| Skill | For |
 |---|---|
-| [`compose-first`](https://github.com/infernode-os/infernode/blob/master/.claude/skills/compose-first/SKILL.md) | Before building, adding to or extending anything: sketch the name space the job needs, compose what exists, and write only the missing piece |
-| [`ninep-server`](https://github.com/infernode-os/infernode/blob/master/.claude/skills/ninep-server/SKILL.md) | Writing a 9P file server or a Veltro tool: file2chan or styxservers, registration, the audit hooks |
-| [`limbo-dev`](https://github.com/infernode-os/infernode/blob/master/.claude/skills/limbo-dev/SKILL.md) | Compiling Limbo: the native toolchain, the wrong-target trap, stale bytecode |
-| [`limbo-test`](https://github.com/infernode-os/infernode/blob/master/.claude/skills/limbo-test/SKILL.md) | Writing and running tests at the right tier, and what CI gates |
-| [`gui-test`](https://github.com/infernode-os/infernode/blob/master/.claude/skills/gui-test/SKILL.md) | Testing GUI work headlessly: driving `/mnt/ui`, Tk to PNG, screenshots with `scap` |
-| [`emu-dev`](https://github.com/infernode-os/infernode/blob/master/.claude/skills/emu-dev/SKILL.md) | The emulator's C: blocking rules, device wiring, driver layering |
-
-### Compose first
-
-`compose-first` is the one to read even if you never use an agent. An
-agent handed a task in an unfamiliar system tends to write a new program
-for it. In InferNode, most of the pieces already exist as commands,
-modules, file servers and other machines, so most of the job is arranging
-them. Before any code, the skill has the agent write down the mounts and
-binds you will have when the job is done, the machine each comes from, and
-whether it exists now:
-
-```
-mount -k key 'tcp!pi!5640' /mnt/video       # the Pi's camera     have
-mount -k key 'tcp!jetson!5641' /mnt/vision  # the Jetson's GPU    have
-bind -a /mnt/vision/1/layer /mnt/video/0/layer   # boxes over it  have
-; mpeg/vidplay9p /mnt/video/0
-```
-
-If every line exists, the job is a composition: run it and show it. A line
-nobody serves is the missing piece, and the only thing to consider
-writing. If the sketch has only one machine in it, the agent asks you
-what other machines there are, and proposes where part of the job would
-sit better (a GPU, an always-on watch, the disks the data is on). What
-every program would want, such as another machine, a key, sorting or
-saving, goes in the name space or the pipeline, not in a new flag.
-
-It comes with the material it draws on:
-
-- [Design principles](https://github.com/infernode-os/infernode/blob/master/docs/DESIGN-PRINCIPLES.md): the reasoning, with
-  wrong and right examples from this tree
-- [Composition cases](https://github.com/infernode-os/infernode/blob/master/docs/COMPOSITION-CASES.md): decisions as they
-  were made, with what was weighed, to read before making the next one
-- [Pieces by job](https://github.com/infernode-os/infernode/blob/master/docs/PIECES.md), and `tools/whatis | grep -i word`
-  to search the manual
-- [Unix habits that do not carry over](https://github.com/infernode-os/infernode/blob/master/docs/UNIX-HABITS.md): the
-  commands have Unix names and are not the Unix commands
-- [The principles evaluation](https://github.com/infernode-os/infernode/tree/master/tools/principles-eval):
-  the tasks the guidance is tested with, given to fresh coding agents,
-  with what a pass and a failure look like
+| [`compose-first`](https://github.com/infernode-os/infernode/blob/master/.claude/skills/compose-first/SKILL.md) | Composing what exists before writing anything new |
+| [`ninep-server`](https://github.com/infernode-os/infernode/blob/master/.claude/skills/ninep-server/SKILL.md) | Writing a 9P file server or a Veltro tool |
+| [`limbo-dev`](https://github.com/infernode-os/infernode/blob/master/.claude/skills/limbo-dev/SKILL.md) | Compiling and building Limbo |
+| [`limbo-test`](https://github.com/infernode-os/infernode/blob/master/.claude/skills/limbo-test/SKILL.md) | Writing and running tests |
+| [`gui-test`](https://github.com/infernode-os/infernode/blob/master/.claude/skills/gui-test/SKILL.md) | Testing GUI work headlessly |
+| [`emu-dev`](https://github.com/infernode-os/infernode/blob/master/.claude/skills/emu-dev/SKILL.md) | The emulator's C |
 
 ## Reference
 
@@ -280,4 +233,5 @@ It comes with the material it draws on:
 - [Limbo for Go programmers](https://github.com/infernode-os/infernode/blob/master/docs/LIMBO-FOR-GO-PROGRAMMERS.md)
 - [The Inferno shell](https://github.com/infernode-os/infernode/blob/master/docs/INFERNO-SHELL.md):
   the rc-style dialect, and how it differs from POSIX sh
+- [Design principles](https://github.com/infernode-os/infernode/blob/master/docs/DESIGN-PRINCIPLES.md)
 - [Writing a 9P service](/docs/build/9p-service/)

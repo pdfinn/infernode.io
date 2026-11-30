@@ -867,7 +867,6 @@ export const ui = {
     what: [
       { icon: 'ph-text-aa', title: 'A text interface', body: 'Descended from Rob Pike&rsquo;s Acme. No menus, no dialogs, no keybindings to memorise. Commands are words in a tag above each window, and you can type new ones anywhere.' },
       { icon: 'ph-app-window', title: 'Runs on its own', body: 'Xenith ships as its own app for macOS, Linux and Windows, carrying InferNode inside it. No desktop, no login: the window is the editor. It runs inside Lucia too.' },
-      { icon: 'ph-robot', title: 'Built for agents', body: 'Every window is a set of files, so an agent reads and writes Xenith the way it does anything else. No plugin, no SDK.' },
     ],
 
     whyEyebrow: 'Why it is different',
@@ -969,7 +968,6 @@ export const ui = {
       { icon: 'ph-check-circle', title: 'Errors as you type', body: 'From the native compiler, so they match the build.' },
       { icon: 'ph-terminal-window', title: 'A live system', body: 'Run in an InferNode the editor starts and keeps.' },
       { icon: 'ph-bug', title: 'A real debugger', body: 'Breakpoints, stack, variables and threads, on a board too.' },
-      { icon: 'ph-robot', title: 'Skills for coding agents', body: 'Playbooks that teach an agent to work the InferNode way.' },
     ],
     cta: 'Tools for developers &rarr;',
   },
@@ -1027,25 +1025,9 @@ export const ui = {
     xenithLink: 'About Xenith &rarr;',
 
     agentsEyebrow: 'With a coding agent',
-    agentsTitle: 'A tree that teaches agents to work in it',
-    agentsBody: 'InferNode&rsquo;s source tells a coding agent how to work in it. <code>AGENTS.md</code> and <code>CLAUDE.md</code> give the design rules, the build, the traps and the tests, and the project skills are playbooks for particular jobs. Each skill is plain Markdown, as useful to a person or any other agent as to Claude.',
-    composeTitle: 'Compose first',
-    composeBody: 'An agent new to a system tends to write a new program for every task. Here most of the pieces exist already, as commands, modules, file servers and other machines. Before any code, <code>compose-first</code> has the agent write down the mounts and binds the job needs and where each comes from. If they all exist, the job is a composition, and it runs that. If the job sits better on another machine (a GPU, an always-on watch, the disks the data is on), it says so and asks you.',
-    composeLinks: [
-      { label: 'Design principles', href: 'https://github.com/infernode-os/infernode/blob/master/docs/DESIGN-PRINCIPLES.md' },
-      { label: 'Composition cases', href: 'https://github.com/infernode-os/infernode/blob/master/docs/COMPOSITION-CASES.md' },
-      { label: 'Pieces by job', href: 'https://github.com/infernode-os/infernode/blob/master/docs/PIECES.md' },
-      { label: 'How the guidance is tested', href: 'https://github.com/infernode-os/infernode/tree/master/tools/principles-eval' },
-    ],
-    skills: [
-      { name: 'compose-first', body: 'Before building anything: sketch the name space, compose what exists, write only the missing piece.', href: 'https://github.com/infernode-os/infernode/blob/master/.claude/skills/compose-first/SKILL.md' },
-      { name: 'ninep-server', body: 'Writing a 9P file server or a Veltro tool the way the tree does.', href: 'https://github.com/infernode-os/infernode/blob/master/.claude/skills/ninep-server/SKILL.md' },
-      { name: 'limbo-dev', body: 'Compiling Limbo: the native toolchain, the wrong-target trap, stale bytecode.', href: 'https://github.com/infernode-os/infernode/blob/master/.claude/skills/limbo-dev/SKILL.md' },
-      { name: 'limbo-test', body: 'Tests at the right tier, and what CI gates.', href: 'https://github.com/infernode-os/infernode/blob/master/.claude/skills/limbo-test/SKILL.md' },
-      { name: 'gui-test', body: 'GUI work tested headlessly: driving the UI, Tk to PNG, screenshots.', href: 'https://github.com/infernode-os/infernode/blob/master/.claude/skills/gui-test/SKILL.md' },
-      { name: 'emu-dev', body: 'The emulator&rsquo;s C: blocking rules, device wiring, driver layering.', href: 'https://github.com/infernode-os/infernode/blob/master/.claude/skills/emu-dev/SKILL.md' },
-    ],
-    agentsLink: 'All the skills on GitHub &rarr;',
+    agentsTitle: 'Skills for coding agents',
+    agentsBody: 'The tree carries guidance and skills that help coding agents understand InferNode&rsquo;s conventions, apply them consistently, and explain the choices they make.',
+    agentsLink: 'The skills on GitHub &rarr;',
 
     ctaTitle: 'Start building',
     ctaBody: 'The guide covers setup for every editor, the debugger, Xenith and the reference documentation.',

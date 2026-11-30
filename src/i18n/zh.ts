@@ -878,7 +878,6 @@ export const ui: Ui = {
     what: [
       { icon: 'ph-text-aa', title: '文本界面', body: '源自 Rob Pike 的 Acme。没有菜单,没有对话框,没有要背的快捷键。命令就是每个窗口上方标签行里的词,你可以在任何地方输入新命令。' },
       { icon: 'ph-app-window', title: '独立运行', body: 'Xenith 是独立的应用,支持 macOS、Linux 和 Windows,内部自带 InferNode。无需桌面,无需登录:窗口就是编辑器。它也能在 Lucia 中运行。' },
-      { icon: 'ph-robot', title: '为智能体而建', body: '每个窗口都是一组文件,智能体读写 Xenith 就像读写其他任何东西一样。无需插件,无需 SDK。' },
     ],
 
     whyEyebrow: '有何不同',
@@ -980,7 +979,6 @@ export const ui: Ui = {
       { icon: 'ph-check-circle', title: '边写边报错', body: '来自原生编译器,与构建结果一致。' },
       { icon: 'ph-terminal-window', title: '运行中的系统', body: '在编辑器启动并保持运行的 InferNode 中执行。' },
       { icon: 'ph-bug', title: '真正的调试器', body: '断点、调用栈、变量和线程,在开发板上也一样。' },
-      { icon: 'ph-robot', title: '编程智能体的技能', body: '教智能体以 InferNode 的方式工作的操作手册。' },
     ],
     cta: '开发者工具 &rarr;',
   },
@@ -1038,25 +1036,9 @@ export const ui: Ui = {
     xenithLink: '了解 Xenith &rarr;',
 
     agentsEyebrow: '与编程智能体一起',
-    agentsTitle: '教智能体如何在其中工作的源码树',
-    agentsBody: 'InferNode 的源码会告诉编程智能体如何在其中工作。<code>AGENTS.md</code> 和 <code>CLAUDE.md</code> 给出设计规则、构建方法、陷阱和测试,项目技能则是针对具体任务的操作手册。每个技能都是普通的 Markdown,对人和其他智能体与对 Claude 一样有用。',
-    composeTitle: '先组合',
-    composeBody: '刚接触一个系统的智能体,往往每个任务都去写一个新程序。而在这里,大多数部件已经存在:命令、模块、文件服务和其他机器。在写任何代码之前,<code>compose-first</code> 让智能体先写下任务所需的 mount 和 bind,以及每一项来自哪台机器。如果全都已经存在,任务就是一次组合,直接运行即可。如果任务更适合放在另一台机器上(GPU、常驻的监视、数据所在的磁盘),它会说明理由并征求你的意见。',
-    composeLinks: [
-      { label: '设计原则', href: 'https://github.com/infernode-os/infernode/blob/master/docs/DESIGN-PRINCIPLES.md' },
-      { label: '组合案例', href: 'https://github.com/infernode-os/infernode/blob/master/docs/COMPOSITION-CASES.md' },
-      { label: '按用途查找部件', href: 'https://github.com/infernode-os/infernode/blob/master/docs/PIECES.md' },
-      { label: '这些准则如何测试', href: 'https://github.com/infernode-os/infernode/tree/master/tools/principles-eval' },
-    ],
-    skills: [
-      { name: 'compose-first', body: '动手构建任何东西之前:勾画命名空间,组合已有的部件,只写缺失的那一块。', href: 'https://github.com/infernode-os/infernode/blob/master/.claude/skills/compose-first/SKILL.md' },
-      { name: 'ninep-server', body: '按源码树的方式编写 9P 文件服务或 Veltro 工具。', href: 'https://github.com/infernode-os/infernode/blob/master/.claude/skills/ninep-server/SKILL.md' },
-      { name: 'limbo-dev', body: '编译 Limbo:原生工具链、目标路径陷阱、过期字节码。', href: 'https://github.com/infernode-os/infernode/blob/master/.claude/skills/limbo-dev/SKILL.md' },
-      { name: 'limbo-test', body: '在正确的层级编写和运行测试,以及 CI 把关的内容。', href: 'https://github.com/infernode-os/infernode/blob/master/.claude/skills/limbo-test/SKILL.md' },
-      { name: 'gui-test', body: '无界面测试 GUI:驱动界面、Tk 渲染为 PNG、截图。', href: 'https://github.com/infernode-os/infernode/blob/master/.claude/skills/gui-test/SKILL.md' },
-      { name: 'emu-dev', body: '模拟器的 C 代码:阻塞规则、设备接入、驱动分层。', href: 'https://github.com/infernode-os/infernode/blob/master/.claude/skills/emu-dev/SKILL.md' },
-    ],
-    agentsLink: 'GitHub 上的全部技能 &rarr;',
+    agentsTitle: '编程智能体的技能',
+    agentsBody: '源码树附带指南和技能,帮助编程智能体理解 InferNode 的惯例,一致地加以运用,并说明它们所做的选择。',
+    agentsLink: 'GitHub 上的技能 &rarr;',
 
     ctaTitle: '开始构建',
     ctaBody: '指南涵盖每个编辑器的配置、调试器、Xenith 和参考文档。指南为英文。',

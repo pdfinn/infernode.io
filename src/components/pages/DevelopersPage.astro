@@ -149,38 +149,12 @@ const jsonLd = [
     </section>
 
     <!-- Agents -->
-    <section id="agents" class="mx-auto mt-32 max-w-5xl scroll-mt-24">
-      <div class="mb-12 text-center">
-        <p class={eyebrow}>{t.agentsEyebrow}</p>
-        <h2 class={`mb-4 ${h2}`}>{t.agentsTitle}</h2>
-        <p class={`mx-auto max-w-2xl text-lg text-text-muted ${code}`} set:html={t.agentsBody} />
-      </div>
-      <div class="mb-6 grid items-center gap-8 rounded-xl border border-accent/60 bg-bg-surface p-6 sm:p-8 lg:grid-cols-2">
-        <div class="min-w-0">
-          <h3 class="mb-3 flex items-center gap-2 text-xl font-semibold"><i class="ph ph-graph text-accent" aria-hidden="true" />{t.composeTitle}</h3>
-          <p class={`mb-5 text-sm leading-relaxed text-text-muted ${code}`} set:html={t.composeBody} />
-          <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium">
-            {t.composeLinks.map((l) => (
-              <a href={l.href} class="text-accent hover:underline" target="_blank" rel="noopener">{l.label} &rarr;</a>
-            ))}
-          </div>
-        </div>
-        <pre class="min-w-0 overflow-x-auto rounded-lg border border-border bg-bg p-4 font-mono text-xs leading-relaxed text-text"><code>{`mount -k key 'tcp!pi!5640' /mnt/video      # have
-mount -k key 'tcp!jetson!5641' /mnt/vision # have
-bind -a /mnt/vision/1/layer /mnt/video/0/layer
-; mpeg/vidplay9p /mnt/video/0`}</code></pre>
-      </div>
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {t.skills.map((k) => (
-          <a href={k.href} target="_blank" rel="noopener" class="group min-w-0 rounded-xl border border-border bg-bg-surface p-5 transition hover:border-accent/50">
-            <h3 class="mb-1 font-mono text-sm font-semibold text-text group-hover:text-accent">{k.name}</h3>
-            <p class="text-sm leading-relaxed text-text-muted" set:html={k.body} />
-          </a>
-        ))}
-      </div>
-      <p class="mt-6 text-center">
-        <a href={skills} class="text-sm font-medium text-accent hover:underline" target="_blank" rel="noopener" set:html={t.agentsLink} />
-      </p>
+    <section class="mx-auto mt-32 max-w-3xl rounded-xl border border-border bg-bg-surface p-8 text-center">
+      <i class="ph ph-robot mb-4 block text-3xl text-accent" aria-hidden="true" />
+      <p class={eyebrow}>{t.agentsEyebrow}</p>
+      <h2 class="mb-4 text-2xl font-bold tracking-tight">{t.agentsTitle}</h2>
+      <p class="mb-6 leading-relaxed text-text-muted" set:html={t.agentsBody} />
+      <a href={skills} class="text-sm font-medium text-accent hover:underline" target="_blank" rel="noopener" set:html={t.agentsLink} />
     </section>
 
     <!-- CTA -->
