@@ -215,7 +215,7 @@ check it in real code.
 Use the native `limbo` compiler on the host, never the hosted `dis/limbo.dis`,
 and never invoke `limbo -o` by hand. The module's `PATH` constant decides where
 the runtime loads from, and a `.dis` compiled to any other path is **silently
-ignored** — your edits appear to do nothing.
+ignored**, and your edits appear to do nothing.
 
 `tools/compile-limbo.sh <file.b>` reads the constant and emits to the right
 place; `mk install` in the source directory does the same.

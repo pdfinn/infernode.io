@@ -11,22 +11,22 @@ export const ui = {
     compare: {
       title: 'InferNode vs LangChain, CrewAI, AutoGPT, AutoGen — 9P vs MCP Agent Comparison',
       description:
-        'An honest comparison of InferNode against LangChain, CrewAI, AutoGPT, AutoGen, OpenClaw, and cloud platforms. See how 9P namespace isolation compares to MCP and guardrail-based security.',
+        'How InferNode compares with LangChain, CrewAI, AutoGPT, AutoGen, OpenClaw and cloud platforms, and how 9P namespace isolation differs from MCP and from guardrails.',
     },
     manifesto: {
       title: 'The InferNode Manifesto — Safe Agents Are Free Agents',
       description:
-        "Why every AI agent framework gets security wrong, and how InferNode's namespace isolation makes autonomous agents both powerful and structurally contained.",
+        "Why an agent contained by the operating system, rather than by guardrails, is one you can safely give real autonomy.",
     },
     security: {
       title: 'InferNode Security — Model-Checked Namespace Isolation',
       description:
-        "InferNode's agent isolation is built into the operating system and checked with formal methods: the design is model-checked in TLA+ with zero violations, and the kernel code is checked with SPIN and CBMC. A distributed operating system built for trust.",
+        "InferNode's agent isolation is built into the operating system and checked with formal methods: the design is model-checked in TLA+ with no violations, and the kernel code is checked with SPIN and CBMC. The models are open, so you can run them yourself.",
     },
     examples: {
       title: 'Examples — Computer Vision, Robotics, IoT and Navigation on Real Devices | InferNode',
       description:
-        'InferNode on real devices, for IoT, robotics and physical AI: a depot gate camera on a Raspberry Pi with recognition on a Jetson and the picture in the office, a boat\'s AIS and local model as files, and where people use it.',
+        'InferNode on real devices: a depot gate camera on a Raspberry Pi, recognition on a Jetson and the picture in the office; a boat\'s AIS receiver and local model served as files; and where people use it for IoT, robotics and physical AI.',
     },
     platform: {
       title: 'The InferNode Platform — Every Resource Is a File | InferNode',
@@ -38,12 +38,12 @@ export const ui = {
     veltro: {
       title: 'Veltro — The Namespace-Resident AI Agent | InferNode',
       description:
-        'Veltro is an AI agent that lives in your namespace, not inside an application. Contained by OS-level namespace isolation that is model-checked, autonomously capable, and composable across devices.',
+        'Veltro is an AI agent that lives in a namespace you control rather than inside an application. The operating system contains it, the isolation is model-checked, and it can use resources on any device you mount.',
     },
     xenith: {
-      title: 'Xenith — Open Source Text Editor for Code, Writing and AI Agents',
+      title: 'Xenith — Open Source IDE for Code, Writing and AI Agents',
       description:
-        'Xenith is an open source text and code editor descended from Acme, with AI coding agents built in. For programmers, writers and philosophers. macOS, Linux and Windows.',
+        'Xenith is an open source IDE descended from Acme, with an AI agent that works in the same windows you do. For programmers, writers and researchers, on macOS, Linux and Windows.',
     },
   },
 
@@ -126,7 +126,7 @@ export const ui = {
       { name: 'Model guardrails', boundary: 'The model&rsquo;s own judgement', scope: 'Each request', reach: 'Everything the host process can' },
       { name: 'Containers', boundary: 'Linux namespaces and cgroups', scope: 'The whole container', reach: 'Everything inside the container, including secrets passed in' },
       { name: 'MicroVM sandboxes', boundary: 'Hardware virtualisation', scope: 'The whole VM', reach: 'Everything inside the VM' },
-      { name: 'InferNode', boundary: 'A per-agent OS namespace', scope: 'Each agent and sub-agent, path by path', reach: 'Only what was granted. Nothing else exists.' },
+      { name: 'InferNode', boundary: 'A per-agent OS namespace', scope: 'Each agent and sub-agent, path by path', reach: 'Only what was granted to it' },
     ],
     stack: 'These layers stack. InferNode runs inside a container or a VM, so you can keep the outer boundary and add a per-agent one inside it.',
     link: 'Full comparison &rarr;',
@@ -143,7 +143,7 @@ export const ui = {
 
   examplesPage: {
     eyebrow: 'Examples and use cases',
-    title: 'Real devices, doing real work.',
+    title: "Examples on real hardware.",
     intro: 'Each example is a handful of machines, each serving what it has as files, and one that mounts them. Nothing in them was written for the network. The same pattern carries over to robotics and physical AI: sensors, cameras and actuators on small boards, and the model wherever the compute is.',
     keywords: 'physical AI, robotics, AI robotics, embodied AI, computer vision, machine vision, object detection, edge AI, IoT, Raspberry Pi, Jetson Orin, NVIDIA Jetson, distributed AI, sensor networks, AIS, marine navigation, 9P',
     tabVision: 'Computer vision',
@@ -178,22 +178,22 @@ export const ui = {
     secure: {
       title: 'Secure',
       description:
-        'Each AI agent runs in its own isolated namespace. It can only see what you explicitly grant. This is not a policy layer\u2014it is how the operating system works, and the design is model-checked with formal methods.',
+        'Each AI agent runs in its own namespace and sees only what you grant it. The operating system enforces that boundary, and its design is model-checked.',
     },
     sovereign: {
       title: 'Sovereign',
       description:
-        'You choose where your data lives and where your compute runs. Cloud, edge, local, or all three at once. No vendor decides for you.',
+        'You decide where your data lives and where your compute runs: in the cloud, at the edge, on your own machine, or all three at once.',
     },
     composable: {
       title: 'Composable',
       description:
-        'Every resource\u2014a GPU, an LLM, a database, a sensor\u2014appears as a file. Plug anything into anything, across any device, with a single command.',
+        'Every resource, whether a GPU, a model, a database or a sensor, appears as a file. One mount connects it to any program on any device.',
     },
     open: {
       title: 'Open',
       description:
-        'MIT licensed. Read the source, modify it, deploy it, sell it. No contributor license agreements. No license rug-pulls. No strings.',
+        'MIT licensed. Read the source, change it, deploy it or sell it. There is no contributor license agreement, so the license can’t be changed out from under you.',
     },
   },
 
@@ -216,7 +216,7 @@ export const ui = {
   whyNow: {
     eyebrow: 'Why Now',
     title: "Three reasons this matters now.",
-    intro: "Three shifts are making secure, local and distributed AI something people need today.",
+    intro: "Three things have changed in the last few years.",
     t1Title: 'Trust needs evidence, not promises.',
     t1Body: "As agents gain autonomy, “we tested it” stops being enough. Every capability you grant is something a prompt injection or a confused deputy can misuse. Regulated industries are starting to ask for formal methods. InferNode’s isolation design is model-checked with TLA+, SPIN and CBMC, and the models are open, so you can run them yourself.",
     t2Title: 'Agents need a secure runtime.',
@@ -229,10 +229,10 @@ export const ui = {
 
   networkDiagram: {
     eyebrow: 'IoT and navigation',
-    title: 'Your devices. One namespace. No cloud required.',
+    title: "Your devices in one namespace, with no cloud required.",
     intro: 'A boat with three computers. The Raspberry Pi has the AIS receiver, the Jetson has the GPU, the laptop has the screen. Each serves what it has as files; the laptop mounts them, and its moving map and its agent use them as if they were its own.',
     figLabel: 'A Raspberry Pi with an AIS receiver and a Jetson, each cabled to a laptop that shows a moving map of nearby ships and a Veltro chat; an optional cloud link above.',
-    caption: 'All peers. No center. You choose what connects.',
+    caption: "Every machine is a peer, and you choose what connects.",
     screenAsk1: 'Any ships coming',
     screenAsk2: 'within a mile?',
     screenReply1: '0.6 nm off the bow,',
@@ -295,8 +295,8 @@ export const ui = {
 
   distributedArch: {
     eyebrow: 'Distributed by Design',
-    title: 'Code moves. Apps stretch. Nothing restarts.',
-    intro: 'In InferNode, software isn&rsquo;t installed&mdash;it&rsquo;s mounted. A program can load from one machine and run on another, and draw on a third. These aren&rsquo;t abstractions. This is how the OS works.',
+    title: "Programs load from one machine and run on another.",
+    intro: "In InferNode, software is mounted rather than installed. A program can load from one machine, run on a second and draw its window on a third, using nothing beyond the operating system’s ordinary file operations.",
     hotloadTitle: 'Write it once. It runs wherever InferNode runs, even hot-loaded over a network.',
     hotloadFigLabel: 'A MacBook editing hello.b in Xenith sends the built hello.dis to a Raspberry Pi 5 on bare metal, a Windows desktop, a Jetson on Linux and a phone on Android or iOS. Each runs the same build and names itself.',
     hotloadLaptop: 'MacBook',
@@ -315,9 +315,9 @@ export const ui = {
     hotloadTermNote1: '# Read over 9P from the Mac when it loads; nothing is copied.',
     hotloadTermNote2: '# Rebuild on the Mac: every machine runs the new build next time it loads.',
     hotloadDevsLabel: 'For developers',
-    hotloadDevsBody: 'Java promised write once, run anywhere. Dis keeps it, because InferNode brings the same VM and the same namespace everywhere it goes: a board with nothing underneath, Windows, Linux, macOS, Android or iOS, ARM or x86. No cross-compiler, no per-platform build, no image to rebuild. And a machine needn&rsquo;t hold the program at all: bind it from yours, and it loads over 9P as it starts.',
+    hotloadDevsBody: 'Java promised write once, run anywhere. Dis keeps that promise, because InferNode brings the same VM and the same namespace everywhere it goes: a board with nothing underneath, Windows, Linux, macOS, Android or iOS, ARM or x86. No cross-compiler, no per-platform build, no image to rebuild. And a machine needn&rsquo;t hold the program at all: bind it from yours, and it loads over 9P as it starts.',
     hotloadPracticeLabel: 'In practice',
-    hotloadPracticeBody: 'Write a tool, an agent or a service once, on whatever machine you like. The board on the bench, the PC on the desk and the GPU box in the rack and the phone in your pocket all run that one build; change it, and each picks up the change the next time it loads. Nothing is reflashed or reinstalled.',
+    hotloadPracticeBody: "Write a tool, an agent or a service once, on whatever machine you like. The board on the bench, the PC on the desk, the GPU box in the rack and the phone in your pocket all run that one build. Change it, and each picks up the change the next time it loads. Nothing is reflashed or reinstalled.",
     remoteTitle: 'Run there. See here.',
     remoteFigLabel: 'A Jetson with no screen sits on a shelf; its desktop appears in a window on a laptop. Drawing goes from the Jetson to the laptop; mouse and keyboard go back.',
     remoteNoScreen: 'in the cupboard, no screen',
@@ -325,7 +325,7 @@ export const ui = {
     remoteTermNote1: "# A window on your screen is now the Jetson's desktop.",
     remoteTermNote2: '# Its programs run on the Jetson; their screen, mouse and keyboard are yours.',
     remoteDevsLabel: 'For developers',
-    remoteDevsBody: 'A program draws by writing to <code class="font-mono text-xs">/dev/draw</code> and reads <code class="font-mono text-xs">/dev/pointer</code> and <code class="font-mono text-xs">/dev/keyboard</code>. <code class="font-mono text-xs">cpu</code> runs it on another machine with yours in its namespace. That is the whole of remote desktop: no protocol of its own, over an authenticated, encrypted connection, with the listener off until you turn it on. <a href="https://github.com/infernode-os/infernode/blob/master/docs/REMOTE-DESKTOP.md" class="text-accent hover:underline">The guide</a>.',
+    remoteDevsBody: "A program draws by writing to <code class=\"font-mono text-xs\">/dev/draw</code> and reads <code class=\"font-mono text-xs\">/dev/pointer</code> and <code class=\"font-mono text-xs\">/dev/keyboard</code>. <code class=\"font-mono text-xs\">cpu</code> runs it on another machine with your screen, mouse and keyboard in its namespace. That is all remote desktop takes: there is no separate protocol for it, the connection is authenticated and encrypted, and the listener stays off until you turn it on. <a href=\"https://github.com/infernode-os/infernode/blob/master/docs/REMOTE-DESKTOP.md\" class=\"text-accent hover:underline\">The guide</a>.",
     remotePracticeLabel: 'In practice',
     remotePracticeBody: 'The Jetson in the cupboard has the GPU and no screen. Open its desktop from your laptop and work on it as though you were sitting at it. Any InferNode with a screen can be the viewer, and a headless Pi can be the node.',
   },
@@ -341,13 +341,13 @@ export const ui = {
     pyLabel: '9P server — runs on host',
     pyComment1: '# Expose a sensor feed as a file',
     pyComment2: '# mount tcp!pi!564 /n/sensors',
-    pyComment3: '# Any language. Zero InferNode SDK.',
+    pyComment3: "# Any language; no InferNode SDK needed.",
     rcLabel: 'inside InferNode',
     rcComment1: '# Mount external services',
-    rcComment2: '# Use them — just files',
-    point1Title: 'One protocol. Any language.',
+    rcComment2: "# Use them as ordinary files",
+    point1Title: "One protocol, any language.",
     point1Body: "Inside InferNode, you work with models, sensors and agents through <code class=\"text-accent font-mono text-xs\">open()</code>, <code class=\"text-accent font-mono text-xs\">read()</code> and <code class=\"text-accent font-mono text-xs\">write()</code>. From outside, any language that speaks <a href=\"https://9p.io/sys/man/5/INDEX.html\" class=\"text-accent hover:text-accent-glow transition\" target=\"_blank\" rel=\"noopener\">9P</a>, a small and open protocol, can connect and use the same resources directly. You need the protocol and the language you already know, and no vendor SDK.",
-    point2Title: 'Build a service. It becomes native.',
+    point2Title: "A service you write becomes part of the system.",
     point2Body: "Write a service in any language and serve it over 9P. Mounted in a namespace, it looks exactly like a built-in resource, and other agents, tools and people can use it straight away.",
     cta: 'Explore the source on GitHub &rarr;',
   },
@@ -382,7 +382,7 @@ export const ui = {
     alt: 'InferNode on an iPhone: Veltro asking how to connect to an LLM, with InferNode’s own on-screen keyboard below',
     caption: 'Veltro on iOS, with InferNode’s own keyboard.',
     fsTitle: 'The phone is a directory.',
-    fsBody: 'Calls, texts, signal and contacts appear under <code class="font-mono text-xs text-accent">/phone</code>. Read a file to listen, write one to act. Anything that can open a file can use the phone&mdash;a script, an agent, or another machine over 9P.',
+    fsBody: "Calls, texts, signal and contacts appear under <code class=\"font-mono text-xs text-accent\">/phone</code>. Read a file to listen, write one to act. Anything that can open a file can use the phone: a script, an agent, or another machine over 9P.",
     codeLabel: 'inferno shell',
     c1: '# signal strength, 0 to 100',
     c2: '# send a text',
@@ -398,7 +398,7 @@ export const ui = {
   veltroFeatures: {
     eyebrow: 'Veltro',
     title: 'Built for autonomous work.',
-    intro: 'An AI agent that lives in a namespace, not inside an application. Every capability is a file. Every boundary is structural.',
+    intro: "An AI agent that lives in a namespace rather than inside an application. Every capability it has is served as a file, and the operating system draws every boundary.",
     f1Title: 'Namespace-Isolated',
     f1Body: "Each Veltro instance sees only the resources you mount into its namespace. It inherits no credentials and no ambient authority. The operating system draws the boundary, not a policy the agent is asked to follow.",
     f2Title: 'Sub-Agents',
@@ -411,31 +411,31 @@ export const ui = {
 
   useCases: {
     eyebrow: 'Use Cases',
-    title: "Built for people who can't afford to hope<br />the guardrails hold.",
+    title: "For people who can’t rely on<br />the guardrails holding.",
     u1Persona: 'Agent Builders',
-    u1Headline: 'Stop worrying about what your agent can access.',
-    u1Body: "An agent running on your own OS can reach everything you can. InferNode gives each agent a namespace with only the tools and data you grant. A prompt injection can misuse those, but it cannot reach anything outside them, because nothing outside them is in the agent&rsquo;s namespace.",
-    u1Tags: ['namespace isolation', 'capability-based security', 'prompt injection resistant'],
+    u1Headline: "Know exactly what your agent can reach.",
+    u1Body: "An agent running on your own OS can reach everything you can. InferNode gives each agent a namespace with only the tools and data you grant. A prompt injection can misuse those, but nothing else is in the agent&rsquo;s namespace for it to reach.",
+    u1Tags: ['namespace isolation', 'capability-based security', 'prompt injection containment'],
     u2Persona: 'Industrial & Critical Infrastructure',
-    u2Headline: 'Formal methods. Not just tests.',
-    u2Body: "Factory floors, energy grids, water systems\u2014environments where a misbehaving AI agent isn\u2019t an inconvenience, it\u2019s a safety incident. InferNode\u2019s isolation design is model-checked, and the models are open. Show your auditors the specification and the checks, not a promise.",
-    u2Tags: ['formal methods', 'OT-ready', 'safety-critical', 'IEC 62443 aligned'],
+    u2Headline: "Formal methods, not just tests.",
+    u2Body: "On a factory floor, an energy grid or a water system, a misbehaving agent is a safety incident. InferNode’s isolation design is model-checked and the models are open, so you can show auditors the specification and the checks rather than a promise.",
+    u2Tags: ['formal methods', 'operational technology', 'safety-critical'],
     u3Persona: 'Finance, Legal & Healthcare',
     u3Headline: 'Use AI without sending your data somewhere else.',
-    u3Body: 'Trading strategies, client records, patient data, legal discovery\u2014too sensitive for someone else\u2019s cloud. InferNode runs on your hardware with local LLMs. Model-checked isolation means you can show regulators and auditors how containment works, not just promise it.',
-    u3Tags: ['local LLMs', 'formal methods', 'SOX / PCI-DSS / HIPAA', 'air-gapped capable'],
+    u3Body: "Trading strategies, client records, patient data and legal discovery are too sensitive to send to someone else’s cloud. InferNode runs on your own hardware with local models, and because its isolation is model-checked, you can show regulators and auditors how containment works.",
+    u3Tags: ['local LLMs', 'formal methods', 'your own hardware', 'air-gap capable'],
     u4Persona: 'Edge & Embedded',
-    u4Headline: '15 MB. A $35 board. Real AI.',
-    u4Body: 'Kubernetes on a Raspberry Pi is a bad joke. InferNode runs in 15 MB of RAM with a 2-second cold start. Deploy AI agents on Jetsons, Raspberry Pis, or any ARM64/AMD64 device\u2014each in its own isolated namespace. With JIT compilation, it\u2019s fast too.',
-    u4Tags: ['15 MB RAM', '2s startup', 'ARM64 native', 'JIT compiler'],
+    u4Headline: "15 MB of RAM, on a $35 board.",
+    u4Body: "InferNode runs in about 15 MB of RAM and starts in 2 seconds, so agents can run on a Raspberry Pi, a Jetson or any ARM64, x86-64 or RISC-V board, each in its own namespace. Programs are compiled to native code as they load.",
+    u4Tags: ['15 MB RAM', '2 s startup', 'ARM64, x86-64, RISC-V', 'JIT compiler'],
     u5Persona: 'Mission-Critical Operations',
     u5Headline: "Works where the cloud doesn\u2019t.",
-    u5Body: 'Disconnected environments, austere conditions, contested networks\u2014places where cloud APIs are a liability, not a luxury. InferNode runs entirely on local hardware, meshes devices peer-to-peer, and keeps working when the uplink goes down. Every agent stays contained.',
-    u5Tags: ['air-gapped', 'peer-to-peer mesh', 'edge-native', 'zero cloud dependency'],
+    u5Body: "In disconnected or contested environments, a cloud API is a point of failure. InferNode runs entirely on local hardware, connects devices peer to peer, and keeps working when the uplink drops, with every agent still contained.",
+    u5Tags: ['air-gapped', 'peer-to-peer', 'edge', 'no cloud dependency'],
     u6Persona: 'Distributed Systems',
     u6Headline: 'Your devices, working as one.',
-    u6Body: 'Mount a GPU from across the room or across the country. InferNode\u2019s 9P protocol makes remote resources appear as local files. Build a mesh of devices that share compute, storage, and sensors\u2014each node isolated, the whole system composable.',
-    u6Tags: ['9P protocol', 'peer-to-peer', 'cloud optional', 'zero middleware'],
+    u6Body: "Mount a GPU from across the room or across the country: over 9P, remote resources appear as local files. Devices can share compute, storage and sensors, each one isolated from the others and all of them usable together.",
+    u6Tags: ['9P', 'peer-to-peer', 'cloud optional', 'no middleware'],
   },
 
   quickStart: {
@@ -446,23 +446,23 @@ export const ui = {
     title: 'Launch the app or build from source.',
     intro: "On macOS or Windows, download and run. On Linux, download the GUI or headless tarball, or build from source.",
     appName: 'InferNode.app',
-    appBody: 'macOS (Apple Silicon or Intel) &mdash; open the DMG, drag to Applications, launch. Or use Homebrew:',
+    appBody: "macOS (Apple Silicon or Intel): open the DMG, drag InferNode to Applications and launch it. Or use Homebrew:",
     appButton: 'Download for Apple Silicon',
     appButtonIntel: 'Intel Mac',
     winName: 'InferNode for Windows',
-    winBody: 'Windows (x86_64) &mdash; extract the zip, double-click <code>setup-windows.bat</code> (it clears Mark-of-the-Web tags and configures an LLM backend), then double-click <code>InferNode.exe</code>.',
+    winBody: "Windows (x86_64): extract the zip, double-click <code>setup-windows.bat</code> (it clears the Mark-of-the-Web tags and configures an LLM backend), then double-click <code>InferNode.exe</code>.",
     winButton: 'Download for Windows',
     winSigning: "Code signing through the <a href=\"https://signpath.org/\" target=\"_blank\" rel=\"noopener\" class=\"text-accent hover:text-accent-glow\">SignPath Foundation</a> (certificates from SSL.com) is not live yet. Until it is, SmartScreen silently blocks the unsigned <code>InferNode.exe</code> after a browser download, and <code>setup-windows.bat</code> clears that block on first run.",
-    termLabel: 'Linux x86_64 &mdash; download and run (SDL3 bundled)',
+    termLabel: "Linux x86_64: download and run (SDL3 bundled)",
     termDownload: 'Download latest tarball (amd64)',
-    c1: '# GUI (Lucia) &mdash; self-contained, no dependencies',
+    c1: "# GUI build: self-contained, no dependencies",
     archNote: '# Match your CPU: -amd64- (Intel/AMD) or -arm64- (Jetson/RPi)',
     setupDesktop: '# Optional: app-menu/dock icon, or infernode on $PATH',
     c2: '# Build from source (GUI)',
     c2note: '  # or build-linux-arm64.sh',
-    c3: '# Launch Lucia GUI',
+    c3: "# Launch the GUI",
     c4: "# You're in Inferno&reg;",
-    dockerLabel: 'Docker &mdash; any platform',
+    dockerLabel: "Docker: any platform",
     dockerComment: '# Pull and run (amd64 or arm64, auto-detected)',
     dockerCmd: 'docker run -it ghcr.io/infernode-os/infernode:latest',
     badge1: 'Linux',
@@ -479,7 +479,7 @@ export const ui = {
   screenshot: {
     eyebrow: 'See it in action',
     title: 'You and your agent, side by side.',
-    body: 'Veltro runs applications, composes tools, and acts on your behalf&mdash;all within a namespace you control. You see everything it sees. It touches nothing you haven&rsquo;t granted.',
+    body: "Veltro runs applications, combines tools and acts on your behalf inside a namespace you control. You can see everything it can see, and it can reach only what you have granted.",
     cap1: 'Agent conversation',
     cap2: 'Application output',
     cap3: 'Namespace browser',
@@ -488,7 +488,7 @@ export const ui = {
 
   mermaidScreenshot: {
     eyebrow: 'Presentation tools',
-    title: 'From conversation to creation.',
+    title: "Diagrams from a conversation.",
     body: "Veltro can turn a conversation into flowcharts, sequence diagrams and state machines, rendered live with Mermaid.",
     cap1: 'Agent conversation',
     cap2: 'Mermaid diagram output',
@@ -520,13 +520,13 @@ export const ui = {
     p4a: "InferNode is derived from Inferno&reg;, an operating system from Bell Labs, the group that gave us Unix and C. Where the rest of the industry built around the desktop, Inferno&reg; went another way: everything is a file, and any file can be reached across the network.",
     p4b: "None of this was designed for AI agents. It was designed for distributed systems such as telecommunications networks and industrial control, where each component should see only what it needs. AI agents turn out to need the same thing.",
     p4c: "The 9P protocol, Inferno&reg;'s native protocol, serves any resource as files over the network. A remote sensor, a model or a tool is mounted the same way as a local directory, with no REST API, OAuth handshake or middleware in between.",
-    h5: 'Veltro: The Unchained Agent',
+    h5: "Veltro: Free Inside Its Boundary",
     p5a: "Veltro is an AI agent that lives in a namespace rather than inside an application. It is your namespace, shared with your data, tools and sensors. Veltro needs no platform subscription, and it works with whatever resources are present, wherever they are: on your device, at the edge or across your network.",
     p5b: "Veltro can do more because it is contained. It can act on its own because the boundaries belong to the operating system, not to the framework or to the model’s judgement.",
     p5c: "That is what working alongside an agent looks like when trust is designed in from the start.",
     h6: 'The Future Is Not Apps',
     p6a: "Applications are the wrong shape for this. An app assumes one user, one device and a fixed workflow, and the world we are building assumes none of those.",
-    p6b: "What replaces them is capabilities that can be composed, distributed and trusted: data you can reach without a gatekeeper, agents that work as peers rather than plugins, and edge computing you own rather than rent from a hyperscaler.",
+    p6b: "Instead we need capabilities that can be composed, distributed and trusted: data you can reach without a gatekeeper, agents that work as peers rather than plugins, and edge computing you own rather than rent from a hyperscaler.",
     p6c: "InferNode builds on Inferno&reg;, which has been developed and used since 1996. It is a working system, not a research prototype.",
     h7: 'A Declaration',
     decl1: 'We declare that AI agents deserve structural containment, not bolted-on guardrails.',
@@ -542,7 +542,7 @@ export const ui = {
   comparePage: {
     eyebrow: 'Comparison',
     title: 'The agent framework with isolation<br />built into the operating system.',
-    intro: 'Other frameworks bolt guardrails onto a permissive environment and hope they hold. InferNode makes unauthorized access structurally impossible. Here are the facts.',
+    intro: "Most frameworks add guardrails to an environment where the agent can already reach everything, and rely on them holding. InferNode gives the agent nothing it wasn’t granted. Here is how they compare.",
 
     sideBySideEyebrow: 'Side by Side',
     sideBySideTitle: 'Framework comparison',
@@ -550,13 +550,13 @@ export const ui = {
 
     diffEyebrow: 'Key Differentiator',
     diffWhereTitle: "Where the agent runs decides what it can reach.",
-    diffWhereP1: 'Most agent frameworks run as libraries inside a host process&mdash;your Python script, your Node.js server, your Docker container. The agent inherits whatever permissions the host has. Your credentials, your filesystem, your network access.',
-    diffWhereP2: "Cloud platforms solve this by moving the agent to someone else&rsquo;s computer. The isolation is real, but so is the dependency. Your data transits their network, runs on their hardware, under their terms.",
+    diffWhereP1: "Most agent frameworks run as libraries inside a host process: your Python script, your Node.js server, your Docker container. The agent inherits whatever permissions the host has, including your credentials, your files and your network access.",
+    diffWhereP2: "Cloud platforms solve this by moving the agent to someone else’s computer. The isolation is real, but so is the dependency: your data crosses their network and runs on their hardware, under their terms.",
     diffWhereP3: "InferNode takes a third path. The agent runs in a <strong class=\"text-text\">dedicated OS namespace</strong> on a machine you control: your laptop, a remote server, or several machines at once. The operating system provides the isolation, and the agent sees only what you mount into its namespace.",
     cardHostTitle: 'Host-based frameworks',
-    cardHostBody: 'Agent runs as a library in your process. Fast to start, but inherits all host permissions. Security depends on guardrails holding under adversarial input.',
+    cardHostBody: "The agent runs as a library in your process. It is quick to start but inherits every permission the host has, so security depends on guardrails holding under attack.",
     cardCloudTitle: 'Cloud platforms',
-    cardCloudBody: 'Agent runs on vendor infrastructure. Strong isolation, but you give up data sovereignty, offline capability, and hardware choice.',
+    cardCloudBody: "The agent runs on the vendor’s infrastructure. Isolation is strong, but you give up control of your data, offline use and your choice of hardware.",
     cardInferTitle: 'InferNode',
     cardInferBody: "The agent runs in an OS namespace on a machine you control, locally, remotely or across several machines. Isolation comes from the OS, the design is model-checked, and it works offline.",
 
@@ -567,29 +567,29 @@ export const ui = {
     diffSecPull: "Build the boundary into the architecture, and it doesn’t depend on the model.",
 
     diffProtoTitle: "9P vs MCP: why the protocol matters.",
-    diffProtoP1: 'The <strong class="text-text">Model Context Protocol (MCP)</strong> standardises how agents discover and call tools via JSON-RPC. It is a step forward. But every tool schema is included in every request context&mdash;exposing the full capability surface to any content the model processes, including injected payloads.',
+    diffProtoP1: "The <strong class=\"text-text\">Model Context Protocol (MCP)</strong> standardises how agents discover and call tools over JSON-RPC, and that is a step forward. But every tool’s schema goes into every request, so the full list of capabilities is exposed to anything the model reads, including injected instructions.",
     diffProtoP2: "InferNode uses <strong class=\"text-text\">9P</strong>, the Plan 9 file protocol, where tools are files. You write arguments and read results, and the agent’s tool list is <code class=\"font-mono text-xs text-accent\">ls /tool</code>. There are no JSON schemas, client libraries or serialisation layer. Models already understand filesystems from their training data, and they work out how to use a tool from a directory listing alone.",
     diffProtoP3: "That changes the security picture. MCP tool-schema poisoning is a <strong class=\"text-text\">semantic</strong> attack: the model has to <em>recognise</em> it as malicious and <em>choose</em> to refuse. With 9P, what is left is mostly <strong class=\"text-text\">syntactic</strong>, such as shell quoting, which ordinary careful programming can handle. And because 9P resources are namespace paths, access control is the same namespace restriction that isolates everything else. There is no separate permission model and no tokens to manage.",
     diffProtoCite: 'The formal basis for this analysis: <a href="https://www.researchgate.net/publication/400372860" class="text-accent underline hover:text-text" target="_blank" rel="noopener"><em>Namespace-Bounded Agents</em></a> (Finn, 2025).',
     cardMcpTitle: 'MCP / JSON-RPC',
-    cardMcpBody: 'Full JSON schemas (200&ndash;500 tokens per tool) included in every request. All registered tools visible to any content the model processes. Security depends on the model refusing malicious instructions&mdash;a behavioural defence.',
+    cardMcpBody: "Full JSON schemas (200&ndash;500 tokens per tool) go into every request, and every registered tool is visible to any content the model processes. Security depends on the model refusing malicious instructions, which is a behavioural defence.",
     card9pTitle: '9P (InferNode)',
     card9pBody: "A tool that isn’t mounted isn’t there. A prompt injection saying “call /shell/exec” fails with ENOENT in the operating system, whether or not the model goes along with it. The paper’s benchmarks also show that filesystem semantics can replace JSON schemas: 248 tokens for 14 tools, where MCP needs 1,430. InferNode is built to take advantage of that.",
     cardStat: '0%',
     cardStatLabel: 'cross-tool attack success rate',
-    cardStatNote: "Claude, GPT-5, GPT-4o &mdash; n=372, in the paper’s evaluation",
+    cardStatNote: "Claude, GPT-5 and GPT-4o, n=372, in the paper’s evaluation",
 
-    honestEyebrow: 'Honest Assessment',
+    honestEyebrow: "Where others are stronger",
     honestTitle: 'What the alternatives do well.',
-    honestIntro: 'InferNode is not the right choice for every use case. These frameworks and platforms have real strengths that matter.',
+    honestIntro: "InferNode isn’t the right choice for everything. These frameworks and platforms do some things better.",
 
     bigEyebrow: 'The Bigger Picture',
     bigTitle: 'Why architecture matters.',
     bigP1: "Feature lists change every quarter, integrations get added and APIs evolve. What is hard to change later is the architecture: where agents run, how they are isolated, and what an attacker gets when an attack succeeds.",
     bigP2: "InferNode builds on a thirty-year-old idea from Bell Labs: that per-process namespaces at the OS level are the right way to isolate distributed, untrusted computation. The idea is old and well tested. What is new is applying it to AI agents.",
     bigP3: "The research supports it. The namespace-bounded agent architecture was evaluated against the <strong class=\"text-text\">AgentDojo benchmark</strong> (629 injection attacks across 4 domains) and a 31-attack corpus on three models. 75.2% of those attacks need access to another tool, and they are <strong class=\"text-text\">structurally prevented</strong> because that tool isn’t in the agent’s namespace. Across Claude, GPT-5 and GPT-4o (n=372), <strong class=\"text-text\">no attack succeeded</strong>: the model blocked it when it refused, and the namespace blocked it when it didn’t. InferNode implements this architecture with <code class=\"font-mono text-xs text-accent\">restrictdir()</code>, an eight-step namespace restriction policy, and an audit after restriction with <code class=\"font-mono text-xs text-accent\">verifyns()</code>.",
-    bigP4: 'The formal basis: <a href="https://www.researchgate.net/publication/400372860" class="text-accent underline hover:text-text" target="_blank" rel="noopener"><em>Namespace-Bounded Agents: Capability-Based Security for LLM Systems via 9P Filesystem Semantics</em></a> (Finn, 2025). Formal methods: the isolation design is model-checked in TLA+ with zero violations, and the kernel code is checked with SPIN and CBMC; the models, and a plain statement of what they do and do not cover, are in <code class="font-mono text-xs text-accent">formal-verification/</code>.',
-    bigP5: 'If you need the largest ecosystem of integrations today, use LangChain. If you need enterprise compliance checkboxes, use a cloud platform. If you need to build agent systems that are <strong class="text-text">structurally contained, sovereign, and distributed by design</strong>&mdash;InferNode is the foundation.',
+    bigP4: 'The formal basis: <a href="https://www.researchgate.net/publication/400372860" class="text-accent underline hover:text-text" target="_blank" rel="noopener"><em>Namespace-Bounded Agents: Capability-Based Security for LLM Systems via 9P Filesystem Semantics</em></a> (Finn, 2025). Formal methods: the isolation design is model-checked in TLA+ with no violations, and the kernel code is checked with SPIN and CBMC; the models, and a plain statement of what they do and do not cover, are in <code class="font-mono text-xs text-accent">formal-verification/</code>.',
+    bigP5: "If you need the largest ecosystem of integrations today, use LangChain. If you need enterprise compliance certifications and support contracts, use a cloud platform. If you need agents that are <strong class=\"text-text\">contained by the operating system, run on hardware you control and work across machines</strong>, build on InferNode.",
 
     ctaTitle: 'See the difference for yourself.',
     ctaIntro: 'InferNode is open source, MIT licensed, and runs on any system you control.',
@@ -610,13 +610,13 @@ export const ui = {
     rows: {
       infernode: {
         where: 'Dedicated OS namespace (local, remote, or distributed)',
-        security: 'Namespace isolation (structural)',
+        security: 'Namespace isolation in the OS',
         verification: 'TLA+ (design), SPIN and CBMC (kernel code)',
-        hardware: 'Bare metal, hosted VM, Linux, macOS, Windows',
+        hardware: 'Bare metal (ARM64, RISC-V), or hosted on Linux, macOS, Windows, Android and iOS',
         protocol: '9P (Plan 9)',
         license: 'MIT',
-        offline: 'Yes (Ollama over 9P, first-class)',
-        distributed: 'Native — the network is the computer',
+        offline: 'Yes (local models such as Ollama, over 9P)',
+        distributed: 'Built in: remote resources mount as files',
       },
       langchain: {
         where: 'Host process (Python/JS)',
@@ -682,24 +682,24 @@ export const ui = {
 
     strengths: {
       langchain: {
-        strength: 'Massive ecosystem',
+        strength: 'Largest ecosystem',
         description: 'The largest collection of integrations, document loaders, and chain templates in the agent space. If you need to connect to a specific SaaS tool, LangChain probably has a connector.',
       },
       crewai: {
         strength: 'Multi-agent orchestration',
-        description: 'Elegant role-based agent design with clear task delegation. Excellent for modeling team-like workflows where agents have distinct specialities.',
+        description: 'Role-based agent design with clear task delegation, well suited to workflows where agents play distinct parts, like members of a team.',
       },
       autogpt: {
         strength: 'Autonomous task decomposition',
         description: 'Pioneered the concept of fully autonomous agents that break down high-level goals into executable sub-tasks without human guidance.',
       },
       autogen: {
-        strength: 'Code-gen agent prototyping',
-        description: 'Fastest way to stand up multi-agent workflows that generate, execute, and debug code through conversation loops. Strong community, extensive examples, and broad LLM compatibility.',
+        strength: 'Prototyping code-writing agents',
+        description: 'A quick way to set up multi-agent workflows that write, run and debug code through conversation, with a strong community, many examples and support for many models.',
       },
       openclaw: {
         strength: 'Self-extending personal agent',
-        description: 'The fastest-growing agent project on GitHub (247k+ stars). Agents can write and modify their own skills through conversation. Massive integration ecosystem across messaging platforms, smart home, and productivity tools.',
+        description: 'One of the most-starred agent projects on GitHub. Its agents can write and change their own skills through conversation, and it connects to a wide range of messaging, smart-home and productivity tools.',
       },
       cloud: {
         strength: 'Enterprise integration',
@@ -733,11 +733,11 @@ export const ui = {
     term6: "  # doesn't exist here either.",
 
     proofEyebrow: 'The Checks',
-    proofTitle: 'Three tools. Zero violations.',
+    proofTitle: "Three tools, no violations.",
     proofIntro: "Model checking explores every state of a specification, not only the cases you think to test. InferNode uses three tools on three different things: the design, the locking and the kernel code.",
     tla: 'TLA+',
     tlaTitle: 'Abstract specification',
-    tlaBody: 'TLA+ specifies the namespace design: process groups, copy, mount, unmount, chdir. TLC checks every reachable state of that specification, exhaustively. The core invariant: a resource mounted after a namespace copy cannot appear in the other namespace unless that namespace mounts it itself. Eleven invariants. Zero violations.',
+    tlaBody: "TLA+ specifies the namespace design: process groups, copy, mount, unmount and chdir. TLC checks every reachable state of that specification, exhaustively. The core invariant is that a resource mounted after a namespace copy cannot appear in the other namespace unless that namespace mounts it itself. All eleven invariants hold, with no violations.",
     spin: 'SPIN',
     spinTitle: 'Concurrent protocol',
     spinBody: "SPIN models the kernel’s locking under concurrent access, across every interleaving of the modelled threads. It found three real use-after-free races in the namespace code. All three are fixed. The model shows the fixes close the races, and a regression test exercises them on the running emulator.",
@@ -746,8 +746,8 @@ export const ui = {
     cbmcBody: "CBMC bounded-model-checks the kernel’s namespace-copy code, <code class=\"font-mono text-xs\">pgrpcpy()</code>, in its production configuration. It confirms that the copy gets its own mount structures, that reference counts stay correct, and that there is no out-of-bounds or invalid pointer access. The harness is itself mutation-tested: inject an aliasing bug and the check fails. On the shipped code it finds nothing.",
 
     pqEyebrow: 'Cryptography',
-    pqTitle: 'Built for the post-quantum era.',
-    pqInner: 'Quantum-Safe Cryptography',
+    pqTitle: "Post-quantum cryptography.",
+    pqInner: "ML-KEM and ML-DSA",
     pqP1: "InferNode includes implementations of the two NIST post-quantum standards: <strong class=\"text-text\">ML-KEM</strong> for key exchange and <strong class=\"text-text\">ML-DSA</strong> for signatures. Both are lattice-based, designed to resist attack by quantum computers, and run natively on the same small OS that contains your agents.",
     pqP2: "Cryptographic agility is a design goal. Algorithms can be swapped without changing what is built on them, so InferNode can follow the standards as they move.",
 
@@ -760,7 +760,7 @@ export const ui = {
   veltroPage: {
     eyebrow: 'Veltro',
     title: 'An agent that lives<br />in your namespace.',
-    intro: 'Not inside an application. Not on someone else&rsquo;s cloud. Veltro runs in a namespace you control&mdash;with access to only what you grant and the freedom to act autonomously within those boundaries.',
+    intro: "Veltro runs in a namespace you control, rather than inside an application or on someone else’s cloud. It has access to only what you grant, and inside that boundary it is free to act on its own.",
     ctaPrimary: 'Get Started',
     ctaSecondary: 'Read the Manifesto',
 
@@ -788,7 +788,7 @@ export const ui = {
     step3Body: "Give Veltro a task. It reads files, calls tools, asks the model and starts sub-agents as it needs them. Run it once from the command line, or work with it interactively.",
 
     capEyebrow: 'Capabilities',
-    capTitle: 'Built for autonomous work.',
+    capTitle: "What Veltro can do.",
 
     secEyebrow: 'Security',
     secTitle: "Contained by the OS.<br />Checked by machine.",
@@ -801,7 +801,7 @@ export const ui = {
     fv1Title: 'TLA+ &mdash; Namespace Isolation',
     fv1Body: 'A TLA+ specification of the namespace design, checked in every reachable state: after <code class="font-mono text-xs">pgrpcpy()</code>, a mount in one namespace never appears in the other unless it mounts it too. <strong class="text-text">11 invariants, exhaustive, 0 violations.</strong>',
     fv2Title: 'SPIN &mdash; Locking Protocol',
-    fv2Body: 'SPIN models of the locking protocol and of the name-space races. <strong class="text-text">Deadlock-free as modelled; 3 real races found, fixed and regression-tested.</strong>',
+    fv2Body: "SPIN models of the locking protocol and of the namespace races. <strong class=\"text-text\">Deadlock-free as modelled; 3 real races found, fixed and regression-tested.</strong>",
     fv3Title: 'CBMC &mdash; C Implementation',
     fv3Body: 'Bounded model checking of the kernel&rsquo;s namespace-copy code at its production configuration: own mount structures, correct reference counts, no invalid pointer or bounds access. <strong class="text-text">Mutation-tested harness, 0 failures.</strong>',
     propsTitle: 'Security Properties',
@@ -815,7 +815,7 @@ export const ui = {
     prop8: 'No cleanup needed',
 
     deployEyebrow: 'Deployment',
-    deployTitle: 'Headless or interactive. Your choice.',
+    deployTitle: "Headless or interactive.",
     deployIntro: "Veltro is the agent. You can watch it in an IDE, talk to it hands-free, or leave it running with no interface at all.",
     headlessTitle: 'Headless',
     headlessTagline: 'No UI required',
@@ -845,8 +845,8 @@ export const ui = {
       { q: 'Is it free?', a: 'Yes. Xenith is open source under the MIT licence.' },
     ],
     eyebrow: 'Xenith',
-    title: 'No menus. No clutter. Just your work.',
-    intro: 'Xenith is the text environment for InferNode, descended from Acme. Everything on screen is text you can edit, run or follow, and your AI agent works in the same windows you do.',
+    title: "A screen with nothing on it but your work.",
+    intro: "Xenith is InferNode’s IDE, descended from Acme. Everything on screen is text you can edit, run or follow, and your AI agent works in the same windows you do.",
     ctaPrimary: 'Download Xenith',
     ctaSecondary: 'Learn the mouse',
 
@@ -876,7 +876,7 @@ export const ui = {
 
     veltroEyebrow: 'The agent',
     veltroTitle: 'Veltro works in your windows',
-    veltroIntro: 'Start it from any tag, say <code>Agent -t read,list,xenith</code>, and it gets that directory and those tools, nothing more. It opens windows of its own and writes in them. Yours it can read when their files are in its namespace, and never change.',
+    veltroIntro: "Start it from any tag, say <code>Agent -t read,list,xenith</code>, and it gets that directory and those tools, nothing more. It opens windows of its own and writes in them. It can read your windows when their files are in its namespace, but it can never change them.",
     veltroAlt: 'Veltro, in the right column, has read a notes file and written a timeline into a new window of its own, whose tag it turned green.',
     veltroCaption: 'Asked for a timeline, Veltro read the notes, opened <code>timeline.md</code> itself, wrote it and turned its tag green. A real run, with a local model.',
 

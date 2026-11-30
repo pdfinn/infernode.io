@@ -1,20 +1,20 @@
 # InferNode
 
-> InferNode is a secure, open-source operating system for AI agents. It starts every AI agent with only what you grant it. Nothing else exists in the agent's world, so a hijacked agent has nothing to steal. The isolation model is formally verified, and the whole system is MIT licensed.
+> InferNode is a secure, open-source operating system for AI agents. It starts every AI agent with only what you grant it. Nothing else exists in the agent's world, so a hijacked agent can reach only what it was given. The isolation design is model-checked, and the whole system is MIT licensed.
 
-InferNode is a 64-bit distribution of Inferno OS, built by the Plan 9 team at Bell Labs. Each agent runs in its own namespace, and every resource (files, models, devices, network services) is a file served over the 9P protocol. Every agent action can be recorded in a hash-chained audit log that lives outside the agent's namespace.
+InferNode is a 64-bit distribution of Inferno OS, the operating system the Plan 9 team at Bell Labs built. Each agent runs in its own namespace, and every resource (files, models, devices, network services) is a file served over the 9P protocol. Every agent action can be recorded in a hash-chained audit log that lives outside the agent's namespace.
 
 - Runs hosted on macOS, Linux, Windows, Android and iOS, in 15-30 MB of RAM with a 2-second start.
 - Runs as the operating system itself (bare metal) on ARM64 and RISC-V, including Raspberry Pi Zero 2 W, 3B+, 4B and 5.
-- Veltro is the agent runtime; Lucia is the desktop; Xenith is the text environment.
-- Isolation model verified with TLA+, SPIN and CBMC. Post-quantum cryptography: ML-KEM (FIPS 203) and ML-DSA (FIPS 204).
+- Veltro is the agent; Lucia is the hands-free voice assistant; Xenith is the IDE. A traditional Plan 9-style desktop is also included.
+- Isolation design model-checked with TLA+, SPIN and CBMC. Post-quantum cryptography: ML-KEM (FIPS 203) and ML-DSA (FIPS 204).
 - Source: https://github.com/infernode-os/infernode. Releases: https://github.com/infernode-os/infernode/releases/latest
 - Docker: `docker run -it ghcr.io/infernode-os/infernode:latest`
 
 ## Start here
 
 - [Quick start](https://infernode.io/docs/quick-start/): Seven steps from download to a contained agent doing work. About half an hour.
-- [Install and launch](https://infernode.io/docs/quick-start/install/): Download a signed release for your platform and get InferNode on screen.
+- [Install and launch](https://infernode.io/docs/quick-start/install/): Download a release for your platform and get InferNode on screen.
 - [Connect a model](https://infernode.io/docs/quick-start/connect-a-model/): Veltro needs a language model. Point it at one before anything else will work.
 - [Namespaces contain](https://infernode.io/docs/quick-start/namespaces-contain/): Try to make an agent reach something it should not. Watch it fail for the right reason.
 
@@ -26,9 +26,9 @@ InferNode is a 64-bit distribution of Inferno OS, built by the Plan 9 team at Be
 
 ## Product pages
 
-- [Veltro](https://infernode.io/veltro/): The agent runtime.
-- [Xenith](https://infernode.io/xenith/): An open source text and code editor descended from Acme, with AI coding agents in its windows, for programmers and writers.
-- [Security](https://infernode.io/security/): Formal verification of the namespace isolation model.
+- [Veltro](https://infernode.io/veltro/): The AI agent, contained in a namespace you control.
+- [Xenith](https://infernode.io/xenith/): An open source IDE descended from Acme, with an AI agent working in the same windows you do, for programmers and writers.
+- [Security](https://infernode.io/security/): How the namespace isolation is model-checked, and what the checks cover.
 - [Compare](https://infernode.io/compare/): How InferNode differs from guardrails, containers and microVM sandboxes.
 - [Platform](https://infernode.io/platform/): 9P, resources as files, distributed namespaces.
 - [IoT and edge AI](https://infernode.io/iot/): InferNode as the operating system on Raspberry Pi Zero 2 W, 3B+, 4B and 5, and microcontrollers mounted as files.

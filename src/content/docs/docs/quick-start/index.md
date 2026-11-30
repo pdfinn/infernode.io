@@ -33,9 +33,9 @@ Skipping it is the single most common reason the tour appears to do nothing.
 
 ## What you need
 
-- A macOS (Apple Silicon), Linux (x86_64 or ARM64), or Windows (x86_64) machine
+- A macOS (Apple Silicon or Intel), Linux (x86_64 or ARM64), or Windows (x86_64) machine
 - About 30 MB of RAM and 10 MB of disk for InferNode itself
-- No toolchain or other dependencies: releases ship as signed binaries
+- No toolchain or other dependencies: releases ship as prebuilt binaries, each with a published signature you can check
 
 :::note[Running headless?]
 Every step works without the GUI: on a server, in a container, or over SSH. Each

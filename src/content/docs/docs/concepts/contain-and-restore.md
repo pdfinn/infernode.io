@@ -128,7 +128,7 @@ dedupes, so a snapshot costs only what changed.
 See [Your work survives](/docs/quick-start/your-work-survives/) for the
 operational side.
 
-## The honest limits
+## Limits
 
 A strategy is trustworthy only if it states its own ceiling.
 

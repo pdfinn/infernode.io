@@ -1,11 +1,11 @@
 ---
 title: 1. Install and launch
-description: Download a signed release for your platform and get InferNode on screen.
+description: Download a release for your platform and get InferNode on screen.
 sidebar:
   order: 1
 ---
 
-Releases ship as signed binaries for macOS, Linux, and Windows. There is no
+Releases ship as prebuilt binaries for macOS, Linux and Windows. There is no
 toolchain to install and no build step: download, extract, and run.
 
 All downloads on this page come from the
@@ -89,8 +89,10 @@ later step marks the terminal path where it differs.
 
 ## Verify
 
-**With the GUI**, you should see a window in three zones, with a welcome
-document already loaded:
+**With the GUI**, a login screen may first ask you to choose an interface.
+Choose **Assistant**: that is Lucia, the voice assistant this guide uses, and
+your choice is remembered. You should then see a window in three zones, with a
+welcome document already loaded:
 
 <div class="expected">
 
@@ -99,6 +101,13 @@ document already loaded:
 - **Context**: tool toggles, granted paths, and what the agent knows
 
 </div>
+
+:::note[Assistant or Desktop]
+**Assistant** is Lucia: you talk to Veltro by voice or keyboard, and agents put
+documents in front of you by writing files. **Desktop** is the traditional
+Plan 9-style desktop of overlapping windows and a shell. You can switch at the
+next login.
+:::
 
 The welcome document is `/lib/veltro/welcome.md`, displayed in the presentation
 zone on first launch.
@@ -116,14 +125,6 @@ Fourth Edition (20120928)
 
 That is InferNode reporting its kernel version through a file. Doing everything
 through files is the central idea of the system, and the subject of step 4.
-
-:::note[Assistant or Desktop]
-When InferNode starts, the login screen offers two interfaces. **Assistant** is
-Lucia: a three-zone window where you talk to Veltro by voice or keyboard, and
-where agents put documents in front of you by writing files. **Desktop** is the
-traditional Plan 9-style desktop of overlapping windows and a shell. This guide
-uses Assistant; your choice is remembered for next time.
-:::
 
 ## Checking the download (optional)
 
