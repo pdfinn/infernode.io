@@ -40,6 +40,11 @@ export const ui = {
       description:
         'Veltro is an AI agent that lives in your namespace, not inside an application. Contained by OS-level namespace isolation that is model-checked, autonomously capable, and composable across devices.',
     },
+    developers: {
+      title: 'Developers — Limbo in VS Code, Vim and the Editor You Use | InferNode',
+      description:
+        'Write Limbo for InferNode in VS Code, Vim, Sublime Text, Visual Studio, Notepad++ or a JetBrains IDE. Errors from the native compiler as you type, a live InferNode to run in, and a debugger that works on the board too.',
+    },
     xenith: {
       title: 'Xenith — Open Source Text Editor for Code, Writing and AI Agents',
       description:
@@ -59,6 +64,7 @@ export const ui = {
     useCases: 'Use Cases',
     quickStart: 'Quick Start',
     docs: 'Docs',
+    developers: 'Developers',
     platform: 'Platform',
     examples: 'Examples',
     iot: 'IoT & Embedded',
@@ -73,6 +79,7 @@ export const ui = {
     xenith: 'Xenith',
     compare: 'Compare',
     manifesto: 'Manifesto',
+    developers: 'Developers',
     github: 'GitHub',
   },
 
@@ -860,7 +867,6 @@ export const ui = {
     what: [
       { icon: 'ph-text-aa', title: 'A text interface', body: 'Descended from Rob Pike&rsquo;s Acme. No menus, no dialogs, no keybindings to memorise. Commands are words in a tag above each window, and you can type new ones anywhere.' },
       { icon: 'ph-app-window', title: 'Runs on its own', body: 'Xenith ships as its own app for macOS, Linux and Windows, carrying InferNode inside it. No desktop, no login: the window is the editor. It runs inside Lucia too.' },
-      { icon: 'ph-robot', title: 'Built for agents', body: 'Every window is a set of files, so an agent reads and writes Xenith the way it does anything else. No plugin, no SDK.' },
     ],
 
     whyEyebrow: 'Why it is different',
@@ -953,6 +959,81 @@ export const ui = {
     installCta: 'All downloads',
 
     credit: 'Xenith stands on Rob Pike&rsquo;s Acme, and on Caerwyn Jones&rsquo;s Acme SAC, which carried Acme out of Plan 9 as a self-contained system.',
+  },
+  devBand: {
+    eyebrow: 'For developers',
+    title: 'Bring your own editor.',
+    body: 'Limbo, the Inferno shell and <code class="font-mono text-sm text-accent">mk</code> in VS Code, Vim, Sublime Text, Visual Studio, Notepad++ and the JetBrains IDEs, checked by InferNode&rsquo;s own compiler. Run your program in a live InferNode from the editor, and debug it there.',
+    points: [
+      { icon: 'ph-check-circle', title: 'Errors as you type', body: 'From the native compiler, so they match the build.' },
+      { icon: 'ph-terminal-window', title: 'A live system', body: 'Run in an InferNode the editor starts and keeps.' },
+      { icon: 'ph-bug', title: 'A real debugger', body: 'Breakpoints, stack, variables and threads, on a board too.' },
+    ],
+    cta: 'Tools for developers &rarr;',
+  },
+
+  developersPage: {
+    keywords: 'Limbo, Limbo language, Inferno OS, InferNode, VS Code extension, Limbo VS Code, Vim, Neovim, Sublime Text, Visual Studio, Notepad++, JetBrains, IntelliJ, debugger, remote debugging, embedded debugging, Raspberry Pi, Jetson, 9P, Debug Adapter Protocol, Acme, Xenith, coding agents, Claude Code',
+    eyebrow: 'Developers',
+    title: 'Your editor. A live InferNode.',
+    intro: 'Write Limbo in the editor you already use. It checks your code with InferNode&rsquo;s own compiler, runs it in a live InferNode, and debugs it there or on the board it was written for.',
+    ctaPrimary: 'Pick your editor',
+    ctaSecondary: 'Read the guide',
+    demoAlt: 'A Limbo spirograph run from VS Code in InferNode’s emu, then stopped at a breakpoint mid-drawing and continued a turn at a time.',
+    demoCaption: 'VS Code runs a spirograph in InferNode, then stops it at a breakpoint mid-drawing and continues one turn at a time.',
+
+    editorsEyebrow: 'Editors',
+    editorsTitle: 'Limbo wherever you write code',
+    editorsIntro: 'Each one covers all three languages an InferNode tree is written in: Limbo, the Inferno shell and <code>mk</code>. The grammars follow the native compiler&rsquo;s lexer, and every package is tested each night against InferNode&rsquo;s master branch.',
+    editors: [
+      { name: 'VS Code', note: 'VSCodium, Cursor and other builds', body: 'Errors as you type, Build and Install, Run in a live InferNode, a full debugger, and debugging on a board.', links: [{ label: 'Marketplace', href: 'https://marketplace.visualstudio.com/items?itemName=InferNode.limbo' }, { label: 'Source', href: 'https://github.com/infernode-os/vscode-limbo' }], badge: 'Open VSX listing pending', featured: true },
+      { name: 'Vim and Neovim', note: '', body: 'Highlighting and indenting, <code>gf</code> through <code>include</code>, and <code>:make</code> with the compiler&rsquo;s errors in the quickfix list.', links: [{ label: 'vim-limbo', href: 'https://github.com/infernode-os/vim-limbo' }] },
+      { name: 'Sublime Text', note: '', body: 'Highlighting, Goto Symbol, and Build with the compiler&rsquo;s errors on their lines.', links: [{ label: 'sublime-limbo', href: 'https://github.com/infernode-os/sublime-limbo' }] },
+      { name: 'Visual Studio', note: '2022 and 2026', body: 'Highlighting, comment toggling, bracket matching and indenting.', links: [{ label: 'visualstudio-limbo', href: 'https://github.com/infernode-os/visualstudio-limbo' }] },
+      { name: 'Notepad++', note: '', body: 'Highlighting, folding, and every function in the Function List.', links: [{ label: 'notepadpp-limbo', href: 'https://github.com/infernode-os/notepadpp-limbo' }] },
+      { name: 'JetBrains IDEs', note: 'IntelliJ, GoLand, CLion and the rest', body: 'Highlighting from the VS Code extension&rsquo;s grammars, through TextMate Bundles.', links: [{ label: 'How to', href: 'https://github.com/infernode-os/vscode-limbo#in-jetbrains-ides' }] },
+    ],
+
+    liveEyebrow: 'More than highlighting',
+    liveTitle: 'Your editor drives a running system',
+    liveIntro: 'Your editor stays on the host, and your program runs in InferNode. In VS Code, the two are joined up.',
+    live: [
+      { icon: 'ph-check-circle', title: 'The real compiler', body: 'The tree&rsquo;s own <code>limbo</code> checks the buffer before you save, so the errors you see are the ones the build would give. An error in an included file shows at the <code>include</code> too.' },
+      { icon: 'ph-hammer', title: 'Built the way the tree builds', body: 'Build and Install runs <code>mk install</code> with the native tools, so each module goes where the runtime loads it from. Nothing lands on a path that nothing reads.' },
+      { icon: 'ph-terminal-window', title: 'A live InferNode', body: 'Press &#9654; and the program runs in an InferNode terminal inside the editor, at the <code>;</code> prompt. The system stays up between runs, and each run loads your rebuilt module fresh.' },
+      { icon: 'ph-bug', title: 'A real debugger', body: 'Breakpoints, stepping, the stack, and locals and globals that open like folders. Conditional breakpoints, hit counts and logpoints. No <code>launch.json</code> needed.' },
+      { icon: 'ph-warning-octagon', title: 'Stops where it broke', body: 'An uncaught exception (a nil dereference, an array bounds error, a <code>raise</code>) stops the program at its line, with the stack and variables as they were.' },
+      { icon: 'ph-tree-structure', title: 'Every thread', body: 'Each Prog a program spawns is a thread with the same breakpoints. When one stops, they all stop, as Go&rsquo;s debugger does with goroutines.' },
+    ],
+
+    boardEyebrow: 'Remote debugging',
+    boardTitle: 'Debug on the board it runs on',
+    boardBody: 'A program that needs a camera, a GPU or a touch panel is best debugged where it runs. Point a launch entry at a Raspberry Pi or a Jetson, and VS Code builds the program on your machine, puts it on the board and debugs it there, with the same breakpoints, stack and variables. You can also attach to a service already running on the board, by name, and leave it running when you detach.',
+    boardHow: 'There is no debugging protocol to secure or tunnel. The board&rsquo;s debugger is a file tree, and your editor mounts it with your keys, authenticated and encrypted, as it would any other remote mount. In InferNode, debugging across the network is just one more thing you can mount.',
+    boardBadge: 'New',
+    boardNote: 'The board side, <code>svc/debug</code>, is on InferNode&rsquo;s master branch and arrives in the next release. Until then, build the board&rsquo;s InferNode from source.',
+    codeLabel: 'launch.json',
+
+    xenithEyebrow: 'Or work inside it',
+    xenithTitle: 'Xenith, the native environment',
+    xenithBody: 'Xenith is InferNode&rsquo;s own environment, descended from Plan 9&rsquo;s Acme, and the closest thing it has to a native IDE. The shell, the plumber and every mounted service are right there in its windows, and an agent works in them beside you. It works with the tools you already have, too:',
+    xenithPoints: [
+      '<code>xen file.b</code> opens host files in Xenith, and <code>xen -w</code> works as your <code>EDITOR</code>.',
+      '<code>plumb foo.b:42</code> in any terminal opens the file at that line in the Xenith you have running.',
+      'A file on a machine you ssh to can be plumbed from there into Xenith on your desktop, and saved back to that machine.',
+    ],
+    xenithLink: 'About Xenith &rarr;',
+
+    agentsEyebrow: 'With a coding agent',
+    agentsTitle: 'Skills for coding agents',
+    agentsBody: 'The tree carries guidance and skills that help coding agents understand InferNode&rsquo;s conventions, apply them consistently, and explain the choices they make.',
+    agentsLink: 'The skills on GitHub &rarr;',
+
+    ctaTitle: 'Start building',
+    ctaBody: 'The guide covers setup for every editor, the debugger, Xenith and the reference documentation.',
+    ctaDocs: 'Editors and tools guide',
+    ctaService: 'Write a 9P service',
+    ctaLimbo: 'Learn Limbo',
   },
 } as const;
 

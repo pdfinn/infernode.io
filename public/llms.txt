@@ -28,6 +28,7 @@ InferNode is a 64-bit distribution of Inferno OS, built by the Plan 9 team at Be
 
 - [Veltro](https://infernode.io/veltro/): The agent runtime.
 - [Xenith](https://infernode.io/xenith/): An open source text and code editor descended from Acme, with AI coding agents in its windows, for programmers and writers.
+- [Developers](https://infernode.io/developers/): Limbo in VS Code, Vim, Sublime Text, Visual Studio, Notepad++ and JetBrains IDEs; running and debugging in a live InferNode, on a board too; Xenith.
 - [Security](https://infernode.io/security/): Formal verification of the namespace isolation model.
 - [Compare](https://infernode.io/compare/): How InferNode differs from guardrails, containers and microVM sandboxes.
 - [Platform](https://infernode.io/platform/): 9P, resources as files, distributed namespaces.
@@ -38,5 +39,6 @@ InferNode is a 64-bit distribution of Inferno OS, built by the Plan 9 team at Be
 
 - [Build a 9P service](https://infernode.io/docs/build/): Write a real InferNode service end to end — design, code, test, man page.
 - [Limbo](https://infernode.io/docs/build/limbo/): The language InferNode is written in: why it exists, what it is good at, and how to start.
+- [Editors and tools](https://infernode.io/docs/build/tools/): Setting up each editor, the debugger, Xenith and coding agents.
 - [Run on bare metal](https://infernode.io/docs/bare-metal/): InferNode as the operating system itself, on ARM64 and RISC-V, or under QEMU.
 - [Manifesto](https://infernode.io/manifesto/): Why safety is what lets agents do more.

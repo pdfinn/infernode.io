@@ -102,6 +102,7 @@ export default defineConfig({
             { label: 'Build a 9P service', link: '/docs/build/' },
             { label: 'Writing a 9P service', link: '/docs/build/9p-service/' },
             { label: 'Limbo', link: '/docs/build/limbo/' },
+            { label: 'Editors and tools', link: '/docs/build/tools/' },
             { label: 'Run on bare metal', link: '/docs/bare-metal/' },
           ],
         },
