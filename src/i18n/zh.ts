@@ -997,7 +997,7 @@ export const ui: Ui = {
     editorsTitle: '在你写代码的任何地方写 Limbo',
     editorsIntro: '每一个都覆盖 InferNode 源码树所用的三种语言:Limbo、Inferno shell 和 <code>mk</code>。语法定义遵循原生编译器的词法分析器,每个包每晚都会针对 InferNode 的主分支测试。',
     editors: [
-      { name: 'VS Code', note: '也支持 VSCodium、Cursor 等', body: '边写边报错、构建安装、在运行中的 InferNode 里执行、完整的调试器,以及在开发板上调试。', links: [{ label: 'Marketplace', href: 'https://marketplace.visualstudio.com/items?itemName=InferNode.limbo' }, { label: '源码', href: 'https://github.com/infernode-os/vscode-limbo' }], badge: 'Open VSX 上架审核中', featured: true },
+      { name: 'VS Code', note: '也支持 VSCodium、Cursor 等', body: '边写边报错、构建安装、在运行中的 InferNode 里执行、完整的调试器,以及在开发板上调试。', links: [{ label: 'Marketplace', href: 'https://marketplace.visualstudio.com/items?itemName=InferNode.limbo' }, { label: 'Open VSX', href: 'https://open-vsx.org/extension/InferNode/limbo' }, { label: '源码', href: 'https://github.com/infernode-os/vscode-limbo' }], featured: true },
       { name: 'Vim 和 Neovim', note: '', body: '语法高亮和缩进,<code>gf</code> 跟随 <code>include</code>,<code>:make</code> 把编译器的错误放进 quickfix 列表。', links: [{ label: 'vim-limbo', href: 'https://github.com/infernode-os/vim-limbo' }] },
       { name: 'Sublime Text', note: '', body: '语法高亮、Goto Symbol,以及把编译器错误标在对应行上的构建。', links: [{ label: 'sublime-limbo', href: 'https://github.com/infernode-os/sublime-limbo' }] },
       { name: 'Visual Studio', note: '2022 和 2026', body: '语法高亮、注释切换、括号匹配和缩进。', links: [{ label: 'visualstudio-limbo', href: 'https://github.com/infernode-os/visualstudio-limbo' }] },

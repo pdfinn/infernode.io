@@ -24,7 +24,7 @@ If you would rather work inside InferNode itself, there is
 
 | Editor | What you get | Get it |
 |---|---|---|
-| **VS Code** (VSCodium, Cursor and other builds) | Errors as you type, Build and Install, Run in a live `emu`, a full debugger, debugging on a board | [Marketplace](https://marketplace.visualstudio.com/items?itemName=InferNode.limbo) · [source](https://github.com/infernode-os/vscode-limbo) |
+| **VS Code** (VSCodium, Cursor and other builds) | Errors as you type, Build and Install, Run in a live `emu`, a full debugger, debugging on a board | [Marketplace](https://marketplace.visualstudio.com/items?itemName=InferNode.limbo) · [Open VSX](https://open-vsx.org/extension/InferNode/limbo) · [source](https://github.com/infernode-os/vscode-limbo) |
 | **Vim and Neovim** | Highlighting, indenting, `gf` on `include`, `:make` with the compiler's errors in the quickfix list | [vim-limbo](https://github.com/infernode-os/vim-limbo) |
 | **Sublime Text** | Highlighting, Goto Symbol, Tools > Build with errors on their lines | [sublime-limbo](https://github.com/infernode-os/sublime-limbo) |
 | **Visual Studio** 2022 and 2026 | Highlighting, comment toggling, bracket matching, indenting | [visualstudio-limbo](https://github.com/infernode-os/visualstudio-limbo) |
@@ -38,11 +38,11 @@ repository is tested each night against InferNode's master branch, so they
 stay current as the language changes.
 
 :::note[Where to install from]
-The VS Code extension is on the Visual Studio Marketplace. Its Open VSX
-listing, which VSCodium and Cursor use, is pending review; until it is
-published, install the `.vsix` that the repository's CI keeps for every
-commit (the `limbo-vsix` artifact). The other editors
-install from their repositories, as each README describes.
+The VS Code extension is on the
+[Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=InferNode.limbo)
+and on [Open VSX](https://open-vsx.org/extension/InferNode/limbo), which VSCodium and Cursor use: search for
+**Limbo** in the Extensions view. The other editors install from their
+repositories, as each README describes.
 :::
 
 ## What every editor needs
