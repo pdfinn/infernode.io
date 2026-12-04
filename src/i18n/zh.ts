@@ -116,6 +116,10 @@ export const ui: Ui = {
     pressOutlet: 'The Register',
     pressHeadline: '&ldquo;InferNode gives Bell Labs&rsquo; Inferno OS a 64-bit second wind&rdquo;',
     pressUrl: 'https://www.theregister.com/os-platforms/2026/11/24/infernode-gives-bell-labs-inferno-os-a-64-bit-second-wind/5311704',
+    arsenalLabel: '即将亮相',
+    arsenalEvent: 'Black Hat Asia 2027',
+    arsenalDetail: 'Arsenal &middot; 新加坡,2027 年 3 月 2&ndash;3 日',
+    arsenalUrl: 'https://blackhat.com/asia/arsenal/schedule/#infernode-containing-ai-agents-with-namespaces-not-guardrails-59031',
   },
 
   demoVideo: {
