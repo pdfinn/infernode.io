@@ -97,6 +97,16 @@ export default defineConfig({
           ],
         },
         {
+          label: 'Demos',
+          items: [
+            { label: 'Demos', link: '/docs/demos/' },
+            {
+              label: 'An air-gapped browser',
+              link: '/docs/demos/air-gapped-browser/',
+            },
+          ],
+        },
+        {
           label: 'Build',
           items: [
             { label: 'Build a 9P service', link: '/docs/build/' },
