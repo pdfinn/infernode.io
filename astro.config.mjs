@@ -101,8 +101,8 @@ export default defineConfig({
           items: [
             { label: 'Demos', link: '/docs/demos/' },
             {
-              label: 'An air-gapped browser',
-              link: '/docs/demos/air-gapped-browser/',
+              label: 'A browser with no network',
+              link: '/docs/demos/browser-without-network/',
             },
           ],
         },

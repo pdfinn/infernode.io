@@ -21,7 +21,7 @@ name space, and what can go wrong, read the commands and then the
 
 | Demo | What it shows |
 |---|---|
-| [An air-gapped browser](/docs/demos/air-gapped-browser/) | Charon in a window that cannot reach the network. Six lines of name space, no change to the browser. |
+| [A browser with no network](/docs/demos/browser-without-network/) | Charon in a window whose name space has no network. A few lines of name space, no change to the browser. |
 
 The [containment video](/#demo) on the home page shows the same idea for an
 AI agent: a grant that is mounted, and everything else absent.
