@@ -1,6 +1,6 @@
 ---
-title: A browser with no network
-description: Charon in a window whose name space has no network, made with a few lines of name space and no change to the browser. A demo you can run, and a script for recording it.
+title: Browser isolation by name space
+description: Isolate a browser, or let it reach only what you choose, by composing its name space. No change to the browser. A demo you can run, and a script for recording it.
 sidebar:
   order: 2
 ---
@@ -16,13 +16,10 @@ name space holds, so this demo takes the network out of one window's name
 space and runs the ordinary browser, Charon, in that window. Charon is
 not changed or told anything.
 
-:::caution[This is not an air gap]
-An air gap is physical: the machine has no connection to any network.
-Here the host keeps its network, and so does every other window and
-process on it. One window's name space has none. That is logical
-isolation, enforced by the kernel's name space, and it is only as good
-as what is granted to that window (see [what it does not do](#what-it-does-not-do)).
-:::
+The same mechanism also filters. What the window can reach is what is
+mounted in it before it closes, so you can give it nothing, or exactly
+one site, or one machine's network. The browser is the same in every
+case. Only the name space changes.
 
 ![Charon showing a local page in a network-isolated window. The outside style sheet, image and frame did not load, and the status bar reads "4 resources failed"](/demo/isolated-browser/charon-isolated.png)
 
@@ -127,11 +124,14 @@ have seen the requests. Some of what they found isn't obvious:
 - **Scripts run and fail.** With Charon's scripts turned on, a page's
   `fetch`, XHR and beacon all run and all get errors. Nothing gets out.
 
-## One grant
+## Filtering: grant what it may reach
 
-Sometimes the reader may see exactly one other machine, such as a
-document library. Mount it before isolating the window and leave everything
-else out:
+Isolation is the case with no grants. Filtering is the same recipe with
+grants: whatever you mount before the window is closed is what the
+browser can reach, and nothing else.
+
+**One site.** The reader may see exactly one document library. Mount it,
+then close the window:
 
 ```sh
 ; mount -k key 'tcp!library!5640' /n/library
@@ -144,6 +144,20 @@ Inside the window you can browse the library, but a new mount fails, to the
 library or to anywhere else. The test runs this with a second emulator
 as the library.
 
+**One machine's network.** Mount a gateway's `/net` over the window's own
+(the composition in
+[COMPOSITION-CASES.md](https://github.com/infernode-os/infernode/blob/master/docs/COMPOSITION-CASES.md),
+case 1), then close the window. Every connection the browser makes leaves
+from the gateway, so the gateway's own policy is the filter, and it holds
+for every program in the window. `tests/host/net_import_test.sh` tests the
+`/net` import itself; the browser on top of it has not been tested yet.
+
+```sh
+; mount -k key 'tcp!gateway!5650' /n/gw
+; pctl forkns; bind /n/gw /net; unmount /mnt/web; bind -b '#i' /dev; pctl nodevs
+; wm/charon http://intranet/
+```
+
 ## What it does not do
 
 - **It doesn't hide the machine's own files.** `/` is still the host
@@ -153,8 +167,8 @@ as the library.
   documents granted, the way `restrictns` builds an agent's
   ([step 6](/docs/quick-start/namespaces-contain/)).
 - **It trusts what is granted.** Every mount made before the isolation is a
-  door. The one-grant example authenticates and encrypts its mount, and
-  so should yours.
+  door. The filtering examples authenticate and encrypt their mounts,
+  and yours should too.
 
 ## Recording script
 
@@ -170,6 +184,7 @@ the listener below them.
 | 4 | Right shell: `wm/charon file:///tmp/isolated.html`. Black text, the listener stays still | "Same browser, same page. Nothing went out." |
 | 5 | Click the link and hold on the error page | "It doesn't say *denied*. It says `/net/tcp` does not exist. Nothing was refused, because there was nothing there to refuse." |
 | 6 | Right shell: `bind -a '#I' /net`, then `ns` | "And it can't get the network back. This listing is everything the window has." |
-| 7 | Both windows side by side | "No offline mode and no firewall rule. A few lines of name space, and it works for any program." |
+| 7 | A third shell: mount the library, close the window, browse it | "Filtering is the same recipe with one grant: this window reaches the library and nothing else." |
+| 8 | All three windows side by side | "No offline mode and no firewall rule. A few lines of name space, and it works for any program." |
 
 Finish on the `ns` listing, since the whole demo rests on it.

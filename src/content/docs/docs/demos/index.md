@@ -21,7 +21,7 @@ name space, and what can go wrong, read the commands and then the
 
 | Demo | What it shows |
 |---|---|
-| [A browser with no network](/docs/demos/browser-without-network/) | Charon in a window whose name space has no network. A few lines of name space, no change to the browser. |
+| [Browser isolation by name space](/docs/demos/browser-isolation/) | Charon isolated from the network, or allowed one site, by composing its name space. No change to the browser. |
 
 The [containment video](/#demo) on the home page shows the same idea for an
 AI agent: a grant that is mounted, and everything else absent.

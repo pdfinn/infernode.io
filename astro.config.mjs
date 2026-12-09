@@ -101,8 +101,8 @@ export default defineConfig({
           items: [
             { label: 'Demos', link: '/docs/demos/' },
             {
-              label: 'A browser with no network',
-              link: '/docs/demos/browser-without-network/',
+              label: 'Browser isolation',
+              link: '/docs/demos/browser-isolation/',
             },
           ],
         },

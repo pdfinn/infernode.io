@@ -180,9 +180,9 @@ bulky payloads stored write-once in venti and pinned by SHA-256. The grant is
 part of the evidence: the namespace is the record. The interface is
 [`auditprov(2)`](https://github.com/infernode-os/infernode/blob/master/man/2/auditprov).
 
-**The same idea for any program.** [A browser with no network](/docs/demos/browser-without-network/)
-takes the network out of one window's name space and runs Charon in it,
-unchanged.
+**The same idea for any program.** [Browser isolation by name space](/docs/demos/browser-isolation/)
+isolates Charon, or filters what it reaches, by composing one window's
+name space. Charon itself is unchanged.
 
 **The whole strategy.** [Contain and restore](/docs/concepts/contain-and-restore/)
 covers all four layers in one place.
